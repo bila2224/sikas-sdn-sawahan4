@@ -1,0 +1,154 @@
+@extends('layouts.internal')
+
+@section('title', 'Data Siswa')
+
+@section('content')
+<div class="page-header">
+  <div class="ph-row">
+    <div>
+      <h1>👥 Data Siswa</h1>
+      <p>Kelola data siswa, riwayat kelas, dan proses kenaikan kelas — SDN Sawahan 4</p>
+    </div>
+    <div style="display:flex;gap:8px">
+      <a href="{{ route('portal.siswa.export', request()->query()) }}" class="ph-tag" style="text-decoration:none">⬇️ Export</a>
+      <a href="{{ route('portal.siswa.create') }}" class="ph-tag" style="text-decoration:none;background:var(--primary);color:#fff">+ Tambah Siswa</a>
+    </div>
+  </div>
+</div>
+
+@if(session('success'))
+  <div class="card" style="background:#e8f8f0;border:1px solid #a3d9b8;color:#1a7a4a;padding:14px 18px;font-size:13px">{{ session('success') }}</div>
+@endif
+
+@include('internal._siswa_tabs')
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="sc-icon" style="background:#e6f1fb;">🎓</div>
+    <div>
+      <div class="sc-val">{{ $totalAktif }}</div>
+      <div class="sc-lbl">Total Siswa Aktif</div>
+      <small style="color:#1a7a4a">↑ {{ $siswaBaruTahunIni }} siswa baru tahun ini</small>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="sc-icon" style="background:#e8f8f0;">🏫</div>
+    <div>
+      <div class="sc-val">{{ $totalKelas }}</div>
+      <div class="sc-lbl">Kelas Aktif</div>
+      <small style="color:var(--text-muted)">{{ $kelasRentang }}</small>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="sc-icon" style="background:#fef3e2;">📱</div>
+    <div>
+      <div class="sc-val">{{ $totalPunyaWa }}</div>
+      <div class="sc-lbl">No. WhatsApp Terdaftar</div>
+      <small style="color:{{ $totalBelumWa > 0 ? '#c0392b' : 'var(--text-muted)' }}">⚠️ {{ $totalBelumWa }} belum terdaftar</small>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="sc-icon" style="background:#fde8e8;">⚠️</div>
+    <div>
+      <div class="sc-val">{{ $totalTinggalKelas }}</div>
+      <div class="sc-lbl">Tinggal Kelas</div>
+      <small style="color:#c0392b">Perlu perhatian</small>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <h3>📋 Daftar Semua Siswa</h3>
+  </div>
+
+  <form method="GET" action="{{ route('portal.siswa.index') }}" style="margin-bottom:16px">
+    <input type="text" name="q" value="{{ request('q') }}" placeholder="🔍 Cari nama atau NIS..."
+           style="width:100%;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-family:inherit;font-size:13px;margin-bottom:10px">
+
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+      <select name="kelas_id" onchange="this.form.submit()" style="border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:12px">
+        <option value="">Semua Kelas</option>
+        @foreach($daftarKelas as $k)
+          <option value="{{ $k->id }}" {{ request('kelas_id') == $k->id ? 'selected' : '' }}>{{ $k->tingkat }}{{ $k->rombel }}</option>
+        @endforeach
+      </select>
+      <select name="status" onchange="this.form.submit()" style="border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:12px">
+        <option value="">Semua Status</option>
+        <option value="aktif" {{ request('status') == 'aktif' ? 'selected' : '' }}>Aktif</option>
+        <option value="tinggal_kelas" {{ request('status') == 'tinggal_kelas' ? 'selected' : '' }}>Tinggal Kelas</option>
+        <option value="lulus" {{ request('status') == 'lulus' ? 'selected' : '' }}>Alumni</option>
+        <option value="nonaktif" {{ request('status') == 'nonaktif' ? 'selected' : '' }}>Tidak Aktif</option>
+      </select>
+      <select name="mutasi" onchange="this.form.submit()" style="border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:12px">
+        <option value="">Semua Mutasi</option>
+        <option value="mutasi_masuk" {{ request('mutasi') == 'mutasi_masuk' ? 'selected' : '' }}>Mutasi Masuk</option>
+        <option value="mutasi_keluar" {{ request('mutasi') == 'mutasi_keluar' ? 'selected' : '' }}>Mutasi Keluar</option>
+      </select>
+      <select name="jk" onchange="this.form.submit()" style="border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:12px">
+        <option value="">Semua JK</option>
+        <option value="L" {{ request('jk') == 'L' ? 'selected' : '' }}>Laki-laki</option>
+        <option value="P" {{ request('jk') == 'P' ? 'selected' : '' }}>Perempuan</option>
+      </select>
+    </div>
+  </form>
+
+  <table class="mini-table">
+    <thead>
+      <tr><th>Nama Siswa</th><th>NIS / NISN</th><th>Kelas</th><th>JK</th><th>No. WhatsApp Walmur</th><th>Status</th><th>Aksi</th></tr>
+    </thead>
+    <tbody>
+      @forelse($siswa as $s)
+        @php
+          $warnaStatus = [
+            'aktif'         => ['#e8f8f0', '#1a7a4a'],
+            'mutasi_masuk'  => ['#e6f1fb', '#1a5276'],
+            'mutasi_keluar' => ['#fef3e2', '#8a5a00'],
+            'lulus'         => ['#fde8e8', '#8a1a1a'],
+            'nonaktif'      => ['#f1f1f1', '#6b7280'],
+          ][$s->status] ?? ['#f1f1f1', '#6b7280'];
+        @endphp
+        <tr>
+          <td>
+            <div style="display:flex;align-items:center;gap:8px">
+              <div style="width:30px;height:30px;border-radius:8px;background:var(--primary-light);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0">
+                @if($s->foto)
+                  <img src="{{ asset('storage/' . $s->foto) }}" style="width:100%;height:100%;object-fit:cover">
+                @else
+                  <span style="font-size:14px">{{ $s->jenis_kelamin == 'L' ? '👦' : '👧' }}</span>
+                @endif
+              </div>
+              <div>
+                <div style="font-weight:600">{{ $s->nama_lengkap }}</div>
+                <small style="color:var(--text-muted)">Wali: {{ optional($s->waliMurid->first())->nama_wali ?? '-' }}</small>
+              </div>
+            </div>
+          </td>
+          <td>{{ $s->nis }}<br><small style="color:var(--text-muted)">{{ $s->nisn }}</small></td>
+          <td>{{ $s->kelas ? $s->kelas->tingkat . $s->kelas->rombel : '-' }}</td>
+          <td>{{ $s->jenis_kelamin }}</td>
+          <td>{{ optional($s->waliMurid->first())->no_wa ?? '-' }}</td>
+          <td>
+            <span class="pill" style="background:{{ $warnaStatus[0] }};color:{{ $warnaStatus[1] }}">{{ \App\Http\Controllers\Internal\SiswaController::labelStatus($s->status) }}</span>
+            @if(in_array($s->id, $idSiswaTinggalKelas))
+              <br><span class="pill" style="background:#fde8e8;color:#8a1a1a;margin-top:3px;display:inline-block">🔴 Tinggal Kelas</span>
+            @endif
+          </td>
+          <td>
+            <a href="{{ route('portal.siswa.edit', $s->id) }}" title="Edit" style="margin-right:6px;text-decoration:none">✏️</a>
+            <a href="{{ route('portal.siswa.show', $s->id) }}" title="Detail" style="margin-right:6px;text-decoration:none">👁️</a>
+            <form method="POST" action="{{ route('portal.siswa.destroy', $s->id) }}" style="display:inline" onsubmit="return confirm('Hapus data siswa ini?')">
+              @csrf @method('DELETE')
+              <button type="submit" title="Hapus" style="background:none;border:none;cursor:pointer;padding:0">🗑️</button>
+            </form>
+          </td>
+        </tr>
+      @empty
+        <tr><td colspan="7" style="text-align:center;color:var(--text-muted)">Belum ada data siswa. Klik "+ Tambah Siswa" untuk mulai input.</td></tr>
+      @endforelse
+    </tbody>
+  </table>
+
+  <div style="margin-top:16px">{{ $siswa->links() }}</div>
+</div>
+@endsection

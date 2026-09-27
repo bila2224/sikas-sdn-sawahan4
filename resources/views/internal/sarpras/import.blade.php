@@ -1,0 +1,35 @@
+@extends('layouts.internal')
+
+@section('title', 'Import Sarpras')
+
+@section('content')
+<div class="page-header">
+  <div class="ph-row"><div><h1>Import Data Sarpras</h1><p>Tambahkan banyak barang sekaligus lewat CSV/Excel</p></div></div>
+</div>
+
+@if(session('error'))
+  <div class="card" style="background:#fde8e8;border:1px solid #f0b8b8;color:#8a1a1a;padding:14px 18px;font-size:13px">{{ session('error') }}</div>
+@endif
+
+<div class="card" style="max-width:560px">
+  <div style="background:#fef3e2;color:#8a5a00;padding:12px 16px;border-radius:8px;font-size:12px;margin-bottom:20px">
+    📌 Kolom yang dibutuhkan: <strong>kategori, nama_barang, merk, kondisi, spesifikasi, tgl_pengadaan, jumlah_unit</strong>.
+    Kategori yang belum ada otomatis dibuat baru.
+  </div>
+
+  <a href="{{ route('portal.sarpras.import.template') }}" style="display:inline-flex;align-items:center;gap:6px;color:var(--primary);font-size:13px;font-weight:600;text-decoration:none;margin-bottom:20px">
+    ⬇️ Unduh Template CSV
+  </a>
+
+  <form method="POST" action="{{ route('portal.sarpras.import') }}" enctype="multipart/form-data">
+    @csrf
+    <div style="margin-bottom:20px">
+      <label style="font-size:12px;font-weight:600;display:block;margin-bottom:6px">Upload File (.csv) *</label>
+      <input type="file" name="file" accept=".csv,.txt" required style="width:100%;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:13px">
+      @error('file') <small style="color:var(--danger)">{{ $message }}</small> @enderror
+    </div>
+    <button type="submit" style="background:var(--primary);color:#fff;border:none;border-radius:8px;padding:10px 24px;font-size:13px;font-weight:700;cursor:pointer">⬆️ Proses Import</button>
+    <a href="{{ route('portal.sarpras.index') }}" style="margin-left:8px;color:var(--text-muted);font-size:13px;text-decoration:none">Batal</a>
+  </form>
+</div>
+@endsection
