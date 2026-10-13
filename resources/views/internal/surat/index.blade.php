@@ -1,163 +1,320 @@
 @extends('layouts.internal')
 
-@section('title', 'Arsip Surat')
+@section('title', 'Arsip Surat — SIKAS')
 
 @section('content')
-<div class="page-header">
-  <div class="ph-row">
+<div class="space-y-6">
+
+  <!-- Header Breadcrumb & Actions -->
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-200/80 pb-5">
     <div>
-      <h1>📁 Arsip Surat</h1>
-      <p>Daftar seluruh surat yang pernah dibuat dan diterbitkan</p>
+      <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Tata Naskah Dinas Elektronik</div>
+      <h1 class="text-2xl font-black tracking-tight text-slate-800 flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary text-3xl">mark_email_read</span>
+        ARSIP PERSURATAN
+      </h1>
+      <p class="text-xs text-slate-500 mt-1">Daftar agenda naskah dinas, surat keluar resmi, dan arsip dokumen fisik sekolah</p>
+    </div>
+    <div class="flex items-center gap-2 flex-wrap">
+      <button type="button" onclick="document.getElementById('modalUploadLama').style.display='flex'" 
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:border-primary hover:text-primary shadow-xs transition-all cursor-pointer">
+        <span class="material-symbols-outlined text-base">upload_file</span>
+        Upload Surat Fisik/Lama
+      </button>
+      <a href="{{ route('portal.surat.pilih-template') }}" 
+         class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-primary text-white hover:bg-primary-dark shadow-sm transition-all">
+        <span class="material-symbols-outlined text-base">edit_document</span>
+        + Buat Naskah Baru
+      </a>
     </div>
   </div>
-</div>
 
-@if(session('success'))
-  <div class="card" style="background:#e8f8f0;border:1px solid #a3d9b8;color:#1a7a4a;padding:14px 18px;font-size:13px">{{ session('success') }}</div>
-@endif
-
-<div style="display:flex;gap:8px;margin-bottom:16px">
-  <button type="button" onclick="document.getElementById('modalUploadLama').style.display='flex'" class="ph-tag" style="border:none;cursor:pointer">📤 Upload Surat Lama</button>
-  <a href="{{ route('portal.surat.pilih-template') }}" class="ph-tag" style="text-decoration:none;background:var(--primary);color:#fff">+ Buat Surat Baru</a>
-</div>
-
-<div class="card">
-  <form method="GET" action="{{ route('portal.surat.index') }}">
-    <input type="text" name="q" value="{{ request('q') }}" placeholder="🔍 Cari nomor surat / nama..."
-           style="width:100%;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-family:inherit;font-size:13px;margin-bottom:10px">
-
-    <select name="kategori" onchange="this.form.submit()" style="width:100%;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:13px;margin-bottom:10px">
-      <option value="">Semua Kategori</option>
-      @foreach($daftarKategori as $kat)
-        <option value="{{ $kat }}" {{ request('kategori') == $kat ? 'selected' : '' }}>{{ $kat }}</option>
-      @endforeach
-    </select>
-
-    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-      <input type="date" name="tgl_awal" value="{{ request('tgl_awal') }}" style="flex:1;min-width:150px;border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-size:13px">
-      <span style="font-size:12px;color:var(--text-muted)">s/d</span>
-      <input type="date" name="tgl_akhir" value="{{ request('tgl_akhir') }}" style="flex:1;min-width:150px;border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-size:13px">
-      @if(request('tgl_awal') || request('tgl_akhir'))
-        <a href="{{ route('portal.surat.index', request()->except(['tgl_awal','tgl_akhir'])) }}" title="Hapus filter tanggal" style="background:#eee;border-radius:8px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--text-main)">✕</a>
-      @endif
-      <button type="submit" style="background:var(--primary);color:#fff;border:none;border-radius:8px;padding:9px 14px;font-size:12px;font-weight:600;cursor:pointer">Filter</button>
-      <a href="{{ route('portal.surat.export', request()->query()) }}" style="background:#2b579a;color:#fff;border-radius:8px;padding:9px 16px;font-size:12px;font-weight:700;text-decoration:none">⬇️ Export</a>
+  @if(session('success'))
+    <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-2">
+      <span class="material-symbols-outlined text-emerald-600 text-base">check_circle</span>
+      {{ session('success') }}
     </div>
-  </form>
+  @endif
+
+  <!-- Filter Card -->
+  <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs">
+    <form method="GET" action="{{ route('portal.surat.index') }}" class="space-y-3">
+      
+      <!-- Search Input -->
+      <div>
+        <div class="relative">
+          <span class="material-symbols-outlined absolute left-3 top-2.5 text-slate-400 text-lg">search</span>
+          <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari nomor naskah, perihal, atau nama penerima/ditujukan..."
+                 class="w-full rounded-xl border-slate-200 text-xs pl-9 pr-4 py-2 text-slate-800 focus:ring-primary focus:border-primary shadow-2xs">
+        </div>
+      </div>
+
+      <!-- Filters Row -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 pt-1">
+        
+        <!-- Kategori -->
+        <div>
+          <select name="kategori" onchange="this.form.submit()" 
+                  class="w-full rounded-xl border-slate-200 text-xs px-3 py-2 text-slate-700 focus:ring-primary focus:border-primary shadow-2xs">
+            <option value="">-- Semua Kategori Naskah --</option>
+            @foreach($daftarKategori as $kat)
+              <option value="{{ $kat }}" {{ request('kategori') == $kat ? 'selected' : '' }}>{{ $kat }}</option>
+            @endforeach
+          </select>
+        </div>
+
+        <!-- Status -->
+        <div>
+          <select name="status" onchange="this.form.submit()" 
+                  class="w-full rounded-xl border-slate-200 text-xs px-3 py-2 text-slate-700 focus:ring-primary focus:border-primary shadow-2xs">
+            <option value="">-- Semua Status (Draft & Terbit) --</option>
+            <option value="terbit" {{ request('status') == 'terbit' ? 'selected' : '' }}>Diterbitkan (Resmi)</option>
+            <option value="draft" {{ request('status') == 'draft' ? 'selected' : '' }}>Draft (Konsep)</option>
+          </select>
+        </div>
+
+        <!-- Tanggal Rentang -->
+        <div class="flex items-center gap-1.5 sm:col-span-2">
+          <input type="date" name="tgl_awal" value="{{ request('tgl_awal') }}" 
+                 class="flex-1 rounded-xl border-slate-200 text-xs px-3 py-2 text-slate-700 focus:ring-primary focus:border-primary shadow-2xs">
+          <span class="text-xs text-slate-400">s/d</span>
+          <input type="date" name="tgl_akhir" value="{{ request('tgl_akhir') }}" 
+                 class="flex-1 rounded-xl border-slate-200 text-xs px-3 py-2 text-slate-700 focus:ring-primary focus:border-primary shadow-2xs">
+          
+          <button type="submit" class="px-3.5 py-2 bg-slate-800 text-white rounded-xl text-xs font-bold hover:bg-slate-900 transition-colors shrink-0">
+            Filter
+          </button>
+          
+          @if(request()->anyFilled(['q', 'kategori', 'status', 'tgl_awal', 'tgl_akhir']))
+            <a href="{{ route('portal.surat.index') }}" title="Reset Filter" 
+               class="p-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl text-xs shrink-0 flex items-center justify-center">
+              <span class="material-symbols-outlined text-base">clear</span>
+            </a>
+          @endif
+
+          <a href="{{ route('portal.surat.export', request()->query()) }}" title="Export ke CSV Excel" 
+             class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition-colors shrink-0 flex items-center gap-1">
+            <span class="material-symbols-outlined text-sm">download</span>
+            Excel
+          </a>
+        </div>
+
+      </div>
+
+    </form>
+  </div>
+
+  <!-- Data Table Card -->
+  <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-xs">
+        <thead class="bg-slate-50/80 border-b border-slate-200 text-slate-600 uppercase tracking-wider text-[11px] font-bold">
+          <tr>
+            <th class="px-5 py-3.5">Nomor Naskah</th>
+            <th class="px-4 py-3.5">Jenis / Kategori</th>
+            <th class="px-4 py-3.5">Perihal</th>
+            <th class="px-4 py-3.5">Ditujukan / Penerima</th>
+            <th class="px-4 py-3.5">Tanggal</th>
+            <th class="px-4 py-3.5">Status</th>
+            <th class="px-5 py-3.5 text-right">Aksi</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100 text-slate-700">
+          @forelse($surat as $s)
+            <tr class="hover:bg-slate-50/60 transition-colors">
+              
+              <!-- Nomor Surat -->
+              <td class="px-5 py-4 font-mono font-bold text-slate-800">
+                {{ $s->no_surat }}
+              </td>
+
+              <!-- Kategori -->
+              <td class="px-4 py-4">
+                <div class="font-semibold text-slate-800">{{ $s->jenis_surat }}</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">{{ $s->kategori }}</div>
+              </td>
+
+              <!-- Perihal -->
+              <td class="px-4 py-4 max-w-xs truncate" title="{{ $s->perihal }}">
+                {{ $s->perihal }}
+              </td>
+
+              <!-- Ditujukan -->
+              <td class="px-4 py-4 text-slate-600">
+                {{ $s->ditujukan ?: '-' }}
+              </td>
+
+              <!-- Tanggal -->
+              <td class="px-4 py-4 whitespace-nowrap text-slate-500 font-mono text-[11px]">
+                {{ optional($s->tgl_surat)->translatedFormat('d M Y') }}
+              </td>
+
+              <!-- Status & Sumber -->
+              <td class="px-4 py-4 whitespace-nowrap">
+                @if($s->status === 'draft')
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                    Draft
+                  </span>
+                @else
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                    Terbit
+                  </span>
+                @endif
+
+                @if($s->sumber === 'upload')
+                  <span class="inline-flex items-center gap-1 text-[10px] text-slate-400 mt-1">
+                    <span class="material-symbols-outlined text-xs">upload_file</span>
+                    Upload Fisik
+                  </span>
+                @endif
+              </td>
+
+              <!-- Aksi -->
+              <td class="px-5 py-4 text-right whitespace-nowrap">
+                <div class="inline-flex items-center gap-1">
+                  
+                  @if($s->sumber === 'upload')
+                    <a href="{{ route('portal.surat.download-upload', $s->id) }}" 
+                       class="p-1.5 text-slate-600 hover:text-primary hover:bg-sky-50 rounded-lg transition-colors" title="Download Berkas Fisik">
+                      <span class="material-symbols-outlined text-lg">download</span>
+                    </a>
+                  @else
+                    <a href="{{ route('portal.surat.cetak', $s->id) }}" target="_blank"
+                       class="p-1.5 text-slate-600 hover:text-primary hover:bg-sky-50 rounded-lg transition-colors" title="Cetak / Pratinjau PDF">
+                      <span class="material-symbols-outlined text-lg">print</span>
+                    </a>
+                    <a href="{{ route('portal.surat.download-word', $s->id) }}" 
+                       class="p-1.5 text-slate-600 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors" title="Unduh File Word (.doc)">
+                      <span class="material-symbols-outlined text-lg">description</span>
+                    </a>
+                    <a href="{{ route('portal.surat.edit-isi', $s->id) }}" 
+                       class="p-1.5 text-slate-600 hover:text-amber-600 hover:bg-amber-50 rounded-lg transition-colors" title="Buka di Editor Naskah">
+                      <span class="material-symbols-outlined text-lg">edit</span>
+                    </a>
+                  @endif
+
+                  <form method="POST" action="{{ route('portal.surat.destroy', $s->id) }}" 
+                        class="inline-block" onsubmit="return confirm('Apakah Anda yakin ingin menghapus arsip naskah ini?')">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer" title="Hapus Arsip">
+                      <span class="material-symbols-outlined text-lg">delete</span>
+                    </button>
+                  </form>
+
+                </div>
+              </td>
+
+            </tr>
+          @empty
+            <tr>
+              <td colspan="7" class="px-5 py-12 text-center text-slate-400">
+                <span class="material-symbols-outlined text-4xl mb-1 text-slate-300">folder_off</span>
+                <p>Belum ada rekapan naskah dinas atau surat di arsip.</p>
+              </td>
+            </tr>
+          @endforelse
+        </tbody>
+      </table>
+    </div>
+
+    @if($surat->hasPages())
+      <div class="px-5 py-4 border-t border-slate-100 bg-slate-50/50">
+        {{ $surat->links() }}
+      </div>
+    @endif
+  </div>
+
 </div>
 
-<div class="card">
-  <table class="mini-table">
-    <thead><tr><th>Nomor Surat</th><th>Kategori</th><th>Sumber</th><th>Perihal</th><th>Tanggal</th><th>Aksi</th></tr></thead>
-    <tbody>
-      @forelse($surat as $s)
-        <tr>
-          <td style="font-weight:600">{{ $s->no_surat }}</td>
-          <td><span class="pill" style="background:var(--primary-light);color:var(--primary)">📄 {{ $s->kategori ?: $s->jenis_surat }}</span></td>
-          <td>
-            @if($s->sumber === 'upload')
-              <span class="pill" style="background:#fef3e2;color:#8a5a00">📤 Upload Manual</span>
-            @else
-              <span class="pill" style="background:#e8f8f0;color:#1a7a4a">🖨️ Generate Template</span>
-            @endif
-          </td>
-          <td>{{ $s->perihal }}</td>
-          <td>{{ optional($s->tgl_surat)->translatedFormat('d M Y') }}</td>
-          <td>
-            @if($s->sumber === 'upload')
-              <a href="{{ route('portal.surat.download-upload', $s->id) }}" style="color:var(--primary);font-size:12px;text-decoration:none;margin-right:8px">Download</a>
-            @else
-              <a href="{{ route('portal.surat.cetak', $s->id) }}" target="_blank" style="color:var(--primary);font-size:12px;text-decoration:none;margin-right:8px">🖨️ PDF</a>
-              <a href="{{ route('portal.surat.download-word', $s->id) }}" style="color:#2b579a;font-size:12px;text-decoration:none;margin-right:8px">⬇️ Word</a>
-              <a href="{{ route('portal.surat.edit-isi', $s->id) }}" style="color:var(--text-muted);font-size:12px;text-decoration:none;margin-right:8px">✏️ Edit</a>
-            @endif
-            <form method="POST" action="{{ route('portal.surat.destroy', $s->id) }}" style="display:inline" onsubmit="return confirm('Hapus surat ini dari arsip?')">
-              @csrf @method('DELETE')
-              <button type="submit" style="color:var(--danger);font-size:12px;background:none;border:none;cursor:pointer;padding:0">Hapus</button>
-            </form>
-          </td>
-        </tr>
-      @empty
-        <tr><td colspan="6" style="text-align:center;color:var(--text-muted)">Belum ada surat di arsip.</td></tr>
-      @endforelse
-    </tbody>
-  </table>
+<!-- Modal Upload Surat Lama (Fisik) -->
+<div id="modalUploadLama" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4" style="display:none;">
+  <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl relative animate-in fade-in zoom-in-95 duration-150">
+    
+    <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary text-xl">upload_file</span>
+        <h3 class="font-bold text-slate-800 text-sm">Upload Surat Fisik / Lama</h3>
+      </div>
+      <button type="button" onclick="document.getElementById('modalUploadLama').style.display='none'" class="text-slate-400 hover:text-slate-600">
+        <span class="material-symbols-outlined text-base">close</span>
+      </button>
+    </div>
 
-  <div style="margin-top:16px">{{ $surat->links() }}</div>
-</div>
-
-{{-- ============ MODAL UPLOAD SURAT LAMA ============ --}}
-<div id="modalUploadLama" style="display:none;position:fixed;inset:0;background:rgba(11,31,54,.55);z-index:999;align-items:center;justify-content:center;padding:20px">
-  <div style="background:#fff;border-radius:14px;max-width:440px;width:100%;padding:28px;position:relative;max-height:90vh;overflow-y:auto">
-    <div style="font-size:16px;font-weight:800;margin-bottom:4px">📤 Upload Surat Lama</div>
-    <p style="font-size:12px;color:var(--text-muted);margin-bottom:20px">Untuk surat yang sudah pernah dibuat manual (di luar sistem) dan ingin ikut diarsipkan di sini.</p>
-
-    <form method="POST" action="{{ route('portal.surat.upload-lama') }}" enctype="multipart/form-data">
+    <form method="POST" action="{{ route('portal.surat.upload-lama') }}" enctype="multipart/form-data" class="space-y-3.5 mt-4">
       @csrf
 
-      <div style="margin-bottom:14px">
-        <label style="font-size:12px;font-weight:700;display:block;margin-bottom:6px">Kategori Surat *</label>
-        <select name="kategori" id="kategoriUpload" required onchange="isiNomorOtomatis()" style="width:100%;border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-size:13px">
-          <option value="">— Pilih Kategori —</option>
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Kategori Surat *</label>
+        <select name="kategori" id="kategoriUpload" required onchange="isiNomorOtomatis()" 
+                class="w-full rounded-xl border-slate-200 text-xs px-3 py-2 text-slate-700 focus:ring-primary shadow-2xs">
+          <option value="">-- Pilih Kategori --</option>
           @foreach($daftarKategori as $kat)
             <option value="{{ $kat }}">{{ $kat }}</option>
           @endforeach
+          <option value="Surat Masuk">Surat Masuk (Eksternal)</option>
+          <option value="Surat Keluar Manual">Surat Keluar Manual</option>
         </select>
       </div>
 
-      <div style="margin-bottom:14px">
-        <label style="font-size:12px;font-weight:700;display:block;margin-bottom:6px">Nomor Surat *</label>
-        <input type="text" name="no_surat" id="noSuratUpload" required placeholder="cth: 001/SDN.SWH4/VII/2026"
-               style="width:100%;border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-family:inherit;font-size:13px">
-        <small style="color:var(--text-muted)">Terisi otomatis begitu kategori dipilih, tetap bisa diedit manual.</small>
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Nomor Surat *</label>
+        <input type="text" name="no_surat" id="noSuratUpload" required placeholder="cth: 001/421.2/SDN.SW4-VI/X/2026"
+               class="w-full rounded-xl border-slate-200 text-xs px-3 py-2 text-slate-800 font-mono focus:ring-primary shadow-2xs">
       </div>
 
-      <div style="margin-bottom:14px">
-        <label style="font-size:12px;font-weight:700;display:block;margin-bottom:6px">Tanggal Surat *</label>
-        <input type="date" name="tgl_surat" required value="{{ now()->format('Y-m-d') }}" style="width:100%;border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-size:13px">
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal Surat *</label>
+        <input type="date" name="tgl_surat" required value="{{ date('Y-m-d') }}" 
+               class="w-full rounded-xl border-slate-200 text-xs px-3 py-2 text-slate-800 focus:ring-primary shadow-2xs">
       </div>
 
-      <div style="margin-bottom:14px">
-        <label style="font-size:12px;font-weight:700;display:block;margin-bottom:6px">Perihal *</label>
-        <input type="text" name="perihal" required placeholder="cth: Surat Keterangan Siswa Aktif - Ahmad Fauzi"
-               style="width:100%;border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-family:inherit;font-size:13px">
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Perihal *</label>
+        <input type="text" name="perihal" required placeholder="cth: Undangan Sosialisasi PPDB"
+               class="w-full rounded-xl border-slate-200 text-xs px-3 py-2 text-slate-800 focus:ring-primary shadow-2xs">
       </div>
 
-      <div style="margin-bottom:14px">
-        <label style="font-size:12px;font-weight:700;display:block;margin-bottom:6px">Ditujukan Kepada</label>
-        <input type="text" name="ditujukan" placeholder="cth: Nama siswa / guru / pihak terkait"
-               style="width:100%;border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-family:inherit;font-size:13px">
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Ditujukan Kepada</label>
+        <input type="text" name="ditujukan" placeholder="cth: Kepala Dinas / Orang Tua Siswa"
+               class="w-full rounded-xl border-slate-200 text-xs px-3 py-2 text-slate-800 focus:ring-primary shadow-2xs">
       </div>
 
-      <div style="margin-bottom:20px">
-        <label style="font-size:12px;font-weight:700;display:block;margin-bottom:6px">File Surat *</label>
-        <label for="fileSuratUpload" style="display:block;border:2px dashed var(--border);border-radius:10px;padding:24px;text-align:center;cursor:pointer">
-          <div style="font-size:24px;margin-bottom:6px">📄</div>
-          <div style="font-size:12px;font-weight:600" id="labelFileUpload">Klik untuk pilih file (PDF/DOCX)</div>
-          <div style="font-size:11px;color:var(--text-muted);margin-top:2px">Maks. 5MB</div>
-        </label>
-        <input type="file" name="file" id="fileSuratUpload" accept=".pdf,.doc,.docx" required style="display:none"
-               onchange="document.getElementById('labelFileUpload').textContent = this.files[0]?.name || 'Klik untuk pilih file (PDF/DOCX)'">
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">File Dokumen Fisik *</label>
+        <input type="file" name="file" accept=".pdf,.doc,.docx" required 
+               class="w-full rounded-xl border-slate-200 text-xs px-3 py-2 text-slate-700 file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-primary/10 file:text-primary hover:file:bg-primary/20">
+        <p class="text-[10px] text-slate-400 mt-1">Format: PDF, DOC, atau DOCX. Maksimal 5MB.</p>
       </div>
 
-      <div style="display:flex;justify-content:flex-end;gap:10px">
-        <button type="button" onclick="document.getElementById('modalUploadLama').style.display='none'" style="background:#eee;color:var(--text-main);border:none;border-radius:8px;padding:10px 20px;font-size:13px;font-weight:600;cursor:pointer">Batal</button>
-        <button type="submit" style="background:var(--primary);color:#fff;border:none;border-radius:8px;padding:10px 20px;font-size:13px;font-weight:700;cursor:pointer">💾 Simpan ke Arsip</button>
+      <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+        <button type="button" onclick="document.getElementById('modalUploadLama').style.display='none'"
+                class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl text-xs font-semibold">
+          Batal
+        </button>
+        <button type="submit" 
+                class="px-5 py-2 bg-primary hover:bg-primary-dark text-white rounded-xl text-xs font-bold shadow-sm">
+          Simpan ke Arsip
+        </button>
       </div>
+
     </form>
+
   </div>
 </div>
 
 <script>
-// Isi nomor surat otomatis dengan pola sederhana saat kategori dipilih — tetap bisa diedit manual
 function isiNomorOtomatis() {
-    const kategori = document.getElementById('kategoriUpload').value;
-    const input = document.getElementById('noSuratUpload');
-    if (kategori && ! input.value) {
-        const bulan = new Date().getMonth() + 1;
-        const romawi = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'][bulan - 1];
-        input.value = '001/SDN.SW4-VI/' + romawi + '/' + new Date().getFullYear();
-    }
+  const kat = document.getElementById('kategoriUpload').value;
+  const input = document.getElementById('noSuratUpload');
+  if (kat && !input.value) {
+    const bulan = new Date().getMonth() + 1;
+    const romawi = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'][bulan - 1];
+    input.value = '001/421.2/SDN.SW4-VI/' + romawi + '/' + new Date().getFullYear();
+  }
 }
 </script>
 @endsection

@@ -81,7 +81,9 @@ class DatabaseSeeder extends Seeder
         }
 
         $this->call([
+            SiswaSeeder::class,
             DemoContentSeeder::class,
+            NaskahTemplateSeeder::class,
         ]);
     }
 }

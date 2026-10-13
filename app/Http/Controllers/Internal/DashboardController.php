@@ -14,7 +14,7 @@ class DashboardController extends Controller
     public function index()
     {
         return view('internal.dashboard', [
-            'totalSiswa'   => Siswa::where('status', 'aktif')->count(),
+            'totalSiswa'   => Siswa::whereIn('status', ['aktif', 'mutasi_masuk'])->count(),
             'totalGuru'    => Guru::where('aktif', true)->count(),
             'totalKelas'   => Kelas::count(),
             'totalBerita'  => Konten::where('jenis', 'berita')->where('published', true)->count(),

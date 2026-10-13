@@ -1,98 +1,334 @@
 @extends('layouts.public')
 
-@section('title', 'Alumni - SDN Sawahan 4')
+@section('title', 'Data Tracer Alumni - SDN Sawahan IV/343 Surabaya')
 
 @section('content')
-<div style="max-width:1200px;margin:0 auto;padding:40px 24px">
 
-  <div style="background:#fff;border-radius:14px;padding:24px;margin-bottom:20px;border:1px solid var(--gray2)">
-    <div style="font-size:20px;font-weight:800;color:var(--text)">👥 Data Alumni SDN Sawahan 4</div>
-    <div style="font-size:12px;color:var(--text3);margin-top:4px">Profil Lulusan · NISN · Sekolah Lanjutan</div>
-  </div>
+<!-- ========================================================
+     HEADER & KEY STATS (Stitch Design)
+======================================================== -->
+<section class="relative w-full bg-gradient-to-b from-[#0288d1]/15 via-surface-ice-soft to-background overflow-hidden py-12 sm:py-16 border-b border-border-ice-subtle">
+  <div class="absolute -top-32 -right-24 w-96 h-96 rounded-full bg-shield-sky-bright/20 blur-3xl pointer-events-none"></div>
 
-  <form method="GET" action="{{ route('alumni.index') }}" style="display:flex;gap:8px;margin-bottom:16px">
-    <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari nama atau NISN..."
-           style="flex:1;border:1.5px solid var(--gray2);border-radius:8px;padding:10px 14px;font-family:inherit;font-size:13px;outline:none">
-    <select name="angkatan" onchange="this.form.submit()" style="border:1.5px solid var(--gray2);border-radius:8px;padding:10px 14px;font-size:13px">
-      <option value="">Semua Angkatan</option>
-      @foreach($daftarAngkatan as $th)
-        <option value="{{ $th }}" {{ request('angkatan') == $th ? 'selected' : '' }}>{{ $th }}</option>
-      @endforeach
-    </select>
-  </form>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="flex items-center gap-2 text-on-surface-variant text-xs font-bold uppercase tracking-wider mb-3">
+      <span class="inline-flex items-center gap-1 text-[#0288d1]">
+        <span class="material-symbols-outlined text-[16px]">school</span>
+        Tracer Study Lulusan
+      </span>
+      <span>•</span>
+      <span>SDN Sawahan IV/343 Surabaya</span>
+    </div>
 
-  <div style="font-size:12px;color:var(--text3);margin-bottom:16px">Menampilkan {{ $alumni->total() }} alumni</div>
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+      <div class="max-w-3xl">
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-on-surface tracking-tight">
+          Data Alumni &amp; <span class="text-[#0288d1]">Rekam Jejak Prestasi</span>
+        </h1>
+        <p class="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">
+          Dokumentasi persebaran lulusan SDN Sawahan IV/343 Surabaya menuju jenjang Sekolah Menengah Pertama (SMP/MTs) negeri dan swasta unggulan.
+        </p>
+      </div>
 
-  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px">
-    @forelse($alumni as $a)
-      @php $siswa = $a->siswa @endphp
-      <div style="background:#fff;border-radius:12px;border:1px solid var(--gray2);overflow:hidden">
-        <div style="background:linear-gradient(135deg,var(--sec-lt),var(--sec-mid));height:90px;position:relative;display:flex;align-items:center;justify-content:center">
-          <span style="position:absolute;top:8px;right:8px;background:rgba(11,31,54,.75);color:#fff;font-size:10px;font-weight:700;padding:3px 10px;border-radius:10px">{{ $a->angkatan }}</span>
-          <span style="font-size:36px">{{ optional($siswa)->jenis_kelamin == 'L' ? '👦' : '👧' }}</span>
+      <div class="inline-flex items-center gap-3 px-4 py-2 bg-white/90 backdrop-blur border border-border-ice-subtle rounded-2xl shadow-sm self-start lg:self-auto">
+        <span class="material-symbols-outlined text-primary text-[20px]">groups</span>
+        <div class="flex flex-col text-xs">
+          <span class="text-[10px] text-slate-500 font-bold uppercase">Total Alumni Publik</span>
+          <span class="font-bold text-on-surface">{{ $alumni->total() }} Siswa Terdata</span>
         </div>
-        <div style="padding:14px">
-          <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:2px">{{ $siswa->nama_lengkap ?? '-' }}</div>
-          <div style="font-size:10px;color:var(--text3);margin-bottom:8px">NISN: {{ $siswa->nisn ?? '-' }}</div>
-          <span style="display:inline-block;background:var(--sec-lt);color:var(--secondary);font-size:10px;font-weight:600;padding:4px 10px;border-radius:6px;margin-bottom:8px">{{ $a->sekolah_lanjut ?: 'Sekolah lanjutan belum diisi' }}</span>
-          <div style="font-size:11px;color:#1a7a4a;font-weight:600;margin-bottom:8px">✅ Diterima</div>
-          <button type="button" onclick="document.getElementById('modalAlumni{{ $a->id }}').style.display='flex'"
-                  style="background:none;border:none;color:var(--third);font-size:11px;font-weight:600;cursor:pointer;padding:0">🔍 Klik untuk detail</button>
+      </div>
+    </div>
+
+    <!-- Quick Stats Bento -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white/90 backdrop-blur p-4 rounded-2xl border border-border-ice-subtle shadow-sm flex items-center gap-3">
+        <div class="w-12 h-12 rounded-xl bg-sky-100 flex items-center justify-center text-primary shrink-0">
+          <span class="material-symbols-outlined text-[24px]">trending_up</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="text-xl sm:text-2xl font-bold text-on-surface">100%</span>
+          <span class="text-xs text-slate-500 truncate">Tingkat Kelulusan</span>
         </div>
       </div>
 
-      <div id="modalAlumni{{ $a->id }}" style="display:none;position:fixed;inset:0;background:rgba(11,31,54,.6);z-index:999;align-items:center;justify-content:center;padding:20px">
-        <div style="background:#fff;border-radius:14px;max-width:420px;width:100%;max-height:85vh;overflow-y:auto;position:relative;padding:32px 28px">
-          <button type="button" onclick="document.getElementById('modalAlumni{{ $a->id }}').style.display='none'"
-                  style="position:absolute;top:16px;right:16px;background:var(--gray1);border:none;color:var(--text2);width:30px;height:30px;border-radius:8px;font-size:15px;cursor:pointer">✕</button>
+      <div class="bg-white/90 backdrop-blur p-4 rounded-2xl border border-border-ice-subtle shadow-sm flex items-center gap-3">
+        <div class="w-12 h-12 rounded-xl bg-emerald-100 flex items-center justify-center text-tertiary shrink-0">
+          <span class="material-symbols-outlined text-[24px]">verified</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="text-xl sm:text-2xl font-bold text-on-surface">SMP Negeri</span>
+          <span class="text-xs text-slate-500 truncate">Zonasi &amp; Prestasi</span>
+        </div>
+      </div>
 
-          <div style="text-align:center;margin-bottom:20px">
-            <div style="width:72px;height:72px;border-radius:50%;background:var(--sec-lt);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:34px">
-              {{ optional($siswa)->jenis_kelamin == 'L' ? '👦' : '👧' }}
-            </div>
-            <div style="font-size:18px;font-weight:800;color:var(--text)">{{ $siswa->nama_lengkap ?? '-' }}</div>
-            <div style="font-size:12px;color:var(--third)">NISN: {{ $siswa->nisn ?? '-' }} · Angkatan {{ $a->angkatan }}</div>
+      <div class="bg-white/90 backdrop-blur p-4 rounded-2xl border border-border-ice-subtle shadow-sm flex items-center gap-3">
+        <div class="w-12 h-12 rounded-xl bg-indigo-100 flex items-center justify-center text-secondary shrink-0">
+          <span class="material-symbols-outlined text-[24px]">account_balance</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="text-xl sm:text-2xl font-bold text-on-surface">SMP Swasta</span>
+          <span class="text-xs text-slate-500 truncate">Sekolah Favorit</span>
+        </div>
+      </div>
+
+      <div class="bg-white/90 backdrop-blur p-4 rounded-2xl border border-border-ice-subtle shadow-sm flex items-center gap-3">
+        <div class="w-12 h-12 rounded-xl bg-amber-100 flex items-center justify-center text-[#f59e0b] shrink-0">
+          <span class="material-symbols-outlined text-[24px]">history</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="text-xl sm:text-2xl font-bold text-on-surface">{{ count($daftarAngkatan) }}</span>
+          <span class="text-xs text-slate-500 truncate">Angkatan Terarsip</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================
+     PENCARIAN & FILTER ANGKATAN
+======================================================== -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <form method="GET" action="{{ route('alumni.index') }}" 
+        class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-border-ice-subtle flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+    
+    <div class="flex items-center gap-3 flex-1">
+      <div class="relative flex-1">
+        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">search</span>
+        <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari nama alumni atau NISN..."
+               class="w-full pl-9 pr-4 py-2.5 bg-surface-ice-soft border border-border-ice-subtle rounded-xl text-xs text-on-surface placeholder:text-slate-400 focus:outline-none focus:border-primary focus:bg-white transition-all"/>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <div class="relative">
+        <select name="angkatan" onchange="this.form.submit()" 
+                class="px-4 py-2.5 bg-surface-ice-soft border border-border-ice-subtle rounded-xl text-xs font-bold text-slate-700 focus:outline-none focus:border-primary cursor-pointer pr-8">
+          <option value="">Semua Angkatan</option>
+          @foreach($daftarAngkatan as $th)
+            <option value="{{ $th }}" {{ request('angkatan') == $th ? 'selected' : '' }}>
+              Lulusan Angkatan {{ $th }}
+            </option>
+          @endforeach
+        </select>
+      </div>
+
+      <button type="submit" class="px-5 py-2.5 bg-primary hover:bg-primary-dark text-white rounded-xl text-xs font-bold transition-colors shadow-xs">
+        Filter
+      </button>
+
+      @if(request('q') || request('angkatan'))
+        <a href="{{ route('alumni.index') }}" class="p-2.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl text-xs font-bold transition-colors" title="Reset Filter">
+          <span class="material-symbols-outlined text-[16px] block">refresh</span>
+        </a>
+      @endif
+    </div>
+  </form>
+</section>
+
+<!-- ========================================================
+     GRID KARTU ALUMNI
+======================================================== -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+    @forelse($alumni as $a)
+      @php
+        $siswa = $a->siswa;
+        $fotoPath = $a->foto ?: ($siswa->foto ?? null);
+        $hasFoto = $fotoPath && \Illuminate\Support\Facades\Storage::disk('public')->exists($fotoPath);
+        $fotoUrl = $hasFoto ? asset('storage/' . $fotoPath) : null;
+      @endphp
+      <div class="bg-white rounded-3xl overflow-hidden border border-border-ice-subtle shadow-sm hover:shadow-lg hover:border-primary transition-all flex flex-col justify-between group">
+        
+        <div>
+          <!-- Card Header Area -->
+          <div class="p-4 bg-gradient-to-r from-surface-ice-soft to-[#eef4ff] border-b border-border-ice-subtle/70 flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-primary text-white shadow-2xs">
+              Lulusan Th. {{ $a->angkatan }}
+            </span>
+            <span class="inline-flex items-center gap-1 text-[10px] font-bold text-tertiary bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+              <span class="material-symbols-outlined text-[13px]">check_circle</span> Diterima
+            </span>
           </div>
 
-          <table style="width:100%;font-size:13px;border-collapse:collapse">
-            <tr>
-              <td style="padding:8px 0;font-weight:700;color:var(--text);width:130px;vertical-align:top">Nama</td>
-              <td style="padding:8px 0;color:var(--text3)">: {{ $siswa->nama_lengkap ?? '-' }}</td>
-            </tr>
-            <tr style="border-top:1px solid var(--gray1)">
-              <td style="padding:8px 0;font-weight:700;color:var(--text);vertical-align:top">NIS</td>
-              <td style="padding:8px 0;color:var(--text3)">: {{ $siswa->nis ?? '-' }}</td>
-            </tr>
-            <tr style="border-top:1px solid var(--gray1)">
-              <td style="padding:8px 0;font-weight:700;color:var(--text);vertical-align:top">Cita-cita</td>
-              <td style="padding:8px 0;color:var(--text3)">: {{ $a->cita_cita ?: '-' }}</td>
-            </tr>
-            <tr style="border-top:1px solid var(--gray1)">
-              <td style="padding:8px 0;font-weight:700;color:var(--text);vertical-align:top">Tahun Lulus</td>
-              <td style="padding:8px 0;color:var(--text3)">: {{ $a->angkatan }}</td>
-            </tr>
-            <tr style="border-top:1px solid var(--gray1)">
-              <td style="padding:8px 0;font-weight:700;color:var(--text);vertical-align:top">Melanjutkan<br>Sekolah Di</td>
-              <td style="padding:8px 0;color:var(--text3)">: {{ $a->sekolah_lanjut ?: '-' }}</td>
-            </tr>
-            <tr style="border-top:1px solid var(--gray1)">
-              <td style="padding:8px 0;font-weight:700;color:var(--text);vertical-align:top">Ijazah</td>
-              <td style="padding:8px 0;color:var(--text3)">
-                @if(optional($siswa)->ijazah)
-                  : <span style="color:#1a7a4a;font-weight:600">Tersedia</span>
+          <!-- Card Body -->
+          <div class="p-5 space-y-4">
+            <div class="flex items-center gap-3.5">
+              <!-- Foto Siswa Alumni dengan Fallback Icon -->
+              <div class="relative w-14 h-14 rounded-2xl overflow-hidden shadow-sm shrink-0 bg-gradient-to-br from-primary/10 to-primary/20 border border-border-ice-subtle flex items-center justify-center">
+                @if($fotoUrl)
+                  <img src="{{ $fotoUrl }}" alt="{{ $siswa->nama_lengkap ?? 'Alumni' }}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"/>
+                  <div class="w-full h-full hidden items-center justify-center font-extrabold text-primary text-lg bg-sky-50">
+                    {{ strtoupper(substr($siswa->nama_lengkap ?? 'A', 0, 1)) }}
+                  </div>
                 @else
-                  : -
+                  <div class="w-full h-full flex items-center justify-center font-extrabold text-primary text-lg bg-sky-50">
+                    {{ strtoupper(substr($siswa->nama_lengkap ?? 'A', 0, 1)) }}
+                  </div>
                 @endif
-              </td>
-            </tr>
-          </table>
+              </div>
+              <div class="min-w-0 flex-1">
+                <h3 class="font-extrabold text-sm text-on-surface group-hover:text-primary transition-colors truncate">
+                  {{ $siswa->nama_lengkap ?? '-' }}
+                </h3>
+                <p class="text-[11px] text-slate-500 font-mono mt-0.5 truncate">
+                  NIS: {{ $siswa->nis ?? '-' }} • NISN: {{ $siswa->nisn ?? '-' }}
+                </p>
+                <p class="text-[10px] text-slate-500 mt-0.5">
+                  {{ optional($siswa)->jenis_kelamin == 'L' ? '👦 Laki-laki' : '👧 Perempuan' }}
+                </p>
+              </div>
+            </div>
+
+            <div class="space-y-2 text-xs">
+              <!-- Sekolah Lanjutan -->
+              <div class="p-3 rounded-2xl bg-surface-ice-soft border border-border-ice-subtle/60">
+                <span class="text-[10px] font-bold text-slate-400 block uppercase">Melanjutkan ke SMP:</span>
+                <span class="font-bold text-primary text-xs block truncate mt-0.5">
+                  {{ $a->sekolah_lanjut ?: 'SMP Lanjutan Belum Diisi' }}
+                </span>
+              </div>
+
+              <!-- Jalur Masuk (Pengganti Cita-cita) -->
+              <div class="p-2.5 rounded-xl bg-sky-50/80 border border-sky-200/70 text-[11px] text-sky-900 flex items-center justify-between">
+                <span class="text-[10px] font-bold text-sky-700 uppercase">Jalur Masuk:</span>
+                <span class="font-extrabold text-sky-800 truncate">{{ $a->jalur_masuk ?: 'Jalur Zonasi' }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Footer Trigger -->
+        <div class="p-4 bg-surface-container-low/40 border-t border-border-ice-subtle/50 flex items-center justify-between">
+          <button type="button" onclick="openModalAlumni('{{ $a->id }}')" 
+                  class="text-xs font-bold text-primary hover:text-primary-dark flex items-center gap-1 cursor-pointer">
+            <span class="material-symbols-outlined text-[15px]">info</span>
+            <span>Rincian Kelulusan</span>
+          </button>
+          @if(optional($siswa)->ijazah)
+            <span class="text-[10px] text-tertiary font-bold flex items-center gap-0.5 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200" title="Ijazah Digital Terarsip">
+              <span class="material-symbols-outlined text-[13px]">file_present</span> Ijazah Ada
+            </span>
+          @else
+            <span class="text-[10px] text-slate-400 font-medium">Belum Ada Scan</span>
+          @endif
+        </div>
+
+      </div>
+
+      <!-- Modal Detail Alumni -->
+      <div id="modalAlumni{{ $a->id }}" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-border-ice-subtle animate-in fade-in zoom-in duration-200">
+          
+          <div class="p-6 bg-gradient-to-r from-primary to-shield-sky-vibrant text-white relative text-center">
+            <button type="button" onclick="closeModalAlumni('{{ $a->id }}')" 
+                    class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition-colors">
+              <span class="material-symbols-outlined text-sm">close</span>
+            </button>
+            <div class="w-20 h-20 rounded-full overflow-hidden mx-auto shadow-md border-2 border-white/80 bg-white/20 flex items-center justify-center mb-2">
+              @if($fotoUrl)
+                <img src="{{ $fotoUrl }}" alt="{{ $siswa->nama_lengkap ?? 'Alumni' }}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"/>
+                <div class="w-full h-full hidden items-center justify-center font-extrabold text-white text-2xl">
+                  {{ strtoupper(substr($siswa->nama_lengkap ?? 'A', 0, 1)) }}
+                </div>
+              @else
+                <div class="w-full h-full flex items-center justify-center font-extrabold text-white text-2xl">
+                  {{ strtoupper(substr($siswa->nama_lengkap ?? 'A', 0, 1)) }}
+                </div>
+              @endif
+            </div>
+            <h3 class="font-extrabold text-lg text-white leading-tight">{{ $siswa->nama_lengkap ?? '-' }}</h3>
+            <p class="text-xs text-white/80 mt-1">NISN: {{ $siswa->nisn ?? '-' }} • Lulusan Th. {{ $a->angkatan }}</p>
+          </div>
+
+          <div class="p-6 space-y-3 text-xs">
+            <div class="flex justify-between py-2 border-b border-slate-100">
+              <span class="font-bold text-slate-500">Nomor Induk Siswa (NIS)</span>
+              <span class="font-mono text-on-surface font-semibold">{{ $siswa->nis ?? '-' }}</span>
+            </div>
+            <div class="flex justify-between py-2 border-b border-slate-100">
+              <span class="font-bold text-slate-500">Nomor Induk Siswa Nasional (NISN)</span>
+              <span class="font-mono text-on-surface font-semibold">{{ $siswa->nisn ?? '-' }}</span>
+            </div>
+            <div class="flex justify-between py-2 border-b border-slate-100">
+              <span class="font-bold text-slate-500">Jenis Kelamin</span>
+              <span class="text-on-surface font-semibold">{{ optional($siswa)->jenis_kelamin == 'L' ? 'Laki-laki' : 'Perempuan' }}</span>
+            </div>
+            <div class="flex justify-between py-2 border-b border-slate-100">
+              <span class="font-bold text-slate-500">Tahun Kelulusan</span>
+              <span class="text-on-surface font-semibold">Tahun {{ $a->angkatan }}</span>
+            </div>
+            <div class="flex justify-between py-2 border-b border-slate-100">
+              <span class="font-bold text-slate-500">Melanjutkan ke SMP</span>
+              <span class="font-bold text-primary">{{ $a->sekolah_lanjut ?: '-' }}</span>
+            </div>
+            <div class="flex justify-between py-2 border-b border-slate-100">
+              <span class="font-bold text-slate-500">Jalur Masuk SMP</span>
+              <span class="font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded border border-sky-200">{{ $a->jalur_masuk ?: 'Jalur Zonasi' }}</span>
+            </div>
+            <div class="flex justify-between py-2 items-center">
+              <span class="font-bold text-slate-500">Pemindaian Ijazah</span>
+              <div>
+                @if(optional($siswa)->ijazah)
+                  <a href="{{ route('alumni.ijazah.preview', $a->id) }}" target="_blank" 
+                     class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 text-tertiary border border-emerald-200 font-bold text-[11px] hover:bg-emerald-100 transition-colors">
+                    <span class="material-symbols-outlined text-[14px]">visibility</span>
+                    <span>Lihat Berkas Ijazah</span>
+                  </a>
+                @else
+                  <span class="text-slate-400 font-medium">Belum Ada Pindaian</span>
+                @endif
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 bg-surface-ice-soft border-t border-border-ice-subtle flex justify-end">
+            <button type="button" onclick="closeModalAlumni('{{ $a->id }}')" 
+                    class="px-5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold transition-colors">
+              Tutup
+            </button>
+          </div>
+
         </div>
       </div>
     @empty
-      <p style="color:var(--text3);grid-column:1/-1">Belum ada data alumni.</p>
+      <div class="col-span-4 p-12 text-center bg-white rounded-3xl border border-dashed border-slate-300">
+        <span class="material-symbols-outlined text-4xl text-slate-400 mb-2 block">person_search</span>
+        <p class="font-bold text-sm text-slate-600">Tidak ada data alumni yang cocok dengan pencarian.</p>
+        <p class="text-xs text-slate-400 mt-1">Gunakan kata kunci pencarian lain atau pilih Semua Angkatan.</p>
+      </div>
     @endforelse
   </div>
 
-  <div style="margin-top:24px">{{ $alumni->links() }}</div>
-</div>
+  <div class="mt-8 flex justify-center">
+    {{ $alumni->links() }}
+  </div>
+</section>
+
 @endsection
+
+@push('scripts')
+<script>
+  function openModalAlumni(id) {
+    const modal = document.getElementById('modalAlumni' + id);
+    if (modal) {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+  }
+
+  function closeModalAlumni(id) {
+    const modal = document.getElementById('modalAlumni' + id);
+    if (modal) {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+  }
+
+  window.addEventListener('click', (e) => {
+    if (e.target.id && e.target.id.startsWith('modalAlumni')) {
+      e.target.classList.add('hidden');
+      e.target.classList.remove('flex');
+    }
+  });
+</script>
+@endpush

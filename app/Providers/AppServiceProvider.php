@@ -29,7 +29,15 @@ class AppServiceProvider extends ServiceProvider
 
             $isAdmin = auth()->user()->role->nama_role === 'Admin';
 
+            $tahunAjaranAktif = null;
+            try {
+                $tahunAjaranAktif = \App\Models\TahunAjaran::where('status', 'aktif')->first();
+            } catch (\Throwable $e) {
+                // Table might not exist during early migration
+            }
+
             $view->with([
+                'tahunAjaranAktif' => $tahunAjaranAktif,
                 'jumlahDokumenMenunggu' => $isAdmin
                     ? \App\Models\DokumenGuru::where('status_verifikasi', 'menunggu')->count()
                     : 0,

@@ -24,18 +24,20 @@ class DemoContentSeeder extends Seeder
     private function seedAlumni(): void
     {
         $dataAlumni = [
-            ['nis' => '2019001', 'nisn' => '0123456789', 'nama' => 'Ahmad Fauzi', 'jk' => 'L', 'angkatan' => 2024, 'sekolah' => 'SMPN 3 Surabaya', 'cita' => 'Insinyur'],
-            ['nis' => '2019002', 'nisn' => '0123456790', 'nama' => 'Siti Rahayu', 'jk' => 'P', 'angkatan' => 2024, 'sekolah' => 'SMP Al-Falah', 'cita' => 'Dokter'],
-            ['nis' => '2019003', 'nisn' => '0123456791', 'nama' => 'Budi Santoso', 'jk' => 'L', 'angkatan' => 2024, 'sekolah' => 'SMPN 10 Surabaya', 'cita' => 'Guru'],
-            ['nis' => '2018004', 'nisn' => '0123456792', 'nama' => 'Dewi Lestari', 'jk' => 'P', 'angkatan' => 2023, 'sekolah' => 'SMP YPM 1', 'cita' => 'Arsitek'],
-            ['nis' => '2018005', 'nisn' => '0123456793', 'nama' => 'Rizki Pratama', 'jk' => 'L', 'angkatan' => 2023, 'sekolah' => 'SMPN 6 Surabaya', 'cita' => 'Polisi'],
-            ['nis' => '2018006', 'nisn' => '0123456794', 'nama' => 'Nur Aisyah', 'jk' => 'P', 'angkatan' => 2023, 'sekolah' => 'SMP Muhammadiyah 5', 'cita' => null],
-            ['nis' => '2017007', 'nisn' => '0123456795', 'nama' => 'Fajar Hidayat', 'jk' => 'L', 'angkatan' => 2022, 'sekolah' => 'SMPN 1 Surabaya', 'cita' => 'Pilot'],
-            ['nis' => '2017008', 'nisn' => '0123456796', 'nama' => 'Putri Amalia', 'jk' => 'P', 'angkatan' => 2022, 'sekolah' => 'SMP Negeri 5', 'cita' => 'Chef'],
+            ['nis' => '2019001', 'nisn' => '0123456789', 'nama' => 'Ahmad Fauzi', 'jk' => 'L', 'angkatan' => 2024, 'sekolah' => 'SMPN 3 Surabaya', 'jalur' => 'Jalur Zonasi', 'foto' => 'alumni/alumni1.jpg'],
+            ['nis' => '2019002', 'nisn' => '0123456790', 'nama' => 'Siti Rahayu', 'jk' => 'P', 'angkatan' => 2024, 'sekolah' => 'SMP Al-Falah Surabaya', 'jalur' => 'Jalur Prestasi Nilai Rapor', 'foto' => 'alumni/alumni2.jpg'],
+            ['nis' => '2019003', 'nisn' => '0123456791', 'nama' => 'Budi Santoso', 'jk' => 'L', 'angkatan' => 2024, 'sekolah' => 'SMPN 10 Surabaya', 'jalur' => 'Jalur Zonasi', 'foto' => null],
+            ['nis' => '2018004', 'nisn' => '0123456792', 'nama' => 'Dewi Lestari', 'jk' => 'P', 'angkatan' => 2023, 'sekolah' => 'SMP YPM 1 Surabaya', 'jalur' => 'Jalur Prestasi Lomba', 'foto' => 'alumni/alumni3.jpg'],
+            ['nis' => '2018005', 'nisn' => '0123456793', 'nama' => 'Rizki Pratama', 'jk' => 'L', 'angkatan' => 2023, 'sekolah' => 'SMPN 6 Surabaya', 'jalur' => 'Jalur Zonasi', 'foto' => null],
+            ['nis' => '2018006', 'nisn' => '0123456794', 'nama' => 'Nur Aisyah', 'jk' => 'P', 'angkatan' => 2023, 'sekolah' => 'SMP Muhammadiyah 5', 'jalur' => 'Jalur Afirmasi (MBR)', 'foto' => null],
+            ['nis' => '2017007', 'nisn' => '0123456795', 'nama' => 'Fajar Hidayat', 'jk' => 'L', 'angkatan' => 2022, 'sekolah' => 'SMPN 1 Surabaya', 'jalur' => 'Jalur Prestasi Nilai Rapor', 'foto' => null],
+            ['nis' => '2017008', 'nisn' => '0123456796', 'nama' => 'Putri Amalia', 'jk' => 'P', 'angkatan' => 2022, 'sekolah' => 'SMP Negeri 5 Surabaya', 'jalur' => 'Jalur Zonasi', 'foto' => null],
         ];
 
+        $tahunAjaran = \App\Models\TahunAjaran::where('status', 'aktif')->first();
+
         foreach ($dataAlumni as $d) {
-            $siswa = Siswa::firstOrCreate(
+            $siswa = Siswa::updateOrCreate(
                 ['nis' => $d['nis']],
                 [
                     'nisn'         => $d['nisn'],
@@ -46,15 +48,31 @@ class DemoContentSeeder extends Seeder
                 ]
             );
 
-            Alumni::firstOrCreate(
+            Alumni::updateOrCreate(
                 ['siswa_id' => $siswa->id],
                 [
                     'angkatan'      => $d['angkatan'],
-                    'cita_cita'     => $d['cita'],
+                    'jalur_masuk'   => $d['jalur'],
                     'sekolah_lanjut'=> $d['sekolah'],
+                    'foto'          => $d['foto'],
                     'tampil_publik' => true,
                 ]
             );
+
+            // Berikan berkas ijazah untuk 2 alumni pertama sebagai sampel
+            if (in_array($d['nis'], ['2019001', '2019002']) && $tahunAjaran) {
+                \App\Models\Ijazah::updateOrCreate(
+                    ['siswa_id' => $siswa->id],
+                    [
+                        'no_ijazah'       => 'DN-05/D-SD/24/00' . substr($d['nis'], -3),
+                        'tahun_ajaran_id' => $tahunAjaran->id,
+                        'tgl_terbit'      => '2024-06-15',
+                        'file_scan'       => 'ijazah/ijazah-sample.jpg',
+                        'file_type'       => 'jpg',
+                        'diupload_oleh'   => \App\Models\User::first()->id,
+                    ]
+                );
+            }
         }
     }
 

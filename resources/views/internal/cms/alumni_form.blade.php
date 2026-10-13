@@ -47,9 +47,17 @@
     </div>
 
     <div style="margin-bottom:16px">
-      <label style="font-size:12px;font-weight:600;display:block;margin-bottom:6px">Cita-cita</label>
-      <input type="text" name="cita_cita" value="{{ old('cita_cita', $alumnus->cita_cita ?? '') }}" placeholder="Dokter, Insinyur, Guru..."
+      <label style="font-size:12px;font-weight:600;display:block;margin-bottom:6px">Jalur Masuk SMP (Prestasi / Zonasi / dll)</label>
+      <input type="text" name="jalur_masuk" list="opsiJalurMasuk" value="{{ old('jalur_masuk', $alumnus->jalur_masuk ?? '') }}" placeholder="Contoh: Jalur Zonasi / Jalur Prestasi / Jalur Afirmasi"
              style="width:100%;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-family:inherit;font-size:13px">
+      <datalist id="opsiJalurMasuk">
+        <option value="Jalur Zonasi">
+        <option value="Jalur Prestasi Nilai Rapor">
+        <option value="Jalur Prestasi Lomba">
+        <option value="Jalur Afirmasi (MBR)">
+        <option value="Jalur Perpindahan Tugas Orang Tua">
+      </datalist>
+      <small style="color:var(--text-muted);display:block;margin-top:4px">Jalur seleksi saat diterima di SMP/MTs lanjutan.</small>
     </div>
 
     <div style="margin-bottom:16px">

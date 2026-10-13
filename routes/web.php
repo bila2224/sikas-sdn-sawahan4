@@ -38,6 +38,7 @@ Route::get('/guru', [PublicController::class, 'guruIndex'])->name('guru.index');
 Route::get('/berita', [PublicController::class, 'beritaIndex'])->name('berita.index');
 Route::get('/berita/{slug}', [PublicController::class, 'beritaShow'])->name('berita.show');
 Route::get('/alumni', [PublicController::class, 'alumniIndex'])->name('alumni.index');
+Route::get('/alumni/{alumni}/ijazah', [PublicController::class, 'ijazahPreview'])->name('alumni.ijazah.preview');
 
 /*
 |--------------------------------------------------------------------------
@@ -233,8 +234,8 @@ Route::middleware('auth')->prefix('portal')->name('portal.')->group(function () 
     */
     Route::middleware('role:Admin,Guru Biasa')->prefix('kenaikan-kelas')->name('kenaikan-kelas.')->group(function () {
         Route::get('/', [KenaikanKelasController::class, 'start'])->name('start');
-        Route::post('/verifikasi', [KenaikanKelasController::class, 'verifikasi'])->name('verifikasi');
-        Route::post('/konfirmasi', [KenaikanKelasController::class, 'konfirmasi'])->name('konfirmasi');
+        Route::match(['GET', 'POST'], '/verifikasi', [KenaikanKelasController::class, 'verifikasi'])->name('verifikasi');
+        Route::match(['GET', 'POST'], '/konfirmasi', [KenaikanKelasController::class, 'konfirmasi'])->name('konfirmasi');
         Route::post('/proses', [KenaikanKelasController::class, 'proses'])->name('proses');
         Route::get('/selesai', [KenaikanKelasController::class, 'selesai'])->name('selesai');
     });

@@ -55,8 +55,8 @@
           @error('nama_lengkap') <small style="color:var(--danger)">{{ $message }}</small> @enderror
         </div>
         <div>
-          <label style="font-size:12px;font-weight:600;display:block;margin-bottom:6px">NIS</label>
-          <input type="text" name="nis" value="{{ old('nis', $s->nis ?? '') }}" placeholder="2024001"
+          <label style="font-size:12px;font-weight:600;display:block;margin-bottom:6px">NIS *</label>
+          <input type="text" name="nis" value="{{ old('nis', $s->nis ?? '') }}" required placeholder="2024001"
                  style="width:100%;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-family:inherit;font-size:13px">
           @error('nis') <small style="color:var(--danger)">{{ $message }}</small> @enderror
         </div>

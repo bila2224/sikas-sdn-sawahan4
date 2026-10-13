@@ -6,10 +6,10 @@
 <div class="page-header">
   <div class="ph-row">
     <div>
-      <h1>{{ $suratId ? '✏️ Edit Isi Surat' : '📝 Editor Surat' }}</h1>
+      <h1 class="flex items-center gap-2"><span class="material-symbols-outlined text-primary">{{ $suratId ? 'edit' : 'edit_document' }}</span> {{ $suratId ? 'Edit Isi Surat' : 'Editor Surat' }}</h1>
       <p>{{ $suratId ? 'Nomor: '.$meta['no_surat'] : 'Cek & edit isi surat sebelum diarsipkan — nanti masih bisa diedit lagi kalau perlu' }}</p>
     </div>
-    <a href="{{ $suratId ? route('portal.surat.cetak', $suratId) : route('portal.surat.pilih-template') }}" class="btn btn-ghost" style="text-decoration:none">← Batal</a>
+    <a href="{{ $suratId ? route('portal.surat.cetak', $suratId) : route('portal.surat.pilih-template') }}" class="btn btn-ghost" style="text-decoration:none"><span class="material-symbols-outlined" style="font-size:16px;vertical-align:middle">arrow_back</span> Batal</a>
   </div>
 </div>
 
@@ -20,13 +20,13 @@
     <button type="button" onclick="document.execCommand('italic')" title="Italic" style="width:32px;height:32px;border:1px solid var(--border);border-radius:6px;background:#fff;font-style:italic;cursor:pointer">I</button>
     <button type="button" onclick="document.execCommand('underline')" title="Underline" style="width:32px;height:32px;border:1px solid var(--border);border-radius:6px;background:#fff;text-decoration:underline;cursor:pointer">U</button>
     <span style="width:1px;background:var(--border);margin:2px 4px"></span>
-    <button type="button" onclick="document.execCommand('justifyLeft')" title="Rata Kiri" style="width:32px;height:32px;border:1px solid var(--border);border-radius:6px;background:#fff;cursor:pointer">⬅️</button>
-    <button type="button" onclick="document.execCommand('justifyCenter')" title="Rata Tengah" style="width:32px;height:32px;border:1px solid var(--border);border-radius:6px;background:#fff;cursor:pointer">↔️</button>
-    <button type="button" onclick="document.execCommand('justifyRight')" title="Rata Kanan" style="width:32px;height:32px;border:1px solid var(--border);border-radius:6px;background:#fff;cursor:pointer">➡️</button>
-    <button type="button" onclick="document.execCommand('justifyFull')" title="Rata Kanan-Kiri" style="width:32px;height:32px;border:1px solid var(--border);border-radius:6px;background:#fff;cursor:pointer">☰</button>
+    <button type="button" onclick="document.execCommand('justifyLeft')" title="Rata Kiri" style="width:32px;height:32px;border:1px solid var(--border);border-radius:6px;background:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center"><span class="material-symbols-outlined" style="font-size:18px">format_align_left</span></button>
+    <button type="button" onclick="document.execCommand('justifyCenter')" title="Rata Tengah" style="width:32px;height:32px;border:1px solid var(--border);border-radius:6px;background:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center"><span class="material-symbols-outlined" style="font-size:18px">format_align_center</span></button>
+    <button type="button" onclick="document.execCommand('justifyRight')" title="Rata Kanan" style="width:32px;height:32px;border:1px solid var(--border);border-radius:6px;background:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center"><span class="material-symbols-outlined" style="font-size:18px">format_align_right</span></button>
+    <button type="button" onclick="document.execCommand('justifyFull')" title="Rata Kanan-Kiri" style="width:32px;height:32px;border:1px solid var(--border);border-radius:6px;background:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center"><span class="material-symbols-outlined" style="font-size:18px">format_align_justify</span></button>
     <span style="width:1px;background:var(--border);margin:2px 4px"></span>
-    <button type="button" onclick="document.execCommand('insertOrderedList')" title="List Nomor" style="width:32px;height:32px;border:1px solid var(--border);border-radius:6px;background:#fff;cursor:pointer">1.</button>
-    <button type="button" onclick="document.execCommand('insertUnorderedList')" title="List Poin" style="width:32px;height:32px;border:1px solid var(--border);border-radius:6px;background:#fff;cursor:pointer">•≡</button>
+    <button type="button" onclick="document.execCommand('insertOrderedList')" title="List Nomor" style="width:32px;height:32px;border:1px solid var(--border);border-radius:6px;background:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center"><span class="material-symbols-outlined" style="font-size:18px">format_list_numbered</span></button>
+    <button type="button" onclick="document.execCommand('insertUnorderedList')" title="List Poin" style="width:32px;height:32px;border:1px solid var(--border);border-radius:6px;background:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center"><span class="material-symbols-outlined" style="font-size:18px">format_list_bulleted</span></button>
     <span style="width:1px;background:var(--border);margin:2px 4px"></span>
     <select onchange="if(this.value){document.execCommand('fontSize', false, this.value); this.value=''}" title="Ukuran Font" style="height:32px;border:1px solid var(--border);border-radius:6px;background:#fff;font-size:11px;cursor:pointer">
       <option value="">Ukuran</option>
@@ -37,13 +37,13 @@
       <option value="6">Judul</option>
     </select>
     <span style="width:1px;background:var(--border);margin:2px 4px"></span>
-    <button type="button" onclick="sisipkanTabelSurat()" title="Sisip Tabel" style="width:32px;height:32px;border:1px solid var(--border);border-radius:6px;background:#fff;cursor:pointer">▦</button>
-    <button type="button" onclick="document.getElementById('inGambarSurat').click()" title="Sisip Gambar / Logo" style="width:32px;height:32px;border:1px solid var(--border);border-radius:6px;background:#fff;cursor:pointer">🖼️</button>
+    <button type="button" onclick="sisipkanTabelSurat()" title="Sisip Tabel" style="width:32px;height:32px;border:1px solid var(--border);border-radius:6px;background:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center"><span class="material-symbols-outlined" style="font-size:18px">table_chart</span></button>
+    <button type="button" onclick="document.getElementById('inGambarSurat').click()" title="Sisip Gambar / Logo" style="width:32px;height:32px;border:1px solid var(--border);border-radius:6px;background:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center"><span class="material-symbols-outlined" style="font-size:18px">image</span></button>
     <input type="file" id="inGambarSurat" accept="image/*" style="display:none" onchange="sisipkanGambarSurat(this)">
     <span style="width:1px;background:var(--border);margin:2px 4px"></span>
-    <button type="button" onclick="document.execCommand('undo')" title="Undo" style="width:32px;height:32px;border:1px solid var(--border);border-radius:6px;background:#fff;cursor:pointer">↺</button>
-    <button type="button" onclick="document.execCommand('redo')" title="Redo" style="width:32px;height:32px;border:1px solid var(--border);border-radius:6px;background:#fff;cursor:pointer">↻</button>
-    <button type="button" onclick="document.execCommand('removeFormat')" title="Bersihkan Format" style="width:32px;height:32px;border:1px solid var(--border);border-radius:6px;background:#fff;cursor:pointer;font-size:11px">Tx</button>
+    <button type="button" onclick="document.execCommand('undo')" title="Undo" style="width:32px;height:32px;border:1px solid var(--border);border-radius:6px;background:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center"><span class="material-symbols-outlined" style="font-size:18px">undo</span></button>
+    <button type="button" onclick="document.execCommand('redo')" title="Redo" style="width:32px;height:32px;border:1px solid var(--border);border-radius:6px;background:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center"><span class="material-symbols-outlined" style="font-size:18px">redo</span></button>
+    <button type="button" onclick="document.execCommand('removeFormat')" title="Bersihkan Format" style="width:32px;height:32px;border:1px solid var(--border);border-radius:6px;background:#fff;cursor:pointer;font-size:11px"><span class="material-symbols-outlined" style="font-size:18px">format_clear</span></button>
   </div>
 
   {{-- ============ "KERTAS" — KOP SURAT + AREA EDIT ============ --}}
@@ -84,8 +84,9 @@
 
   <div style="display:flex;gap:10px;margin-top:16px">
     <a href="{{ $suratId ? route('portal.surat.cetak', $suratId) : route('portal.surat.pilih-template') }}" style="background:#eee;color:var(--text-main);border-radius:8px;padding:10px 24px;font-size:13px;font-weight:700;text-decoration:none">Batal</a>
-    <button type="submit" style="background:var(--primary);color:#fff;border:none;border-radius:8px;padding:10px 24px;font-size:13px;font-weight:700;cursor:pointer">
-      {{ $suratId ? '💾 Simpan Perubahan' : '💾 Simpan ke Arsip →' }}
+    <button type="submit" style="background:var(--primary);color:#fff;border:none;border-radius:8px;padding:10px 24px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px">
+      <span class="material-symbols-outlined" style="font-size:18px">save</span>
+      {{ $suratId ? 'Simpan Perubahan' : 'Simpan ke Arsip' }}
     </button>
   </div>
 </form>

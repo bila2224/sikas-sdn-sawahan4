@@ -1,61 +1,132 @@
 @extends('layouts.internal')
 
-@section('title', 'Template Surat')
+@section('title', 'Template Surat — SIKAS')
 
 @section('content')
-<div class="page-header">
-  <div class="ph-row">
+<div class="space-y-6">
+
+  <!-- Header Breadcrumb & Actions -->
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-200/80 pb-4">
     <div>
-      <h1>📄 Template Surat</h1>
-      <p>Kelola template surat resmi sekolah per kategori</p>
+      <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Tata Naskah Dinas Elektronik</div>
+      <h1 class="text-2xl font-black tracking-tight text-slate-800 flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary text-3xl">description</span>
+        TEMPLATE SURAT
+      </h1>
+      <p class="text-xs text-slate-500 mt-1">Kelola format template surat resmi sekolah, ukuran kertas, dan naskah dinas</p>
     </div>
-    <div style="display:flex;gap:8px">
-      <a href="{{ route('portal.surat-template.create') }}" class="ph-tag" style="text-decoration:none;background:var(--primary);color:#fff">+ Template Baru</a>
-      <a href="{{ route('portal.surat.pilih-template') }}" class="ph-tag" style="text-decoration:none;background:#4a7a95;color:#fff">+ Buat Surat</a>
+    <div class="flex items-center gap-2 flex-wrap">
+      <a href="{{ route('portal.surat-template.create') }}" 
+         class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-primary text-white hover:bg-primary-dark shadow-sm transition-all">
+        <span class="material-symbols-outlined text-base">add_circle</span>
+        Template Baru
+      </a>
+      <a href="{{ route('portal.surat.pilih-template') }}" 
+         class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:border-primary hover:text-primary shadow-xs transition-all">
+        <span class="material-symbols-outlined text-base">post_add</span>
+        Buat Surat
+      </a>
     </div>
   </div>
-</div>
 
-@if(session('success'))
-  <div class="card" style="background:#e8f8f0;border:1px solid #a3d9b8;color:#1a7a4a;padding:14px 18px;font-size:13px">{{ session('success') }}</div>
-@endif
+  @if(session('success'))
+    <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-2">
+      <span class="material-symbols-outlined text-emerald-600 text-base">check_circle</span>
+      {{ session('success') }}
+    </div>
+  @endif
 
-<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:20px">
-  <a href="{{ route('portal.surat-template.index') }}" style="text-decoration:none;background:#fff;border:2px solid {{ ! $kategoriDipilih ? 'var(--primary)' : 'var(--border)' }};border-radius:10px;padding:16px">
-    <div style="font-size:22px;margin-bottom:6px">📁</div>
-    <div style="font-size:13px;font-weight:700;color:var(--text-main)">Semua Kategori</div>
-    <div style="font-size:11px;color:var(--text-muted)">{{ $totalSemua }} template</div>
-  </a>
-  @foreach($daftarKategori as $kat)
-    <a href="{{ route('portal.surat-template.index', ['kategori' => $kat]) }}" style="text-decoration:none;background:#fff;border:2px solid {{ $kategoriDipilih == $kat ? 'var(--primary)' : 'var(--border)' }};border-radius:10px;padding:16px">
-      <div style="font-size:22px;margin-bottom:6px">📄</div>
-      <div style="font-size:13px;font-weight:700;color:var(--text-main)">{{ $kat }}</div>
-      <div style="font-size:11px;color:var(--text-muted)">{{ $jumlahPerKategori[$kat] ?? 0 }} template</div>
-    </a>
-  @endforeach
-</div>
-
-<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
-  @forelse($templates as $t)
-    <div class="card" style="margin-bottom:0">
-      <div style="font-size:14px;font-weight:700;margin-bottom:8px">{{ $t->judul }}</div>
-      <span class="pill" style="background:var(--primary-light);color:var(--primary)">📄 {{ $t->kategori }}</span>
-      <div style="font-size:11px;color:var(--text-muted);margin-top:10px;margin-bottom:14px">Diperbarui: {{ $t->updated_at->translatedFormat('d M Y') }}</div>
-
-      <div style="display:flex;gap:6px">
-        <a href="{{ route('portal.surat.buat', $t->id) }}" style="flex:1;background:var(--primary);color:#fff;border-radius:6px;padding:8px;font-size:12px;font-weight:700;text-align:center;text-decoration:none">📝 Gunakan</a>
-        <a href="{{ route('portal.surat-template.edit', $t->id) }}" title="Edit" style="background:#f5f0ff;border-radius:6px;width:34px;display:flex;align-items:center;justify-content:center;text-decoration:none">✏️</a>
-        <a href="{{ route('portal.surat-template.download', $t->id) }}" title="Download .docx" style="background:#eef;border-radius:6px;width:34px;display:flex;align-items:center;justify-content:center;text-decoration:none">⬇️</a>
-        <form method="POST" action="{{ route('portal.surat-template.destroy', $t->id) }}" onsubmit="return confirm('Hapus template ini?')">
-          @csrf @method('DELETE')
-          <button type="submit" title="Hapus" style="background:#fde8e8;border:none;border-radius:6px;width:34px;height:100%;cursor:pointer">🗑️</button>
-        </form>
+  <!-- Category Filter Cards -->
+  <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+    <a href="{{ route('portal.surat-template.index') }}" 
+       class="bg-white rounded-xl p-4 border transition-all text-center block shadow-2xs hover:shadow-xs {{ ! $kategoriDipilih ? 'border-primary ring-2 ring-primary/10' : 'border-slate-200 hover:border-slate-300' }}">
+      <div class="w-10 h-10 rounded-lg bg-sky-50 text-primary flex items-center justify-center mx-auto mb-2">
+        <span class="material-symbols-outlined text-2xl">folder_open</span>
       </div>
-    </div>
-  @empty
-    <div class="card" style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:40px">
-      Belum ada template di kategori ini.
-    </div>
-  @endforelse
+      <div class="text-xs font-bold text-slate-800 truncate">Semua Kategori</div>
+      <div class="text-[11px] text-slate-400 mt-0.5">{{ $totalSemua }} template</div>
+    </a>
+    @foreach($daftarKategori as $kat)
+      <a href="{{ route('portal.surat-template.index', ['kategori' => $kat]) }}" 
+         class="bg-white rounded-xl p-4 border transition-all text-center block shadow-2xs hover:shadow-xs {{ $kategoriDipilih == $kat ? 'border-primary ring-2 ring-primary/10' : 'border-slate-200 hover:border-slate-300' }}">
+        <div class="w-10 h-10 rounded-lg {{ $kategoriDipilih == $kat ? 'bg-primary text-white' : 'bg-slate-50 text-slate-600' }} flex items-center justify-center mx-auto mb-2 transition-colors">
+          <span class="material-symbols-outlined text-2xl">article</span>
+        </div>
+        <div class="text-xs font-bold text-slate-800 truncate" title="{{ $kat }}">{{ $kat }}</div>
+        <div class="text-[11px] text-slate-400 mt-0.5">{{ $jumlahPerKategori[$kat] ?? 0 }} template</div>
+      </a>
+    @endforeach
+  </div>
+
+  <!-- Template Cards Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    @forelse($templates as $t)
+      <div class="bg-white rounded-xl border border-slate-200/90 hover:border-slate-300 p-5 shadow-2xs flex flex-col justify-between transition-all">
+        <div>
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <h3 class="text-sm font-bold text-slate-800 leading-snug">{{ $t->judul }}</h3>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200/60 shrink-0">
+              <span class="material-symbols-outlined text-xs">aspect_ratio</span>
+              {{ $t->ukuran_kertas ?? 'A4' }}
+            </span>
+          </div>
+
+          <div class="flex items-center gap-1.5 flex-wrap mb-4">
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sky-50 text-primary border border-sky-100">
+              <span class="material-symbols-outlined text-xs">label</span>
+              {{ $t->kategori }}
+            </span>
+            <span class="text-[11px] text-slate-400">
+              &bull; Diperbarui {{ $t->updated_at->translatedFormat('d M Y') }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex items-center gap-2 pt-3 border-t border-slate-100">
+          <a href="{{ route('portal.surat.buat', $t->id) }}" 
+             class="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg text-xs font-bold bg-primary text-white hover:bg-primary-dark transition-colors shadow-2xs">
+            <span class="material-symbols-outlined text-base">edit_document</span>
+            Buat Naskah
+          </a>
+          
+          <a href="{{ route('portal.surat-template.edit', $t->id) }}" 
+             title="Edit Template" 
+             class="p-2 text-slate-600 hover:text-purple-700 hover:bg-purple-50 rounded-lg border border-slate-200 hover:border-purple-200 transition-colors">
+            <span class="material-symbols-outlined text-base">edit</span>
+          </a>
+
+          <a href="{{ route('portal.surat-template.download', $t->id) }}" 
+             title="Download Berkas .doc" 
+             class="p-2 text-slate-600 hover:text-blue-700 hover:bg-blue-50 rounded-lg border border-slate-200 hover:border-blue-200 transition-colors">
+            <span class="material-symbols-outlined text-base">download</span>
+          </a>
+
+          <form method="POST" action="{{ route('portal.surat-template.destroy', $t->id) }}" 
+                onsubmit="return confirm('Hapus template ini?')">
+            @csrf @method('DELETE')
+            <button type="submit" 
+                    title="Hapus Template" 
+                    class="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg border border-slate-200 hover:border-rose-200 transition-colors cursor-pointer">
+              <span class="material-symbols-outlined text-base">delete</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    @empty
+      <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-12 text-center">
+        <span class="material-symbols-outlined text-slate-300 text-5xl mb-2">description</span>
+        <h3 class="text-base font-bold text-slate-700">Belum Ada Template Surat</h3>
+        <p class="text-xs text-slate-400 mt-1 max-w-md mx-auto">Silakan buat template surat dinas baru untuk kategori ini.</p>
+        <div class="mt-4">
+          <a href="{{ route('portal.surat-template.create') }}" class="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white text-xs font-bold rounded-xl shadow-sm hover:bg-primary-dark">
+            <span class="material-symbols-outlined text-base">add_circle</span>
+            Tambah Template Baru
+          </a>
+        </div>
+      </div>
+    @endforelse
+  </div>
+
 </div>
 @endsection
