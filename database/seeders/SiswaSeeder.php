@@ -32,11 +32,18 @@ class SiswaSeeder extends Seeder
             ['status' => 'nonaktif']
         );
 
-        // 2. Kaitkan Guru Sari sebagai Wali Kelas 3A
-        $guruSari = Guru::where('nama_lengkap', 'like', '%Sari%')->first();
-        if ($guruSari) {
-            Kelas::where('tingkat', 3)->where('rombel', 'A')->where('tahun_ajaran_id', $taAktif->id)
-                ->update(['wali_kelas_id' => $guruSari->id]);
+        // 2. Kaitkan 36 Guru ke 36 Kelas di Tahun Ajaran Aktif
+        foreach (range(1, 6) as $t) {
+            foreach (['A', 'B', 'C', 'D', 'E', 'F'] as $r) {
+                $kode = $t . $r;
+                $guru = Guru::where('jabatan', 'like', "%Wali Kelas {$kode}%")->first();
+                if ($guru) {
+                    Kelas::where('tingkat', $t)
+                        ->where('rombel', $r)
+                        ->where('tahun_ajaran_id', $taAktif->id)
+                        ->update(['wali_kelas_id' => $guru->id]);
+                }
+            }
         }
 
         // Ambil pemetaan kelas aktif
@@ -44,10 +51,10 @@ class SiswaSeeder extends Seeder
             return $k->tingkat . $k->rombel;
         });
 
-        // Buat atau ambil kelas tahun lalu untuk riwayat
+        // Buat atau ambil kelas tahun lalu untuk riwayat (1A - 6F)
         $kelasLaluMap = [];
         foreach (range(1, 6) as $t) {
-            foreach (['A', 'B'] as $r) {
+            foreach (['A', 'B', 'C', 'D', 'E', 'F'] as $r) {
                 $kl = Kelas::firstOrCreate([
                     'tingkat'         => $t,
                     'rombel'          => $r,
@@ -308,6 +315,59 @@ class SiswaSeeder extends Seeder
                 'riwayat' => [],
             ],
         ];
+
+        // Pastikan seluruh 36 kelas (1A-1F s/d 6A-6F) memiliki siswa aktif untuk presensi
+        $namaSampel = [
+            'L' => ['Aditya Pratama', 'Bagas Saputra', 'Bayu Anggoro', 'Candra Wijaya', 'Daffa Al-Ghifari', 'Dimas Satria', 'Fajar Ramadhan', 'Genta Buana', 'Gilang Firmansyah', 'Haikal Rabbani', 'Irfan Maulana', 'Kurniawan Dwi', 'Lukman Hakim', 'Nanda Kurnia', 'Rangga Raditya', 'Rizky Wahyu', 'Satria Bagaskara', 'Taufik Hidayat', 'Vino Alamsyah', 'Zidan Maulana'],
+            'P' => ['Aisyah Putri', 'Amanda Zahra', 'Bella Safitri', 'Citra Kirana', 'Dinda Permata', 'Elsa Melinda', 'Farida Nur', 'Gita Gutawa', 'Hana Salsabila', 'Intan Nuraini', 'Jelita Maharani', 'Keisha Az-Zahra', 'Larasati Ayu', 'Meisya Clarissa', 'Nabila Syakieb', 'Putri Ayu', 'Rania Zulaikha', 'Siti Fatimah', 'Tiara Andini', 'Zahra Amelia'],
+        ];
+
+        $nisAwal = 2025100;
+        foreach (range(1, 6) as $t) {
+            foreach (['A', 'B', 'C', 'D', 'E', 'F'] as $r) {
+                $kodeKelas = $t . $r;
+                $kelasObj = $kelasMap[$kodeKelas] ?? null;
+                if (! $kelasObj) continue;
+
+                $jumlahAda = collect($daftarSiswa)->where('kelas', $kodeKelas)->count();
+                $butuh = max(0, 4 - $jumlahAda);
+
+                for ($i = 1; $i <= $butuh; $i++) {
+                    $jk = ($i % 2 === 1) ? 'L' : 'P';
+                    $poolNama = $namaSampel[$jk];
+                    $idxNama = ($t * 6 + ord($r) + $i) % count($poolNama);
+                    $nama = $poolNama[$idxNama];
+                    $nis = (string) ($nisAwal++);
+                    $nisn = '0' . (18 - $t) . '11' . substr($nis, -4);
+
+                    $daftarSiswa[] = [
+                        'nis' => $nis,
+                        'nisn' => $nisn,
+                        'nik' => '357801' . sprintf('%02d', 10 + $i) . sprintf('%02d', 19 - $t) . '00' . substr($nis, -2),
+                        'nama' => $nama . ' (' . $kodeKelas . ')',
+                        'jk' => $jk,
+                        'agama' => 'Islam',
+                        'tempat_lahir' => 'Surabaya',
+                        'tgl_lahir' => (2019 - $t) . '-0' . (($i % 8) + 1) . '-15',
+                        'alamat' => 'Jl. Banyu Urip Sawahan No. ' . ($i * 7) . ', Surabaya',
+                        'kelas' => $kodeKelas,
+                        'status' => 'aktif',
+                        'wali' => [
+                            'nama' => 'Wali dari ' . $nama,
+                            'nik' => '357801' . sprintf('%06d', rand(100000, 999999)),
+                            'hubungan' => ($i % 2 === 1) ? 'Ayah' : 'Ibu',
+                            'no_telp' => '0812' . rand(10000000, 99999999),
+                            'no_wa' => '0812' . rand(10000000, 99999999),
+                            'pekerjaan' => 'Karyawan Swasta',
+                            'email' => null,
+                        ],
+                        'riwayat' => $t > 1 ? [
+                            ['kelas' => ($t - 1) . $r, 'ta' => $taLalu->id, 'status' => 'naik'],
+                        ] : [],
+                    ];
+                }
+            }
+        }
 
         // 4. Masukkan ke Database
         foreach ($daftarSiswa as $item) {

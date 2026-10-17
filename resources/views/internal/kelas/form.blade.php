@@ -26,8 +26,16 @@
       </div>
       <div>
         <label style="font-size:12px;font-weight:600;display:block;margin-bottom:6px">Rombel *</label>
-        <input type="text" name="rombel" value="{{ old('rombel', $kelas->rombel ?? '') }}" maxlength="2" required placeholder="A, B, C, dst"
+        <input type="text" name="rombel" list="rombelOptions" value="{{ old('rombel', $kelas->rombel ?? '') }}" maxlength="5" required placeholder="Pilih A, B, C, D, E, F"
                style="width:100%;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-family:inherit;font-size:13px;text-transform:uppercase">
+        <datalist id="rombelOptions">
+          <option value="A">Rombel A</option>
+          <option value="B">Rombel B</option>
+          <option value="C">Rombel C</option>
+          <option value="D">Rombel D</option>
+          <option value="E">Rombel E</option>
+          <option value="F">Rombel F</option>
+        </datalist>
         @error('rombel') <small style="color:var(--danger)">{{ $message }}</small> @enderror
       </div>
     </div>

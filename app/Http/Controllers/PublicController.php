@@ -16,7 +16,6 @@ class PublicController extends Controller
                     ->get()->keyBy('kategori');
         $profilDeskripsi = Konten::where('jenis', 'profil')->where('kategori', 'profil_deskripsi')->first();
         $profilVisi = Konten::where('jenis', 'profil')->where('kategori', 'profil_visi')->first();
-        $profilVideo = Konten::where('jenis', 'profil')->where('kategori', 'profil_video_url')->first();
         $profilMisiRaw = Konten::where('jenis', 'profil')->where('kategori', 'profil_misi')->first();
 
         $misiDefault = [
@@ -36,7 +35,6 @@ class PublicController extends Controller
             'profil'        => (object) ['isi' => $profilDeskripsi->isi ?? null],
             'visi'          => $profilVisi->isi ?? 'Terwujudnya peserta didik SDN Sawahan 4 yang berkarakter, berprestasi, dan berwawasan lingkungan',
             'misi'          => $profilMisiRaw ? array_filter(explode("\n", str_replace("\r", '', $profilMisiRaw->isi))) : $misiDefault,
-            'videoEmbedUrl' => $this->ubahKeEmbedYoutube($profilVideo->isi ?? null),
             'beritaTerbaru' => Konten::where('jenis', 'berita')->where('published', true)
                                 ->latest()->limit(4)->get(),
             'alumniTerbaru' => Alumni::where('tampil_publik', true)->with('siswa.ijazah')
@@ -66,6 +64,7 @@ class PublicController extends Controller
         $deskripsi = Konten::where('jenis', 'profil')->where('kategori', 'profil_deskripsi')->first();
         $visi = Konten::where('jenis', 'profil')->where('kategori', 'profil_visi')->first();
         $misiRaw = Konten::where('jenis', 'profil')->where('kategori', 'profil_misi')->first();
+        $profilVideo = Konten::where('jenis', 'profil')->where('kategori', 'profil_video_url')->first();
 
         $misiDefault = [
             'Meningkatkan kompetensi peserta didik sesuai standar kompetensi lulusan dan berkarakter profil pelajar Pancasila.',
@@ -76,9 +75,10 @@ class PublicController extends Controller
         ];
 
         return view('public.profil', [
-            'profil' => (object) ['isi' => $deskripsi->isi ?? null],
-            'visi'   => $visi->isi ?? 'Terwujudnya peserta didik SDN Sawahan 4 yang berkarakter, berprestasi, dan berwawasan lingkungan',
-            'misi'   => $misiRaw ? array_filter(explode("\n", str_replace("\r", '', $misiRaw->isi))) : $misiDefault,
+            'profil'        => (object) ['isi' => $deskripsi->isi ?? null],
+            'visi'          => $visi->isi ?? 'Terwujudnya peserta didik SDN Sawahan 4 yang berkarakter, berprestasi, dan berwawasan lingkungan',
+            'misi'          => $misiRaw ? array_filter(explode("\n", str_replace("\r", '', $misiRaw->isi))) : $misiDefault,
+            'videoEmbedUrl' => $this->ubahKeEmbedYoutube($profilVideo->isi ?? null),
         ]);
     }
 

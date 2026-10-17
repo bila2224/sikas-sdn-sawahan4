@@ -52,13 +52,38 @@ class PortalGuruController extends Controller
 
         $modulAjarSaya = ModulAjar::where('guru_id', $guru->id);
 
+        $kelasWali = Kelas::where('wali_kelas_id', $guru->id)
+            ->when($tahunAjaranAktif, fn($q) => $q->where('tahun_ajaran_id', $tahunAjaranAktif->id))
+            ->first();
+
+        $statusPresensiSiswaHariIni = null;
+        if ($kelasWali) {
+            $totalSiswa = \App\Models\Siswa::where('kelas_id', $kelasWali->id)
+                ->whereIn('status', ['aktif', 'mutasi_masuk'])->count();
+
+            $presensiSiswa = \App\Models\Presensi::where('kelas_id', $kelasWali->id)
+                ->whereDate('tanggal', now()->toDateString())->get();
+
+            $statusPresensiSiswaHariIni = (object) [
+                'kelas'        => $kelasWali,
+                'totalSiswa'   => $totalSiswa,
+                'sudahInput'   => $presensiSiswa->isNotEmpty(),
+                'hadir'        => $presensiSiswa->where('status', 'Hadir')->count(),
+                'sakit'        => $presensiSiswa->where('status', 'Sakit')->count(),
+                'izin'         => $presensiSiswa->where('status', 'Izin')->count(),
+                'alpa'         => $presensiSiswa->where('status', 'Alpa')->count(),
+            ];
+        }
+
         return view('internal.portal-guru.beranda', [
-            'guru'             => $guru,
-            'tahunAjaranAktif' => $tahunAjaranAktif,
-            'absenHariIni'     => $absenHariIni,
-            'totalDokumen'     => $dokumenSaya->count(),
-            'totalModulAjar'   => $modulAjarSaya->count(),
-            'rekapBulanIni'    => [
+            'guru'                       => $guru,
+            'tahunAjaranAktif'           => $tahunAjaranAktif,
+            'absenHariIni'               => $absenHariIni,
+            'totalDokumen'               => $dokumenSaya->count(),
+            'totalModulAjar'             => $modulAjarSaya->count(),
+            'kelasWali'                  => $kelasWali,
+            'statusPresensiSiswaHariIni' => $statusPresensiSiswaHariIni,
+            'rekapBulanIni'              => [
                 'hadir' => $rekapBulanIni->where('status', 'Hadir')->count(),
                 'izin'  => $rekapBulanIni->where('status', 'Izin')->count(),
                 'sakit' => $rekapBulanIni->where('status', 'Sakit')->count(),
