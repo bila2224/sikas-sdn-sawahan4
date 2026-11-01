@@ -28,13 +28,14 @@
   </form>
 
   <table class="mini-table">
-    <thead><tr><th>Nama</th><th>Angkatan</th><th>Sekolah Lanjutan</th><th>Tampil di Publik</th><th>Aksi</th></tr></thead>
+    <thead><tr><th>Nama</th><th>Angkatan</th><th>Sekolah Lanjutan</th><th>Jalur Masuk</th><th>Tampil di Publik</th><th>Aksi</th></tr></thead>
     <tbody>
       @forelse($alumni as $a)
         <tr>
           <td>{{ $a->siswa->nama_lengkap ?? '(siswa tidak ditemukan)' }}</td>
           <td>{{ $a->angkatan }}</td>
-          <td>{{ $a->sekolah_lanjut }}</td>
+          <td>{{ $a->sekolah_lanjut ?: '-' }}</td>
+          <td><span class="pill" style="background:#e8f4fd;color:#0369a1">{{ $a->jalur_masuk ?: 'Belum diisi' }}</span></td>
           <td>
             <form method="POST" action="{{ route('portal.cms.alumni.toggle', $a->id) }}" style="display:inline">
               @csrf @method('PATCH')

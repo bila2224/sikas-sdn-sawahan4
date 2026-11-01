@@ -1,106 +1,429 @@
 <!DOCTYPE html>
-<html lang="id">
+<html class="scroll-smooth" lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'SDN Sawahan 4 Surabaya')</title>
-    <link rel="stylesheet" href="{{ asset('css/public.css') }}">
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>@yield('title', 'SDN Sawahan IV/343 Surabaya - Sekolah Adiwiyata Berprestasi')</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#0288d1",
+              "primary-dark": "#01579b",
+              "primary-cyan": "#00a3ff",
+              "on-secondary-container": "#00457c",
+              "surface-container-lowest": "#ffffff",
+              "surface-tint": "#0288d1",
+              "secondary-fixed-dim": "#a3c9ff",
+              "surface-card-cyan": "#f0f8fd",
+              "outline": "#707882",
+              "tertiary": "#16a34a",
+              "on-error": "#ffffff",
+              "adiwiyata-light": "#e8f5e9",
+              "surface-ice-tint": "#eef6fc",
+              "on-secondary": "#ffffff",
+              "on-primary": "#ffffff",
+              "surface-ice-soft": "#ebf5fb",
+              "on-primary-fixed-variant": "#004a75",
+              "outline-variant": "#bfc7d2",
+              "on-tertiary": "#ffffff",
+              "on-secondary-fixed-variant": "#004882",
+              "on-primary-container": "#fdfcff",
+              "on-surface": "#071d31",
+              "primary-container": "#007abc",
+              "tertiary-container": "#15803d",
+              "accent-student-scarlet": "#e53935",
+              "shield-sky-vibrant": "#0091ea",
+              "on-tertiary-fixed-variant": "#005312",
+              "secondary-container": "#7ab3fd",
+              "surface-variant": "#d2e4ff",
+              "inverse-primary": "#96ccff",
+              "background": "#f8faff",
+              "secondary": "#1860a4",
+              "surface-container": "#e5eeff",
+              "border-ice-subtle": "#b9ddf5",
+              "on-tertiary-fixed": "#002204",
+              "inverse-surface": "#1f3247",
+              "primary-fixed-dim": "#96ccff",
+              "primary-fixed": "#cee5ff",
+              "on-error-container": "#93000a",
+              "error": "#ba1a1a",
+              "tertiary-fixed-dim": "#88d982",
+              "surface-bright": "#f8f9ff",
+              "accent-star-gold": "#facc15",
+              "surface": "#f8f9ff",
+              "on-surface-variant": "#3f4851",
+              "tertiary-fixed": "#a3f69c",
+              "surface-dim": "#c8dcf8",
+              "secondary-fixed": "#d3e4ff",
+              "on-tertiary-container": "#f7fff1",
+              "on-background": "#071d31",
+              "error-container": "#ffdad6",
+              "surface-container-highest": "#d2e4ff",
+              "surface-ice-light": "#e1f0fa",
+              "on-primary-fixed": "#001d32",
+              "surface-container-low": "#eef4ff",
+              "inverse-on-surface": "#eaf1ff",
+              "adiwiyata-leaf": "#22c55e",
+              "border-ice-medium": "#8ec6ee",
+              "on-secondary-fixed": "#001c38",
+              "surface-container-high": "#dbe9ff",
+              "shield-sky-bright": "#29b6f6"
+            },
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+              display: ['"Plus Jakarta Sans"', 'sans-serif'],
+              mono: ['"JetBrains Mono"', 'monospace']
+            }
+          }
+        }
+      };
+    </script>
+    <style>
+      body {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+      }
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+    </style>
     @stack('styles')
 </head>
-<body>
+<body class="bg-background text-on-surface antialiased selection:bg-shield-sky-vibrant selection:text-white flex flex-col min-h-screen">
 
-    <nav>
-      <div class="nav-inner">
-        <a class="nav-logo" href="{{ route('home') }}">
-          <div class="logo-circle" style="background:transparent;border:none;padding:0">
-            <img src="{{ asset('images/logo-sekolah.png') }}" style="width:44px;height:44px;object-fit:contain;display:block" alt="Logo">
-          </div>
-          <div class="logo-text">
-            <strong>SDN Sawahan 4</strong>
-            <small>Kec. Sawahan, Kota Surabaya</small>
-          </div>
-        </a>
-        <div class="nav-links">
-          <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}">Beranda</a>
-          <div class="nav-item">
-            <a href="#" onclick="toggleProfilMenu(event);return false" id="navProfilItem">Profil<span class="nav-drop-caret">▾</span></a>
-            <div class="nav-dropdown" id="profilDropdownMenu">
-              <div onclick="window.location.href='{{ route('profil') }}'">Visi &amp; Misi</div>
-              <div onclick="window.location.href='{{ route('guru.index') }}'">Guru &amp; Tenaga Kependidikan</div>
+    <!-- BEGIN: TopBar / Announcement -->
+    <aside class="bg-slate-900 text-surface-container-highest text-xs py-2.5 border-b border-primary/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-2">
+        <div class="flex items-center space-x-3 flex-wrap justify-center sm:justify-start">
+          <span class="inline-flex items-center gap-1.5 font-bold text-accent-star-gold">
+            <span class="w-2 h-2 rounded-full bg-adiwiyata-leaf animate-pulse"></span>
+            NPSN: 20553954
+          </span>
+          <span class="text-slate-600">|</span>
+          <span class="text-surface-container-low font-medium">Akreditasi A (Unggul)</span>
+          <span class="hidden md:inline text-slate-600">|</span>
+          <span class="hidden md:inline text-surface-container-low">Sekolah Adiwiyata Kota Surabaya</span>
+        </div>
+        <div class="flex items-center space-x-5 text-surface-container-low">
+          <a class="hover:text-primary-fixed-dim transition-colors flex items-center gap-1.5" href="tel:0315470382">
+            <span class="material-symbols-outlined text-shield-sky-bright text-[15px]">call</span>
+            (031) 5470382
+          </a>
+          <a class="hover:text-primary-fixed-dim transition-colors flex items-center gap-1.5" href="mailto:sdnsawahan4@gmail.com">
+            <span class="material-symbols-outlined text-shield-sky-bright text-[15px]">mail</span>
+            sdnsawahan4@gmail.com
+          </a>
+        </div>
+      </div>
+    </aside>
+    <!-- END: TopBar -->
+
+    <!-- BEGIN: MainNavbar -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-border-ice-subtle">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-20">
+          
+          <!-- School Identity & Brand Logo -->
+          <a class="flex items-center gap-3.5 group" href="{{ route('home') }}">
+            <img alt="Logo SDN Sawahan IV/343 Surabaya" class="h-12 w-12 sm:h-14 sm:w-14 object-contain drop-shadow-sm group-hover:scale-105 transition-transform duration-300" 
+                 src="{{ asset('images/logo-sekolah.png') }}"
+                 onerror="this.src='{{ asset('images/logo-sekolah.jpg') }}'"/>
+            <div class="flex flex-col">
+              <span class="text-base sm:text-lg font-extrabold text-on-surface tracking-tight leading-snug group-hover:text-primary transition-colors">
+                SDN SAWAHAN IV/343
+              </span>
+              <span class="text-[11px] sm:text-xs text-on-surface-variant font-medium">
+                Kota Surabaya • Berbudi, Berbudaya Lingkungan, Berprestasi
+              </span>
             </div>
+          </a>
+
+          <!-- Desktop Navigation Links (Beranda, Profil [Submenu], Berita, Alumni) -->
+          <nav class="hidden lg:flex items-center gap-2 xl:gap-3 bg-surface-container-low/70 p-1.5 rounded-2xl border border-border-ice-subtle/60 shadow-2xs">
+            <!-- 1. Beranda -->
+            <a class="px-4 py-2 rounded-xl text-sm font-semibold transition-all inline-flex items-center justify-center {{ request()->routeIs('home') ? 'bg-primary text-white font-bold shadow-sm shadow-primary/30' : 'text-on-surface hover:text-primary hover:bg-white' }}" 
+               href="{{ route('home') }}">Beranda</a>
+
+            <!-- 2. Profil with Submenu (Profil & Sejarah, Visi & Misi, Guru & Tenaga Pendidik) -->
+            <div class="relative group" id="desktopProfilDropdown">
+              <a href="{{ route('profil') }}"
+                 class="px-4 py-2 rounded-xl text-sm font-semibold transition-all inline-flex items-center justify-center gap-1.5 {{ request()->routeIs('profil', 'guru.index') ? 'bg-primary text-white font-bold shadow-sm shadow-primary/30' : 'text-on-surface hover:text-primary hover:bg-white' }}">
+                <span>Profil</span>
+                <span class="material-symbols-outlined text-[18px] transition-transform duration-200 group-hover:rotate-180">expand_more</span>
+              </a>
+
+              <!-- Submenu Panel Centered Under Profil Tab -->
+              <div class="absolute left-1/2 -translate-x-1/2 top-full pt-2.5 w-72 transition-all duration-200 opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 z-50">
+                <div class="bg-white rounded-2xl shadow-xl shadow-sky-950/10 border border-border-ice-subtle p-2 space-y-1 backdrop-blur-md">
+                  
+                  <!-- Profil & Sejarah -->
+                  <a href="{{ route('profil') }}" 
+                     class="flex items-center gap-3 p-2.5 rounded-xl transition-all {{ request()->routeIs('profil') ? 'bg-surface-ice-soft text-primary font-bold' : 'text-on-surface hover:bg-surface-ice-soft hover:text-primary' }}">
+                    <div class="w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-lg">apartment</span>
+                    </div>
+                    <div class="flex flex-col">
+                      <span class="text-xs font-bold leading-snug">Profil &amp; Sejarah</span>
+                      <span class="text-[11px] text-slate-500 font-normal">Identitas Dapodik &amp; Sejarah</span>
+                    </div>
+                  </a>
+
+                  <!-- Visi & Misi -->
+                  <a href="{{ route('profil') }}#visi-misi" 
+                     class="flex items-center gap-3 p-2.5 rounded-xl transition-all text-on-surface hover:bg-surface-ice-soft hover:text-primary">
+                    <div class="w-9 h-9 rounded-lg bg-emerald-50 text-tertiary flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-lg">flag</span>
+                    </div>
+                    <div class="flex flex-col">
+                      <span class="text-xs font-bold leading-snug">Visi &amp; Misi</span>
+                      <span class="text-[11px] text-slate-500 font-normal">Arah tujuan &amp; nilai Adiwiyata</span>
+                    </div>
+                  </a>
+
+                  <!-- Guru & Tenaga Pendidik -->
+                  <a href="{{ route('guru.index') }}" 
+                     class="flex items-center gap-3 p-2.5 rounded-xl transition-all {{ request()->routeIs('guru.index') ? 'bg-surface-ice-soft text-primary font-bold' : 'text-on-surface hover:bg-surface-ice-soft hover:text-primary' }}">
+                    <div class="w-9 h-9 rounded-lg bg-sky-50 text-primary flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-lg">groups</span>
+                    </div>
+                    <div class="flex flex-col">
+                      <span class="text-xs font-bold leading-snug">Guru &amp; Tenaga Pendidik</span>
+                      <span class="text-[11px] text-slate-500 font-normal">Dewan guru &amp; staf sekolah</span>
+                    </div>
+                  </a>
+
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Berita -->
+            <a class="px-4 py-2 rounded-xl text-sm font-semibold transition-all inline-flex items-center justify-center {{ request()->routeIs('berita.*') ? 'bg-primary text-white font-bold shadow-sm shadow-primary/30' : 'text-on-surface hover:text-primary hover:bg-white' }}" 
+               href="{{ route('berita.index') }}">Berita</a>
+
+            <!-- 4. Alumni -->
+            <a class="px-4 py-2 rounded-xl text-sm font-semibold transition-all inline-flex items-center justify-center {{ request()->routeIs('alumni.*') ? 'bg-primary text-white font-bold shadow-sm shadow-primary/30' : 'text-on-surface hover:text-primary hover:bg-white' }}" 
+               href="{{ route('alumni.index') }}">Alumni</a>
+          </nav>
+
+          <!-- Portal / Login Action Buttons -->
+          <div class="hidden sm:flex items-center gap-3">
+            @auth
+              <div class="flex items-center gap-2">
+                <a href="{{ route('portal.dashboard') }}" class="inline-flex items-center gap-2 bg-surface-ice-soft hover:bg-surface-ice-light border border-border-ice-subtle text-primary text-xs font-bold px-4 py-2 rounded-full transition-all">
+                  <span class="material-symbols-outlined text-[16px]">dashboard</span>
+                  <span>{{ auth()->user()->nama }} ({{ auth()->user()->role->nama_role }})</span>
+                </a>
+                <form method="POST" action="{{ route('logout') }}" class="inline">
+                  @csrf
+                  <button type="submit" title="Keluar" class="w-9 h-9 rounded-full bg-red-50 text-accent-student-scarlet hover:bg-red-100 flex items-center justify-center transition-all border border-red-200">
+                    <span class="material-symbols-outlined text-[18px]">logout</span>
+                  </button>
+                </form>
+              </div>
+            @else
+              <a class="inline-flex items-center gap-2 bg-gradient-to-r from-primary to-shield-sky-vibrant hover:from-primary-dark hover:to-primary text-white text-xs font-bold px-5 py-2.5 rounded-full shadow-md shadow-primary/25 hover:shadow-lg transition-all transform active:scale-95" 
+                 href="{{ route('login') }}">
+                <span class="material-symbols-outlined text-[16px] text-accent-star-gold">lock</span>
+                <span>Portal SIKAS / Guru</span>
+              </a>
+            @endauth
           </div>
-          <a href="{{ route('berita.index') }}" class="{{ request()->routeIs('berita.*') ? 'active' : '' }}">Berita</a>
-          <a href="{{ route('alumni.index') }}" class="{{ request()->routeIs('alumni.*') ? 'active' : '' }}">Alumni</a>
+
+          <!-- Mobile Menu Toggle Button -->
+          <button aria-label="Toggle Menu" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container focus:outline-none" type="button">
+            <span class="material-symbols-outlined text-2xl">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobileMenu" class="hidden lg:hidden border-t border-border-ice-subtle bg-white px-4 pt-3 pb-5 space-y-2">
+        <!-- 1. Beranda -->
+        <a class="block px-3 py-2 rounded-lg text-sm font-semibold {{ request()->routeIs('home') ? 'bg-primary text-white font-bold' : 'text-on-surface hover:bg-surface-ice-soft' }}" 
+           href="{{ route('home') }}">Beranda</a>
+
+        <!-- 2. Profil with Accordion Submenu -->
+        <div class="rounded-xl overflow-hidden {{ request()->routeIs('profil', 'guru.index') ? 'bg-surface-ice-soft/80' : '' }}">
+          <button type="button" 
+                  onclick="toggleMobileProfilSubmenu()"
+                  class="w-full flex items-center justify-between px-3 py-2 text-sm font-semibold {{ request()->routeIs('profil', 'guru.index') ? 'text-primary font-bold' : 'text-on-surface hover:bg-surface-ice-soft' }}">
+            <span class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-lg">apartment</span>
+              <span>Profil</span>
+            </span>
+            <span id="mobileProfilChevron" class="material-symbols-outlined text-lg transition-transform duration-200 {{ request()->routeIs('profil', 'guru.index') ? 'rotate-180' : '' }}">expand_more</span>
+          </button>
+          
+          <div id="mobileProfilSubmenu" class="{{ request()->routeIs('profil', 'guru.index') ? '' : 'hidden' }} pl-6 pr-2 pb-2 space-y-1 border-l-2 border-primary/30 ml-4 my-1">
+            <a class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium {{ request()->routeIs('profil') ? 'text-primary font-bold bg-white' : 'text-slate-600 hover:text-primary' }}" 
+               href="{{ route('profil') }}">
+              <span class="material-symbols-outlined text-base">info</span>
+              <span>Profil &amp; Sejarah</span>
+            </a>
+            <a class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-primary" 
+               href="{{ route('profil') }}#visi-misi">
+              <span class="material-symbols-outlined text-base">flag</span>
+              <span>Visi &amp; Misi</span>
+            </a>
+            <a class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium {{ request()->routeIs('guru.index') ? 'text-primary font-bold bg-white' : 'text-slate-600 hover:text-primary' }}" 
+               href="{{ route('guru.index') }}">
+              <span class="material-symbols-outlined text-base">groups</span>
+              <span>Guru &amp; Tenaga Pendidik</span>
+            </a>
+          </div>
         </div>
 
-        @auth
-          <div style="margin-left:auto;display:flex;align-items:center;gap:8px">
-            <span style="color:#fff;font-size:11px;font-weight:600;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:8px">{{ auth()->user()->nama }}</span>
-            <a href="{{ route('portal.dashboard') }}" title="Portal Internal" style="background:rgba(255,255,255,.15);border:none;color:#fff;width:34px;height:34px;border-radius:10px;font-size:15px;text-decoration:none;display:flex;align-items:center;justify-content:center">🏠</a>
+        <!-- 3. Berita -->
+        <a class="block px-3 py-2 rounded-lg text-sm font-semibold {{ request()->routeIs('berita.*') ? 'bg-primary text-white font-bold' : 'text-on-surface hover:bg-surface-ice-soft' }}" 
+           href="{{ route('berita.index') }}">Berita</a>
+
+        <!-- 4. Alumni -->
+        <a class="block px-3 py-2 rounded-lg text-sm font-semibold {{ request()->routeIs('alumni.*') ? 'bg-primary text-white font-bold' : 'text-on-surface hover:bg-surface-ice-soft' }}" 
+           href="{{ route('alumni.index') }}">Alumni</a>
+        
+        <div class="pt-3 border-t border-slate-100">
+          @auth
+            <a class="flex items-center gap-2 px-3 py-2 text-primary font-bold text-sm bg-surface-ice-soft rounded-lg mb-2" href="{{ route('portal.dashboard') }}">
+              <span class="material-symbols-outlined text-[18px]">dashboard</span>
+              Dashboard SIKAS ({{ auth()->user()->nama }})
+            </a>
             <form method="POST" action="{{ route('logout') }}">
               @csrf
-              <button type="submit" title="Keluar" style="background:rgba(231,76,60,.8);border:none;color:#fff;width:34px;height:34px;border-radius:10px;font-size:15px;cursor:pointer">🚪</button>
+              <button type="submit" class="w-full text-left px-3 py-2 text-accent-student-scarlet font-semibold text-sm hover:bg-red-50 rounded-lg flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px]">logout</span> Keluar
+              </button>
             </form>
-          </div>
-        @else
-          <a href="{{ route('login') }}" title="Masuk Portal Guru & Admin"
-             style="margin-left:auto;background:transparent;border:1.5px solid rgba(255,255,255,.3);color:#fff;width:38px;height:38px;border-radius:10px;font-size:16px;text-decoration:none;display:flex;align-items:center;justify-content:center">🔒</a>
-        @endauth
+          @else
+            <a class="flex items-center justify-center gap-2 w-full py-2.5 bg-primary text-white font-bold text-sm rounded-xl shadow-md" href="{{ route('login') }}">
+              <span class="material-symbols-outlined text-[18px] text-accent-star-gold">lock</span>
+              Masuk Portal SIKAS
+            </a>
+          @endauth
+        </div>
       </div>
-    </nav>
+    </header>
+    <!-- END: MainNavbar -->
 
-    <main>
+    <!-- Main Content Slot -->
+    <main class="flex-1">
         @yield('content')
     </main>
 
-    <footer>
-      <div class="foot-inner">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;margin-bottom:24px">
-          <div>
-            <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
-              <div class="foot-logo" style="background:transparent;border:none;padding:0">
-                <img src="{{ asset('images/logo-sekolah.png') }}" style="width:56px;height:56px;object-fit:contain;display:block" alt="Logo">
-              </div>
+    <!-- BEGIN: Footer -->
+    <footer class="bg-slate-900 text-surface-container-highest pt-16 pb-8 border-t-2 border-primary">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-800">
+          
+          <!-- Identity Column -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="flex items-center gap-3.5">
+              <img alt="Logo SDN Sawahan IV Surabaya" class="h-14 w-14 object-contain" 
+                   src="{{ asset('images/logo-sekolah.png') }}"
+                   onerror="this.src='{{ asset('images/logo-sekolah.jpg') }}'"/>
               <div>
-                <strong style="font-size:16px;font-weight:800;color:#fff">Tentang Kami</strong>
-                <div style="font-size:11px;color:rgba(255,255,255,.5)">SDN Sawahan 4 Surabaya</div>
+                <h3 class="text-lg font-extrabold text-white tracking-tight">SDN SAWAHAN IV/343 SURABAYA</h3>
+                <p class="text-xs text-shield-sky-bright font-semibold">Sekolah Berbudaya Lingkungan &amp; Adiwiyata</p>
               </div>
             </div>
-            <p style="font-size:12px;color:rgba(255,255,255,.55);line-height:1.9;margin-bottom:16px">
-              SD Negeri Sawahan 4 berlokasi di Jl. Kedung Anyar VII/58, Kec. Sawahan, Kota Surabaya 60252, Jawa Timur. Berdiri sejak 1970, sekolah ini telah mendidik ribuan siswa dengan tenaga pengajar profesional dan meraih Akreditasi A.<br><br>
-              📞 031-5470382 &nbsp;·&nbsp; ✉️ sdnsawahan4@gmail.com<br>
-              🕒 Senin–Jumat, 07:00–14:00 WIB
+            <p class="text-xs text-slate-300 leading-relaxed max-w-md">
+              SD Negeri Sawahan 4 berlokasi di Jl. Kedung Anyar VII/58, Kec. Sawahan, Kota Surabaya 60252, Jawa Timur. Berdiri sejak tahun 1970, telah mencetak ribuan generasi berkarakter Profil Pelajar Pancasila dan berprestasi unggul dengan Akreditasi A.
             </p>
-            <div style="display:flex;gap:10px">
-              <a href="https://www.instagram.com/sdnsawahan4surabaya" target="_blank" title="Instagram" style="width:40px;height:40px;background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);border-radius:10px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:20px">📸</a>
-              <a href="https://tiktok.com" target="_blank" title="TikTok" style="width:40px;height:40px;background:#010101;border-radius:10px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:20px">🎵</a>
-              <a href="https://youtube.com" target="_blank" title="YouTube" style="width:40px;height:40px;background:#FF0000;border-radius:10px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:20px">▶️</a>
+            <div class="space-y-1.5 text-xs text-slate-300">
+              <p class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-shield-sky-bright text-[16px]">call</span>
+                <span>(031) 5470382</span>
+              </p>
+              <p class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-shield-sky-bright text-[16px]">mail</span>
+                <span>sdnsawahan4@gmail.com</span>
+              </p>
+              <p class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-shield-sky-bright text-[16px]">schedule</span>
+                <span>Senin – Jumat: 07.00 – 15.00 WIB</span>
+              </p>
+            </div>
+            <!-- Social Media Icons -->
+            <div class="flex items-center gap-3 pt-2">
+              <a href="https://www.instagram.com/sdnsawahan4surabaya" target="_blank" title="Instagram" class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-primary text-white flex items-center justify-center transition-colors">
+                <span class="font-bold text-sm">IG</span>
+              </a>
+              <a href="https://youtube.com" target="_blank" title="YouTube" class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-red-600 text-white flex items-center justify-center transition-colors">
+                <span class="font-bold text-sm">YT</span>
+              </a>
+              <a href="https://tiktok.com" target="_blank" title="TikTok" class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center transition-colors">
+                <span class="font-bold text-sm">TT</span>
+              </a>
             </div>
           </div>
-          <div>
-            <strong style="display:block;font-size:13px;font-weight:700;color:#fff;margin-bottom:12px">📍 Lokasi SDN Sawahan 4 Surabaya</strong>
-            <div style="border-radius:12px;overflow:hidden;border:2px solid rgba(255,255,255,.12)">
+
+          <!-- Quick Navigation Links -->
+          <div class="lg:col-span-3 space-y-3">
+            <h4 class="text-sm font-bold text-white uppercase tracking-wider border-b border-primary/30 pb-2">Navigasi Utama</h4>
+            <ul class="space-y-2 text-xs text-slate-300">
+              <li><a class="hover:text-shield-sky-bright transition-colors flex items-center gap-1.5" href="{{ route('home') }}"><span class="text-primary font-bold">›</span> Beranda</a></li>
+              <li><a class="hover:text-shield-sky-bright transition-colors flex items-center gap-1.5" href="{{ route('profil') }}"><span class="text-primary font-bold">›</span> Profil &amp; Visi Misi</a></li>
+              <li><a class="hover:text-shield-sky-bright transition-colors flex items-center gap-1.5" href="{{ route('guru.index') }}"><span class="text-primary font-bold">›</span> Direktori Guru &amp; Tendik</a></li>
+              <li><a class="hover:text-shield-sky-bright transition-colors flex items-center gap-1.5" href="{{ route('berita.index') }}"><span class="text-primary font-bold">›</span> Warta Berita &amp; Agenda</a></li>
+              <li><a class="hover:text-shield-sky-bright transition-colors flex items-center gap-1.5" href="{{ route('alumni.index') }}"><span class="text-primary font-bold">›</span> Data Tracer Alumni</a></li>
+              <li><a class="hover:text-shield-sky-bright transition-colors flex items-center gap-1.5" href="{{ route('login') }}"><span class="text-accent-star-gold font-bold">›</span> Portal Masuk SIKAS</a></li>
+            </ul>
+          </div>
+
+          <!-- Google Maps Column -->
+          <div class="lg:col-span-4 space-y-3">
+            <h4 class="text-sm font-bold text-white uppercase tracking-wider border-b border-primary/30 pb-2 flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-shield-sky-bright text-[18px]">location_on</span>
+              Lokasi Sekolah
+            </h4>
+            <div class="rounded-xl overflow-hidden border border-slate-700 shadow-md">
               <iframe src="https://maps.google.com/maps?q=-7.267812794745,112.71796731477&z=16&output=embed"
-                width="100%" height="220" style="border:0;display:block" allowfullscreen="" loading="lazy"></iframe>
+                      width="100%" height="160" style="border:0;display:block" allowfullscreen="" loading="lazy"></iframe>
             </div>
-            <a href="https://maps.google.com/?q=SD+Negeri+Sawahan+4+Surabaya" target="_blank" style="display:inline-block;margin-top:10px;color:#7dd3fc;font-size:12px;font-weight:600;text-decoration:none">🗺️ Buka di Google Maps →</a>
+            <a href="https://maps.google.com/?q=SD+Negeri+Sawahan+4+Surabaya" target="_blank" 
+               class="inline-flex items-center gap-1 text-xs text-shield-sky-bright hover:underline font-medium">
+              <span>Buka di Google Maps</span>
+              <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+            </a>
           </div>
+
         </div>
-        <div class="foot-bottom">
-          <span>© {{ date('Y') }} SD Negeri Sawahan 4 — Kec. Sawahan, Kota Surabaya</span>
-          <span>Kepala Sekolah: Dian Nurtjahjaning Pantjawati · Operator: Rizqi Amelia Wardani</span>
+
+        <!-- Bottom Copyright -->
+        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-2">
+          <p>© {{ date('Y') }} SD Negeri Sawahan IV/343 Surabaya. Hak Cipta Dilindungi Undang-Undang.</p>
+          <p class="text-slate-400">Kepala Sekolah: Dian Nurtjahjaning Pantjawati, M.Pd.</p>
         </div>
       </div>
     </footer>
+    <!-- END: Footer -->
 
     <script>
-    function toggleProfilMenu(e){
-        e.stopPropagation();
-        document.getElementById('profilDropdownMenu').classList.toggle('open');
-    }
-    document.addEventListener('click', function(){
-        document.getElementById('profilDropdownMenu')?.classList.remove('open');
-    });
+      function toggleMobileMenu() {
+        const menu = document.getElementById('mobileMenu');
+        menu.classList.toggle('hidden');
+      }
+
+      function toggleMobileProfilSubmenu() {
+        const submenu = document.getElementById('mobileProfilSubmenu');
+        const chevron = document.getElementById('mobileProfilChevron');
+        if (submenu) {
+          submenu.classList.toggle('hidden');
+        }
+        if (chevron) {
+          chevron.classList.toggle('rotate-180');
+        }
+      }
     </script>
     @stack('scripts')
 </body>

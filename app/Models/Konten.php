@@ -9,7 +9,7 @@ class Konten extends Model
 {
     protected $table = 'konten';
     protected $fillable = [
-        'jenis', 'judul', 'slug', 'isi', 'kategori', 'gambar', 'published', 'dibuat_oleh',
+        'jenis', 'judul', 'slug', 'isi', 'kategori', 'gambar', 'published', 'dibuat_oleh', 'ukuran_kertas', 'kop_html',
     ];
     protected $casts = ['published' => 'boolean'];
 

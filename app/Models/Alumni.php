@@ -8,7 +8,7 @@ class Alumni extends Model
 {
     protected $table = 'alumni';
     protected $fillable = [
-        'siswa_id', 'angkatan', 'cita_cita', 'sekolah_lanjut', 'foto', 'tampil_publik',
+        'siswa_id', 'angkatan', 'jalur_masuk', 'cita_cita', 'sekolah_lanjut', 'foto', 'tampil_publik',
     ];
     protected $casts = ['tampil_publik' => 'boolean'];
 

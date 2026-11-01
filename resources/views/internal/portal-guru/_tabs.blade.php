@@ -6,7 +6,6 @@
       ['route' => 'portal.guru.modul-ajar', 'icon' => '📚', 'label' => 'Modul Ajar'],
       ['route' => 'portal.guru.kehadiran', 'icon' => '📅', 'label' => 'Kehadiran'],
       ['route' => 'portal.guru.laporan-izin', 'icon' => '📊', 'label' => 'Laporan & Izin'],
-      ['route' => 'portal.guru.profil', 'icon' => '👤', 'label' => 'Profil'],
     ];
   @endphp
   @foreach($tabs as $tab)

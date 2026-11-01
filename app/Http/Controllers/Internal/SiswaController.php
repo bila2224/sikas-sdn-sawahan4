@@ -33,6 +33,10 @@ class SiswaController extends Controller
                     $r->where('status_naik', 'tinggal')
                       ->whereHas('tahunAjaran', fn ($t) => $t->where('status', 'aktif'));
                 });
+            } elseif ($request->status === 'aktif') {
+                if (! $request->filled('mutasi')) {
+                    $query->whereIn('status', ['aktif', 'mutasi_masuk']);
+                }
             } else {
                 $query->where('status', $request->status);
             }
@@ -51,9 +55,9 @@ class SiswaController extends Controller
             ->whereHas('tahunAjaran', fn ($t) => $t->where('status', 'aktif'))
             ->pluck('siswa_id')->all();
 
-        $totalSiswaAktif = Siswa::where('status', 'aktif')->count();
+        $totalSiswaAktif = Siswa::whereIn('status', ['aktif', 'mutasi_masuk'])->count();
         $totalKelas = Kelas::count();
-        $totalPunyaWa = Siswa::where('status', 'aktif')
+        $totalPunyaWa = Siswa::whereIn('status', ['aktif', 'mutasi_masuk'])
             ->whereHas('waliMurid', fn ($w) => $w->whereNotNull('no_wa')->where('no_wa', '!=', ''))
             ->count();
         $totalTinggalKelas = RiwayatKelas::where('status_naik', 'tinggal')
@@ -64,7 +68,7 @@ class SiswaController extends Controller
             'siswa'             => $query->orderBy('nama_lengkap')->paginate(15)->withQueryString(),
             'daftarKelas'       => Kelas::orderBy('tingkat')->orderBy('rombel')->get(),
             'totalAktif'        => $totalSiswaAktif,
-            'siswaBaruTahunIni' => Siswa::where('status', 'aktif')->whereYear('created_at', now()->year)->count(),
+            'siswaBaruTahunIni' => Siswa::whereIn('status', ['aktif', 'mutasi_masuk'])->whereYear('created_at', now()->year)->count(),
             'totalKelas'        => $totalKelas,
             'kelasRentang'      => $this->rentangKelas(),
             'totalPunyaWa'      => $totalPunyaWa,
@@ -81,7 +85,7 @@ class SiswaController extends Controller
     {
         $query = Siswa::with(['riwayatKelas' => function ($r) {
             $r->with('kelas.waliKelas', 'tahunAjaran')->orderByDesc('tahun_ajaran_id');
-        }, 'kelas']);
+        }, 'kelas.waliKelas', 'kelas.tahunAjaran']);
 
         if ($request->filled('q')) {
             $query->where(function ($q) use ($request) {
@@ -184,8 +188,8 @@ class SiswaController extends Controller
             'nama_wali' => 'nullable|string|max:150',
             'nik_wali'  => 'nullable|string|max:20',
             'hubungan'  => 'nullable|in:Ayah,Ibu,Wali Lain',
-            'no_telp'   => 'nullable|string|max:20',
-            'no_wa'     => 'nullable|string|max:20',
+            'no_telp'   => ['nullable', 'string', 'max:20', new \App\Rules\NomorHpIndonesia],
+            'no_wa'     => ['nullable', 'string', 'max:20', new \App\Rules\NomorHpIndonesia],
             'pekerjaan' => 'nullable|string|max:100',
             'email'     => 'nullable|email|max:100',
         ]);
@@ -233,7 +237,11 @@ class SiswaController extends Controller
             $query->where('kelas_id', $request->kelas_id);
         }
         if ($request->filled('status')) {
-            $query->where('status', $request->status);
+            if ($request->status === 'aktif') {
+                $query->whereIn('status', ['aktif', 'mutasi_masuk']);
+            } else {
+                $query->where('status', $request->status);
+            }
         }
 
         $daftarSiswa = $query->orderBy('nama_lengkap')->get();

@@ -28,7 +28,7 @@ class PublicController extends Controller
         ];
 
         return view('public.home', [
-            'totalSiswa'    => Siswa::where('status', 'aktif')->count(),
+            'totalSiswa'    => Siswa::whereIn('status', ['aktif', 'mutasi_masuk'])->count(),
             'totalGuru'     => Guru::where('aktif', true)->count(),
             'heroBadge'     => $hero['hero_badge']->isi ?? '🏫 SDN Sawahan 4 — Akreditasi A · NPSN 20553954',
             'heroJudul'     => $hero['hero_judul']->isi ?? 'Sekolah Berprestasi Kebanggaan Kota Surabaya',
@@ -37,11 +37,10 @@ class PublicController extends Controller
             'visi'          => $profilVisi->isi ?? 'Terwujudnya peserta didik SDN Sawahan 4 yang berkarakter, berprestasi, dan berwawasan lingkungan',
             'misi'          => $profilMisiRaw ? array_filter(explode("\n", str_replace("\r", '', $profilMisiRaw->isi))) : $misiDefault,
             'videoEmbedUrl' => $this->ubahKeEmbedYoutube($profilVideo->isi ?? null),
-            'guruPreview'   => Guru::where('aktif', true)->where('tampil_di_website', true)->limit(5)->get(),
             'beritaTerbaru' => Konten::where('jenis', 'berita')->where('published', true)
                                 ->latest()->limit(4)->get(),
-            'alumniPreview' => Alumni::where('tampil_publik', true)->with('siswa.ijazah')
-                                ->latest()->limit(8)->get(),
+            'alumniTerbaru' => Alumni::where('tampil_publik', true)->with('siswa.ijazah')
+                                ->orderByDesc('angkatan')->latest()->limit(8)->get(),
         ]);
     }
 
@@ -99,7 +98,7 @@ class PublicController extends Controller
         }
 
         return view('public.guru_index', [
-            'guru' => $query->orderBy('nama_lengkap')->paginate(20)->withQueryString(),
+            'guru' => $query->orderBy('nama_lengkap')->paginate(8)->withQueryString(),
         ]);
     }
 
@@ -120,7 +119,7 @@ class PublicController extends Controller
             ->groupBy('kategori')->pluck('jumlah', 'kategori');
 
         return view('public.berita_index', [
-            'berita'         => $query->latest()->paginate(6)->withQueryString(),
+            'berita'         => $query->latest()->paginate(4)->withQueryString(),
             'kategoriCounts' => $kategoriCounts,
         ]);
     }
@@ -149,8 +148,27 @@ class PublicController extends Controller
         }
 
         return view('public.alumni_index', [
-            'alumni'         => $query->latest()->paginate(20)->withQueryString(),
+            'alumni'         => $query->latest()->paginate(6)->withQueryString(),
             'daftarAngkatan' => Alumni::select('angkatan')->distinct()->orderByDesc('angkatan')->pluck('angkatan'),
+        ]);
+    }
+
+    public function ijazahPreview(Alumni $alumni)
+    {
+        abort_unless($alumni->tampil_publik, 404, 'Data alumni tidak dipublikasikan.');
+        $ijazah = optional($alumni->siswa)->ijazah;
+        abort_unless($ijazah && \Illuminate\Support\Facades\Storage::disk('public')->exists($ijazah->file_scan), 404, 'Berkas pindaian ijazah tidak ditemukan.');
+
+        $mime = match ($ijazah->file_type) {
+            'pdf'         => 'application/pdf',
+            'jpg', 'jpeg' => 'image/jpeg',
+            'png'         => 'image/png',
+            default       => 'application/octet-stream',
+        };
+
+        return response(\Illuminate\Support\Facades\Storage::disk('public')->get($ijazah->file_scan), 200, [
+            'Content-Type'        => $mime,
+            'Content-Disposition' => 'inline; filename="ijazah-' . ($alumni->siswa->nis ?? $alumni->id) . '.' . $ijazah->file_type . '"',
         ]);
     }
 }

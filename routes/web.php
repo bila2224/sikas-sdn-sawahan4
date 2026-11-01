@@ -38,6 +38,7 @@ Route::get('/guru', [PublicController::class, 'guruIndex'])->name('guru.index');
 Route::get('/berita', [PublicController::class, 'beritaIndex'])->name('berita.index');
 Route::get('/berita/{slug}', [PublicController::class, 'beritaShow'])->name('berita.show');
 Route::get('/alumni', [PublicController::class, 'alumniIndex'])->name('alumni.index');
+Route::get('/alumni/{alumni}/ijazah', [PublicController::class, 'ijazahPreview'])->name('alumni.ijazah.preview');
 
 /*
 |--------------------------------------------------------------------------
@@ -86,8 +87,6 @@ Route::middleware('auth')->prefix('portal')->name('portal.')->group(function () 
         Route::delete('/guru/modul-ajar/{modulAjar}', [ModulAjarController::class, 'destroy'])->name('guru.modul-ajar.destroy');
         Route::get('/guru/kehadiran', [PortalGuruController::class, 'kehadiran'])->name('guru.kehadiran');
         Route::get('/guru/laporan-izin', [PortalGuruController::class, 'laporanIzin'])->name('guru.laporan-izin');
-        Route::get('/guru/profil', [PortalGuruController::class, 'profil'])->name('guru.profil');
-        Route::patch('/guru/profil/password', [PortalGuruController::class, 'updatePassword'])->name('guru.profil.password');
     });
 
     Route::middleware('role:Admin,Guru Sarpras')->group(function () {
@@ -233,8 +232,8 @@ Route::middleware('auth')->prefix('portal')->name('portal.')->group(function () 
     */
     Route::middleware('role:Admin,Guru Biasa')->prefix('kenaikan-kelas')->name('kenaikan-kelas.')->group(function () {
         Route::get('/', [KenaikanKelasController::class, 'start'])->name('start');
-        Route::post('/verifikasi', [KenaikanKelasController::class, 'verifikasi'])->name('verifikasi');
-        Route::post('/konfirmasi', [KenaikanKelasController::class, 'konfirmasi'])->name('konfirmasi');
+        Route::match(['GET', 'POST'], '/verifikasi', [KenaikanKelasController::class, 'verifikasi'])->name('verifikasi');
+        Route::match(['GET', 'POST'], '/konfirmasi', [KenaikanKelasController::class, 'konfirmasi'])->name('konfirmasi');
         Route::post('/proses', [KenaikanKelasController::class, 'proses'])->name('proses');
         Route::get('/selesai', [KenaikanKelasController::class, 'selesai'])->name('selesai');
     });
@@ -345,6 +344,7 @@ Route::middleware('auth')->prefix('portal')->name('portal.')->group(function () 
     // Profil Saya — self-service, semua role bisa ubah foto & telepon sendiri (bukan bagian CMS Website)
     Route::get('/profil-saya', [CmsController::class, 'profilSayaEdit'])->name('cms.profil-saya.edit');
     Route::put('/profil-saya', [CmsController::class, 'profilSayaUpdate'])->name('cms.profil-saya.update');
+    Route::post('/profil-saya/password', [PortalGuruController::class, 'updatePassword'])->name('cms.profil-saya.password');
 
     /*
     |----------------------------------------------------------------

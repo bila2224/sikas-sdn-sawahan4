@@ -67,17 +67,21 @@ class SuratTemplateController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate([
-            'judul'     => 'required|string|max:150|unique:konten,judul',
-            'kategori'  => 'required|string|max:100',
-            'isi'       => 'required|string',
-            'file_docx' => 'nullable|file|mimes:docx|max:5120',
+            'judul'         => 'required|string|max:150|unique:konten,judul',
+            'kategori'      => 'required|string|max:100',
+            'ukuran_kertas' => 'nullable|string|in:A4,F4,LETTER,LEGAL',
+            'kop_html'      => 'nullable|string',
+            'isi'           => 'required|string',
+            'file_docx'     => 'nullable|file|mimes:docx|max:5120',
         ]);
+
+        $data['ukuran_kertas'] = $data['ukuran_kertas'] ?? 'A4';
 
         if ($request->hasFile('file_docx')) {
             $data['isi'] = $this->ekstrakTeksDocx($request->file('file_docx'));
 
             return redirect()->route('portal.surat-template.create')
-                ->withInput(['judul' => $data['judul'], 'kategori' => $data['kategori'], 'isi' => $data['isi']])
+                ->withInput(['judul' => $data['judul'], 'kategori' => $data['kategori'], 'ukuran_kertas' => $data['ukuran_kertas'], 'kop_html' => $data['kop_html'] ?? null, 'isi' => $data['isi']])
                 ->with('info', 'Isi dokumen Word berhasil diekstrak ke editor di bawah. Cek & sunting dulu, lalu klik "Simpan Template".');
         }
 
@@ -108,17 +112,21 @@ class SuratTemplateController extends Controller
         abort_unless($suratTemplate->jenis === 'surat_template', 404);
 
         $data = $request->validate([
-            'judul'     => 'required|string|max:150|unique:konten,judul,' . $suratTemplate->id,
-            'kategori'  => 'required|string|max:100',
-            'isi'       => 'required|string',
-            'file_docx' => 'nullable|file|mimes:docx|max:5120',
+            'judul'         => 'required|string|max:150|unique:konten,judul,' . $suratTemplate->id,
+            'kategori'      => 'required|string|max:100',
+            'ukuran_kertas' => 'nullable|string|in:A4,F4,LETTER,LEGAL',
+            'kop_html'      => 'nullable|string',
+            'isi'           => 'required|string',
+            'file_docx'     => 'nullable|file|mimes:docx|max:5120',
         ]);
+
+        $data['ukuran_kertas'] = $data['ukuran_kertas'] ?? 'A4';
 
         if ($request->hasFile('file_docx')) {
             $data['isi'] = $this->ekstrakTeksDocx($request->file('file_docx'));
 
             return redirect()->route('portal.surat-template.edit', $suratTemplate->id)
-                ->withInput(['judul' => $data['judul'], 'kategori' => $data['kategori'], 'isi' => $data['isi']])
+                ->withInput(['judul' => $data['judul'], 'kategori' => $data['kategori'], 'ukuran_kertas' => $data['ukuran_kertas'], 'kop_html' => $data['kop_html'] ?? null, 'isi' => $data['isi']])
                 ->with('info', 'Isi dokumen Word berhasil diekstrak ke editor di bawah. Cek & sunting dulu, lalu klik "Simpan Template".');
         }
 

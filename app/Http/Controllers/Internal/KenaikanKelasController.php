@@ -36,22 +36,55 @@ class KenaikanKelasController extends Controller
      */
     public function verifikasi(Request $request)
     {
-        $data = $request->validate([
-            'tahun_ajaran_asal_id'   => 'required|exists:tahun_ajaran,id',
-            'tahun_ajaran_tujuan_id' => 'required|exists:tahun_ajaran,id|different:tahun_ajaran_asal_id',
-        ]);
+        if ($request->isMethod('get')) {
+            $asalId = $request->query('tahun_ajaran_asal_id', session('kenaikan_ta_asal_id'));
+            $tujuanId = $request->query('tahun_ajaran_tujuan_id', session('kenaikan_ta_tujuan_id'));
+
+            if (! $asalId || ! $tujuanId) {
+                return redirect()->route('portal.kenaikan-kelas.start')
+                    ->with('warning', 'Silakan pilih tahun ajaran asal dan tujuan terlebih dahulu.');
+            }
+
+            $data = [
+                'tahun_ajaran_asal_id'   => $asalId,
+                'tahun_ajaran_tujuan_id' => $tujuanId,
+            ];
+        } else {
+            $data = $request->validate([
+                'tahun_ajaran_asal_id'   => 'required|exists:tahun_ajaran,id',
+                'tahun_ajaran_tujuan_id' => 'required|exists:tahun_ajaran,id|different:tahun_ajaran_asal_id',
+            ]);
+
+            session([
+                'kenaikan_ta_asal_id'   => $data['tahun_ajaran_asal_id'],
+                'kenaikan_ta_tujuan_id' => $data['tahun_ajaran_tujuan_id'],
+            ]);
+        }
+
+        $tahunAjaranAsal = TahunAjaran::find($data['tahun_ajaran_asal_id']);
+        $tahunAjaranTujuan = TahunAjaran::find($data['tahun_ajaran_tujuan_id']);
+
+        if (! $tahunAjaranAsal || ! $tahunAjaranTujuan) {
+            return redirect()->route('portal.kenaikan-kelas.start')
+                ->with('warning', 'Data tahun ajaran tidak valid atau belum dipilih.');
+        }
 
         $kelasAsal = Kelas::with(['siswa' => function ($q) {
-                $q->where('status', 'aktif')->orderBy('nama_lengkap');
+                $q->whereIn('status', ['aktif', 'mutasi_masuk'])->orderBy('nama_lengkap');
             }])
             ->where('tahun_ajaran_id', $data['tahun_ajaran_asal_id'])
             ->orderBy('tingkat')->orderBy('rombel')
             ->get();
 
+        $keputusanLama = session('kenaikan_keputusan', []);
+
         return view('internal.kenaikan-kelas.verifikasi', [
+            'tahunAjaranAsal'     => $tahunAjaranAsal,
+            'tahunAjaranTujuan'   => $tahunAjaranTujuan,
             'tahunAjaranAsalId'   => $data['tahun_ajaran_asal_id'],
             'tahunAjaranTujuanId' => $data['tahun_ajaran_tujuan_id'],
             'kelasAsal'           => $kelasAsal,
+            'keputusanLama'       => $keputusanLama,
         ]);
     }
 
@@ -60,12 +93,43 @@ class KenaikanKelasController extends Controller
      */
     public function konfirmasi(Request $request)
     {
-        $data = $request->validate([
-            'tahun_ajaran_asal_id'   => 'required|exists:tahun_ajaran,id',
-            'tahun_ajaran_tujuan_id' => 'required|exists:tahun_ajaran,id',
-            'keputusan'              => 'required|array',
-            'keputusan.*'            => 'required|in:naik,tinggal',
-        ]);
+        if ($request->isMethod('get')) {
+            $asalId = session('kenaikan_ta_asal_id');
+            $tujuanId = session('kenaikan_ta_tujuan_id');
+            $keputusan = session('kenaikan_keputusan');
+
+            if (! $asalId || ! $tujuanId || ! $keputusan) {
+                return redirect()->route('portal.kenaikan-kelas.verifikasi')
+                    ->with('warning', 'Silakan verifikasi keputusan kenaikan kelas terlebih dahulu.');
+            }
+
+            $data = [
+                'tahun_ajaran_asal_id'   => $asalId,
+                'tahun_ajaran_tujuan_id' => $tujuanId,
+                'keputusan'              => $keputusan,
+            ];
+        } else {
+            $data = $request->validate([
+                'tahun_ajaran_asal_id'   => 'required|exists:tahun_ajaran,id',
+                'tahun_ajaran_tujuan_id' => 'required|exists:tahun_ajaran,id',
+                'keputusan'              => 'required|array',
+                'keputusan.*'            => 'required|in:naik,tinggal',
+            ]);
+
+            session([
+                'kenaikan_ta_asal_id'   => $data['tahun_ajaran_asal_id'],
+                'kenaikan_ta_tujuan_id' => $data['tahun_ajaran_tujuan_id'],
+                'kenaikan_keputusan'    => $data['keputusan'],
+            ]);
+        }
+
+        $tahunAjaranAsal = TahunAjaran::find($data['tahun_ajaran_asal_id']);
+        $tahunAjaranTujuan = TahunAjaran::find($data['tahun_ajaran_tujuan_id']);
+
+        if (! $tahunAjaranAsal || ! $tahunAjaranTujuan) {
+            return redirect()->route('portal.kenaikan-kelas.start')
+                ->with('warning', 'Data tahun ajaran tidak valid.');
+        }
 
         $siswaList = Siswa::with('kelas')->whereIn('id', array_keys($data['keputusan']))->get()->keyBy('id');
 
@@ -87,8 +151,8 @@ class KenaikanKelasController extends Controller
         }
 
         return view('internal.kenaikan-kelas.konfirmasi', [
-            'tahunAjaranAsal'   => TahunAjaran::find($data['tahun_ajaran_asal_id']),
-            'tahunAjaranTujuan' => TahunAjaran::find($data['tahun_ajaran_tujuan_id']),
+            'tahunAjaranAsal'   => $tahunAjaranAsal,
+            'tahunAjaranTujuan' => $tahunAjaranTujuan,
             'keputusan'         => $data['keputusan'],
             'jumlahNaik'        => $jumlahNaik,
             'jumlahTinggal'     => $jumlahTinggal,
@@ -128,7 +192,10 @@ class KenaikanKelasController extends Controller
 
                 if ($keputusan === 'tinggal') {
                     $kelasTujuan = $this->cariAtauBuatKelas($kelasAsal->tingkat, $kelasAsal->rombel, $tahunAjaranTujuan->id, $kelasAsal->wali_kelas_id);
-                    $siswa->update(['kelas_id' => $kelasTujuan->id]);
+                    $siswa->update([
+                        'kelas_id' => $kelasTujuan->id,
+                        'status'   => 'aktif',
+                    ]);
 
                     RiwayatKelas::create([
                         'siswa_id' => $siswa->id, 'kelas_id' => $kelasAsal->id,
@@ -156,7 +223,10 @@ class KenaikanKelasController extends Controller
                     $ringkasan['lulus']++;
                 } else {
                     $kelasTujuan = $this->cariAtauBuatKelas($kelasAsal->tingkat + 1, $kelasAsal->rombel, $tahunAjaranTujuan->id, null);
-                    $siswa->update(['kelas_id' => $kelasTujuan->id]);
+                    $siswa->update([
+                        'kelas_id' => $kelasTujuan->id,
+                        'status'   => 'aktif',
+                    ]);
 
                     RiwayatKelas::create([
                         'siswa_id' => $siswa->id, 'kelas_id' => $kelasAsal->id,
@@ -167,6 +237,8 @@ class KenaikanKelasController extends Controller
                 }
             }
         });
+
+        session()->forget(['kenaikan_ta_asal_id', 'kenaikan_ta_tujuan_id', 'kenaikan_keputusan']);
 
         return redirect()->route('portal.kenaikan-kelas.selesai')->with('ringkasan', $ringkasan);
     }

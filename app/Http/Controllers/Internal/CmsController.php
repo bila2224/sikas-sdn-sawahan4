@@ -340,6 +340,7 @@ class CmsController extends Controller
         return $request->validate([
             'siswa_id'      => 'required|exists:siswa,id|unique:alumni,siswa_id' . ($ignoreId ? ",$ignoreId" : ''),
             'angkatan'      => 'required|digits:4',
+            'jalur_masuk'   => 'nullable|string|max:100',
             'cita_cita'     => 'nullable|string|max:150',
             'sekolah_lanjut'=> 'nullable|string|max:150',
             'tampil_publik' => 'nullable|boolean',

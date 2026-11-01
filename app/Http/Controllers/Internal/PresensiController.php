@@ -29,7 +29,7 @@ class PresensiController extends Controller
 
         if ($kelasDipilih) {
             $siswa = Siswa::where('kelas_id', $kelasDipilih->id)
-                        ->where('status', 'aktif')
+                        ->whereIn('status', ['aktif', 'mutasi_masuk'])
                         ->orderBy('nama_lengkap')->get();
 
             $presensiHariIni = Presensi::where('kelas_id', $kelasDipilih->id)

@@ -1,23 +1,24 @@
     /* ==============================
-       VARIABLES & RESET
+       LENTERA SAWAHAN IV TOKENS & RESET
     ============================== */
     :root {
-      --primary:      #0ea5e9;
-      --primary-dark: #0284c7;
-      --primary-deep: #075985;
-      --primary-light:#eaf7ff;
-      --primary-soft: #bae6fd;
-      --accent:       #26b6f7;
-      --text-main:    #1a2940;
-      --text-muted:   #5d7a96;
-      --text-light:   #85b0cd;
+      --primary:      #0288d1;
+      --primary-dark: #01579b;
+      --primary-deep: #071d31;
+      --primary-light:#eef4ff;
+      --primary-soft: #ebf5fb;
+      --accent:       #29b6f6;
+      --text-main:    #071d31;
+      --text-muted:   #3f4851;
+      --text-light:   #707882;
       --white:        #ffffff;
-      --border:       #cceafc;
-      --success:      #27ae60;
-      --warning:      #f39c12;
-      --danger:       #e74c3c;
-      --info:         #2980b9;
-      --sidebar-w:    210px;
+      --border:       #b9ddf5;
+      --success:      #16a34a;
+      --warning:      #f59e0b;
+      --danger:       #ba1a1a;
+      --info:         #0288d1;
+      --adiwiyata:    #2e7d32;
+      --sidebar-w:    288px;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -337,29 +338,33 @@
     .stat-card {
       background: var(--white);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1rem;
+      border-radius: 16px;
+      padding: 1.25rem;
       display: flex;
       align-items: center;
-      gap: 12px;
-      transition: box-shadow 0.2s;
+      gap: 14px;
+      box-shadow: 0 1px 4px rgba(2,136,209,0.04);
+      transition: all 0.2s;
     }
 
-    .stat-card:hover { box-shadow: 0 4px 16px rgba(14,165,233,0.1); }
+    .stat-card:hover { 
+      box-shadow: 0 4px 16px rgba(2,136,209,0.12); 
+      transform: translateY(-1px);
+    }
 
     .sc-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
+      font-size: 20px;
       flex-shrink: 0;
     }
 
-    .sc-val  { font-size: 22px; font-weight: 800; color: var(--text-main); line-height: 1; }
-    .sc-lbl  { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+    .sc-val  { font-size: 24px; font-weight: 800; color: var(--text-main); line-height: 1; }
+    .sc-lbl  { font-size: 11.5px; color: var(--text-muted); margin-top: 4px; font-weight: 600; }
     .sc-trend{ font-size: 10px; margin-top: 3px; }
     .sc-trend.up     { color: var(--success); }
     .sc-trend.warn   { color: var(--warning); }
@@ -375,7 +380,7 @@
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      gap: 16px;
       margin-bottom: 1.5rem;
     }
 
@@ -385,18 +390,19 @@
     .card {
       background: var(--white);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.25rem;
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 1px 6px rgba(2,136,209,0.04);
     }
 
     .card-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 1rem;
+      margin-bottom: 1.25rem;
     }
 
-    .card-header h3 { font-size: 13px; font-weight: 700; color: var(--text-main); }
+    .card-header h3 { font-size: 15px; font-weight: 800; color: var(--text-main); letter-spacing: -0.01em; }
 
     .card-link {
       font-size: 11px;
@@ -635,35 +641,47 @@
       background: var(--primary);
       color: var(--white);
       border: none;
-      padding: 8px 16px;
-      border-radius: 8px;
-      font-size: 12px;
+      padding: 9px 18px;
+      border-radius: 12px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
-      transition: background 0.2s;
+      transition: all 0.2s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 8px rgba(2, 136, 209, 0.25);
+    }
+
+    .btn-primary:hover { 
+      background: var(--primary-dark); 
+      box-shadow: 0 4px 12px rgba(2, 136, 209, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
+      padding: 9px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 6px;
     }
 
-    .btn-primary:hover { background: var(--primary-dark); }
-
-    .btn-secondary {
-      background: var(--primary-light);
-      color: var(--primary-dark);
-      border: 1px solid var(--border);
-      padding: 8px 16px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      font-family: inherit;
-      transition: background 0.2s;
+    .btn-secondary:hover { 
+      background: var(--primary-soft); 
+      border-color: var(--primary);
     }
-
-    .btn-secondary:hover { background: var(--primary-soft); }
 
     /* ==============================
        MOBILE BOTTOM NAV

@@ -6,7 +6,7 @@
 <div class="page-header">
   <div class="ph-row">
     <div>
-      <h1>📄✨ Buat Surat — Dokumen Kosong</h1>
+      <h1 class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-2xl">note_add</span> Buat Surat &mdash; Dokumen Kosong</h1>
       <p>Isi data dasar dulu, isi lengkap surat ditulis manual di langkah berikutnya</p>
     </div>
   </div>
@@ -62,7 +62,10 @@
       @error('tgl_surat') <small style="color:var(--danger)">{{ $message }}</small> @enderror
     </div>
 
-    <button type="submit" style="background:var(--primary);color:#fff;border:none;border-radius:8px;padding:10px 24px;font-size:13px;font-weight:700;cursor:pointer">Lanjut ke Editor Surat →</button>
+    <button type="submit" style="background:var(--primary);color:#fff;border:none;border-radius:8px;padding:10px 24px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px">
+      Lanjut ke Editor Surat
+      <span class="material-symbols-outlined" style="font-size:16px">arrow_forward</span>
+    </button>
     <a href="{{ route('portal.surat.pilih-template') }}" style="margin-left:8px;color:var(--text-muted);font-size:13px;text-decoration:none">Batal</a>
   </form>
 </div>

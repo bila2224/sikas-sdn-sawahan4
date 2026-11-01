@@ -1,21 +1,73 @@
 @extends('layouts.public')
 
-@section('title', $berita->judul . ' - SDN Sawahan 4')
+@section('title', $berita->judul . ' - SDN Sawahan IV/343 Surabaya')
 
 @section('content')
-<div style="max-width:800px;margin:0 auto;padding:40px 24px">
-  <a href="{{ route('berita.index') }}" style="font-size:12px;color:var(--third);text-decoration:none">← Kembali ke Berita</a>
 
-  <span style="display:inline-block;margin-top:16px;background:var(--primary);color:var(--third);font-size:10px;font-weight:700;padding:3px 10px;border-radius:6px;text-transform:uppercase">{{ $berita->kategori }}</span>
-  <h1 style="font-size:24px;font-weight:800;color:var(--text);margin:12px 0 6px">{{ $berita->judul }}</h1>
-  <div style="font-size:12px;color:var(--text3);margin-bottom:20px">📅 {{ $berita->created_at->translatedFormat('d F Y') }}</div>
+<!-- ========================================================
+     ARTICLE HEADER & BREADCRUMB
+======================================================== -->
+<section class="bg-gradient-to-b from-surface-ice-light to-background py-8 border-b border-border-ice-subtle">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Breadcrumb -->
+    <nav class="flex items-center gap-2 text-xs font-semibold text-slate-500 mb-4">
+      <a href="{{ route('home') }}" class="hover:text-primary transition-colors">Beranda</a>
+      <span>/</span>
+      <a href="{{ route('berita.index') }}" class="hover:text-primary transition-colors">Berita</a>
+      <span>/</span>
+      <span class="text-primary truncate">{{ $berita->kategori }}</span>
+    </nav>
 
-  @if($berita->gambar)
-    <img src="{{ asset('storage/' . $berita->gambar) }}" alt="{{ $berita->judul }}" style="width:100%;border-radius:12px;margin-bottom:20px">
-  @endif
+    <!-- Meta Badge -->
+    <div class="flex items-center gap-3 mb-3">
+      <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-extrabold bg-primary text-white shadow-xs">
+        {{ $berita->kategori }}
+      </span>
+      <span class="text-xs text-slate-500 flex items-center gap-1">
+        <span class="material-symbols-outlined text-[14px]">calendar_today</span>
+        {{ $berita->created_at->translatedFormat('l, d F Y') }}
+      </span>
+    </div>
 
-  <div style="font-size:14px;color:var(--text2);line-height:1.9">
-    {!! nl2br(e($berita->isi)) !!}
+    <!-- Title -->
+    <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-on-surface tracking-tight leading-snug">
+      {{ $berita->judul }}
+    </h1>
   </div>
-</div>
+</section>
+
+<!-- ========================================================
+     ARTICLE CONTENT
+======================================================== -->
+<section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  <article class="bg-white rounded-3xl p-6 sm:p-10 border border-border-ice-subtle shadow-sm space-y-6">
+    
+    <!-- Hero Image if exists -->
+    @if($berita->gambar)
+      <div class="rounded-2xl overflow-hidden border border-border-ice-subtle shadow-xs">
+        <img src="{{ asset('storage/' . $berita->gambar) }}" alt="{{ $berita->judul }}" class="w-full max-h-[460px] object-cover"/>
+      </div>
+    @endif
+
+    <!-- Content Text -->
+    <div class="text-base text-slate-800 leading-relaxed space-y-4 font-normal">
+      {!! nl2br(e($berita->isi)) !!}
+    </div>
+
+    <!-- Article Footer / Navigation -->
+    <div class="pt-8 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <a href="{{ route('berita.index') }}" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-surface-ice-soft hover:bg-surface-ice-light text-primary font-bold text-xs transition-colors border border-border-ice-subtle">
+        <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+        <span>Kembali ke Semua Warta</span>
+      </a>
+
+      <div class="flex items-center gap-2 text-xs text-slate-500">
+        <span>Publikasi Resmi SDN Sawahan IV/343</span>
+      </div>
+    </div>
+
+  </article>
+</section>
+
 @endsection

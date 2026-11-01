@@ -199,13 +199,6 @@ class PortalGuruController extends Controller
     /**
      * TAB "Profil" — profil diri + ganti password sendiri.
      */
-    public function profil()
-    {
-        $guru = $this->guruAktif();
-
-        return view('internal.portal-guru.profil', ['guru' => $guru, 'user' => auth()->user()]);
-    }
-
     public function updatePassword(Request $request)
     {
         $request->validate([

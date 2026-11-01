@@ -55,14 +55,15 @@
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px">
       <div>
         <label style="font-size:12px;font-weight:600;display:block;margin-bottom:6px">{{ isset($user) ? 'Password Baru (kosongkan jika tidak diubah)' : 'Password *' }}</label>
-        <input type="password" name="password" {{ isset($user) ? '' : 'required' }}
+        <input type="password" id="password" name="password" {{ isset($user) ? '' : 'required' }}
                style="width:100%;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-family:inherit;font-size:13px">
         @error('password') <small style="color:var(--danger)">{{ $message }}</small> @enderror
       </div>
       <div>
         <label style="font-size:12px;font-weight:600;display:block;margin-bottom:6px">Konfirmasi Password</label>
-        <input type="password" name="password_confirmation"
+        <input type="password" id="password_confirmation" name="password_confirmation"
                style="width:100%;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-family:inherit;font-size:13px">
+        <small id="password-match-error" style="color:var(--danger); display:none; margin-top:6px; font-size:12px;">Kata sandi tidak cocok/tidak sama.</small>
       </div>
     </div>
 
@@ -86,7 +87,7 @@
       </div>
     </div>
 
-    <div style="margin-bottom:24px">
+    <div id="btn-style" style="margin-bottom:24px">
       <label style="font-size:12px;font-weight:600;display:block;margin-bottom:6px">No. Telepon</label>
       <input type="text" name="no_telepon" value="{{ old('no_telepon', $user->guru->no_telepon ?? '') }}"
                placeholder="08xxxxxxxxxx"
@@ -94,9 +95,38 @@
     </div>
 
     <div style="display:flex;gap:10px">
-      <button type="submit" style="background:var(--primary);color:#fff;border:none;border-radius:8px;padding:10px 24px;font-size:13px;font-weight:700;cursor:pointer">Simpan</button>
+      <button type="submit" id="btn-simpan" style="background:var(--primary);color:#fff;border:none;border-radius:8px;padding:10px 24px;font-size:13px;font-weight:700;cursor:pointer">Simpan</button>
       <a href="{{ route('portal.users.index') }}" style="background:#eee;color:var(--text-main);border-radius:8px;padding:10px 24px;font-size:13px;font-weight:700;text-decoration:none">Batal</a>
     </div>
   </form>
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const password = document.getElementById('password');
+    const confirmPassword = document.getElementById('password_confirmation');
+    const errorText = document.getElementById('password-match-error');
+    const btnSimpan = document.getElementById('btn-simpan');
+
+    function checkPasswordMatch() {
+        if (confirmPassword.value === '') {
+            errorText.style.display = 'none';
+            if(btnSimpan) btnSimpan.disabled = false;
+            return;
+        }
+
+        // Cek kecocokan saat pengguna mengetik
+        if (password.value !== confirmPassword.value) {
+            errorText.style.display = 'block';
+            if(btnSimpan) btnSimpan.disabled = true; // Kunci tombol submit
+        } else {
+            errorText.style.display = 'none';
+            if(btnSimpan) btnSimpan.disabled = false; // Buka kunci tombol
+        }
+    }
+
+    password.addEventListener('input', checkPasswordMatch);
+    confirmPassword.addEventListener('input', checkPasswordMatch);
+});
+</script>
 @endsection

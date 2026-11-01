@@ -7,8 +7,10 @@ use App\Models\Guru;
 use App\Models\Konten;
 use App\Models\Siswa;
 use App\Models\Surat;
+use App\Models\TahunAjaran;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Storage;
 
 class SuratController extends Controller
 {
@@ -32,6 +34,10 @@ class SuratController extends Controller
             $query->where('kategori', $request->kategori);
         }
 
+        if ($request->filled('status')) {
+            $query->where('status', $request->status);
+        }
+
         if ($request->filled('tgl_awal')) {
             $query->whereDate('tgl_surat', '>=', $request->tgl_awal);
         }
@@ -39,9 +45,13 @@ class SuratController extends Controller
             $query->whereDate('tgl_surat', '<=', $request->tgl_akhir);
         }
 
+        $daftarKategori = Konten::where('jenis', 'surat_template')->whereNotNull('kategori')->pluck('kategori')
+            ->merge(Surat::whereNotNull('kategori')->pluck('kategori'))
+            ->unique()->filter()->values()->sort();
+
         return view('internal.surat.index', [
-            'surat'          => $query->latest('tgl_surat')->paginate(15)->withQueryString(),
-            'daftarKategori' => Konten::where('jenis', 'surat_template')->whereNotNull('kategori')->distinct()->orderBy('kategori')->pluck('kategori'),
+            'surat'          => $query->latest('tgl_surat')->latest('id')->paginate(15)->withQueryString(),
+            'daftarKategori' => $daftarKategori,
         ]);
     }
 
@@ -84,7 +94,7 @@ class SuratController extends Controller
     {
         abort_unless($surat->file_upload, 404);
 
-        return \Illuminate\Support\Facades\Storage::disk('public')->download($surat->file_upload, $surat->no_surat . '.' . pathinfo($surat->file_upload, PATHINFO_EXTENSION));
+        return Storage::disk('public')->download($surat->file_upload, $surat->no_surat . '.' . pathinfo($surat->file_upload, PATHINFO_EXTENSION));
     }
 
     /**
@@ -95,6 +105,7 @@ class SuratController extends Controller
         $query = Surat::query();
 
         if ($request->filled('kategori')) $query->where('kategori', $request->kategori);
+        if ($request->filled('status')) $query->where('status', $request->status);
         if ($request->filled('tgl_awal')) $query->whereDate('tgl_surat', '>=', $request->tgl_awal);
         if ($request->filled('tgl_akhir')) $query->whereDate('tgl_surat', '<=', $request->tgl_akhir);
         if ($request->filled('q')) {
@@ -106,13 +117,14 @@ class SuratController extends Controller
         return response()->streamDownload(function () use ($data) {
             $out = fopen('php://output', 'w');
             fwrite($out, "\xEF\xBB\xBF");
-            fputcsv($out, ['Nomor Surat', 'Kategori', 'Perihal', 'Ditujukan', 'Tanggal', 'Sumber'], ';');
+            fputcsv($out, ['Nomor Surat', 'Kategori', 'Perihal', 'Ditujukan', 'Tanggal', 'Sumber', 'Status'], ';');
 
             foreach ($data as $s) {
                 fputcsv($out, [
                     $s->no_surat, $s->kategori, $s->perihal, $s->ditujukan,
                     optional($s->tgl_surat)->format('Y-m-d'),
                     $s->sumber === 'upload' ? 'Upload Manual' : 'Generate Template',
+                    ucfirst($s->status),
                 ], ';');
             }
             fclose($out);
@@ -120,7 +132,7 @@ class SuratController extends Controller
     }
 
     /**
-     * TAHAP 1 — pilih template surat yang akan dipakai, atau mulai dari dokumen kosong.
+     * TAHAP 1 — pilih template surat yang akan dipakai (Tampilan Pembuatan Naskah).
      */
     public function pilihTemplate()
     {
@@ -131,38 +143,75 @@ class SuratController extends Controller
 
     /**
      * TAHAP 1 (alternatif) — mulai surat dari dokumen kosong, tanpa template.
-     * Field-nya lebih sederhana: gak perlu pilih siswa, kategori bebas ketik sendiri.
      */
     public function buatKosongForm()
     {
-        return view('internal.surat.buat-kosong', [
-            'daftarSiswa'    => Siswa::orderBy('nama_lengkap')->get(),
-            'daftarKategori' => Konten::where('jenis', 'surat_template')->whereNotNull('kategori')->distinct()->orderBy('kategori')->pluck('kategori'),
-            'noSuratUsulan'  => $this->generateNomorSurat(),
+        $virtualTemplate = new Konten([
+            'id'       => null,
+            'judul'    => 'Dokumen Kosong',
+            'kategori' => 'Surat Dinas',
+            'isi'      => '<p>Ketik isi surat atau naskah dinas di sini...</p>',
         ]);
+
+        return $this->renderEditorView($virtualTemplate, null);
     }
 
     /**
-     * TAHAP 2 — form isi data surat. Field "tetap" (nama siswa, NIS, dst) otomatis
-     * dari data siswa terpilih; field di luar itu (custom placeholder di template,
-     * misal {{nama_lomba}}) otomatis jadi kolom isian tambahan.
+     * TAHAP 2 & 3 — Form Naskah & Live WYSIWYG Document Editor (All-in-One E-Office).
      */
     public function buatForm(Konten $template)
     {
         abort_unless($template->jenis === 'surat_template', 404);
 
+        return $this->renderEditorView($template, null);
+    }
+
+    /**
+     * Buka lagi isi surat yang SUDAH diarsipkan buat diedit di Editor Naskah yang sama.
+     */
+    public function editIsiForm(Surat $surat)
+    {
+        abort_if($surat->sumber === 'upload', 404, 'Surat hasil upload manual tidak bisa diedit isinya di sini.');
+
+        $templateId = $surat->isi_data['template_id'] ?? null;
+        $template = $templateId ? Konten::find($templateId) : null;
+
+        if (! $template) {
+            $template = new Konten([
+                'id'       => null,
+                'judul'    => $surat->jenis_surat,
+                'kategori' => $surat->kategori,
+                'isi'      => $surat->isi_data['isi_final'] ?? '',
+            ]);
+        }
+
+        return $this->renderEditorView($template, $surat);
+    }
+
+    /**
+     * Helper merender view Editor Naskah Terpadu
+     */
+    private function renderEditorView(Konten $template, ?Surat $surat = null)
+    {
+        $kepalaSekolah = Guru::where('jabatan', 'like', '%Kepala Sekolah%')->first();
+        $tahunAjaranAktif = TahunAjaran::where('status', 'aktif')->first();
+        $daftarGuru = Guru::where('aktif', true)->orderBy('nama_lengkap')->get();
+        $daftarSiswa = Siswa::with('kelas')->orderBy('nama_lengkap')->get();
+
         return view('internal.surat.buat', [
-            'template'      => $template,
-            'daftarSiswa'   => Siswa::orderBy('nama_lengkap')->get(),
-            'noSuratUsulan' => $this->generateNomorSurat(),
-            'fieldCustom'   => $this->ekstrakTokenCustom($template->isi),
+            'template'         => $template,
+            'surat'            => $surat,
+            'daftarSiswa'      => $daftarSiswa,
+            'daftarGuru'       => $daftarGuru,
+            'kepalaSekolah'    => $kepalaSekolah,
+            'tahunAjaranAktif' => $tahunAjaranAktif,
+            'noSuratUsulan'    => $surat ? $surat->no_surat : $this->generateNomorSurat(),
+            'fieldCustom'      => $this->ekstrakTokenCustom($template->isi ?? ''),
         ]);
     }
 
     /**
-     * Cari semua token {{...}} di isi template, lalu kembalikan yang BUKAN
-     * bagian dari token tetap (SuratTemplateController::TOKEN) — inilah yang
-     * jadi field custom dinamis di form Buat Surat.
+     * Cari semua token {{...}} di isi template yang bukan token baku.
      */
     private function ekstrakTokenCustom(string $isiTemplate): array
     {
@@ -171,153 +220,135 @@ class SuratController extends Controller
 
         $tokenTetap = array_map(
             fn ($k) => trim($k, '{} '),
-            array_keys(\App\Http\Controllers\Internal\SuratTemplateController::TOKEN)
+            array_keys(SuratTemplateController::TOKEN)
         );
 
         return array_values(array_diff($semuaToken, $tokenTetap));
     }
 
     /**
-     * TAHAP 3 — render isi awal (dari token template kalau lewat template, atau
-     * kosong kalau mulai dari dokumen kosong), lalu tampilkan di editor rich-text
-     * SUPAYA MASIH BISA DIEDIT MANUAL sebelum benar-benar disimpan ke arsip.
-     * Sebelumnya isi langsung final & tersimpan begitu token diganti — sekarang
-     * ada 1 langkah tambahan buat cek/tulis ulang isi surat dulu.
-     */
-    public function previewIsi(Request $request)
-    {
-        $data = $request->validate([
-            'template_id' => 'nullable|exists:konten,id',
-            'siswa_id'    => 'nullable|exists:siswa,id',
-            'kategori'    => 'nullable|string|max:100',
-            'no_surat'    => 'required|string|max:100|unique:surat,no_surat',
-            'perihal'     => 'required|string|max:200',
-            'ditujukan'   => 'nullable|string|max:150',
-            'tgl_surat'   => 'required|date',
-            'custom'      => 'nullable|array',
-            'custom.*'    => 'nullable|string|max:500',
-        ]);
-
-        $siswa = ! empty($data['siswa_id']) ? Siswa::with('kelas', 'waliMurid')->find($data['siswa_id']) : null;
-        $isiAwal = '';
-        $judulSurat = $data['kategori'] ?? 'Surat';
-        $kategori = $data['kategori'] ?? null;
-
-        if (! empty($data['template_id'])) {
-            $template = Konten::findOrFail($data['template_id']);
-            $judulSurat = $template->judul;
-            $kategori = $template->kategori;
-
-            $kepalaSekolah = Guru::where('jabatan', 'like', '%Kepala Sekolah%')->first();
-            $tahunAjaranAktif = \App\Models\TahunAjaran::where('status', 'aktif')->first();
-
-            $tokenValue = [
-                '{{nomor_surat}}'   => $data['no_surat'],
-                '{{tanggal_surat}}' => Carbon::parse($data['tgl_surat'])->translatedFormat('d F Y'),
-                '{{nama_siswa}}'    => $siswa->nama_lengkap ?? '-',
-                '{{nis}}'           => $siswa->nis ?? '-',
-                '{{nisn}}'          => $siswa->nisn ?? '-',
-                '{{kelas}}'         => $siswa && $siswa->kelas ? $siswa->kelas->tingkat . $siswa->kelas->rombel : '-',
-                '{{tempat_lahir}}'  => $siswa->tempat_lahir ?? '-',
-                '{{tanggal_lahir}}' => $siswa && $siswa->tanggal_lahir ? $siswa->tanggal_lahir->translatedFormat('d F Y') : '-',
-                '{{alamat}}'        => $siswa->alamat ?? '-',
-                '{{nama_ortu}}'     => $siswa ? (optional($siswa->waliMurid->first())->nama_wali ?? '-') : '-',
-                '{{tahun_ajaran}}'  => $tahunAjaranAktif->nama ?? '-',
-                '{{nama_kepsek}}'   => $kepalaSekolah->nama_lengkap ?? '(Nama Kepala Sekolah)',
-                '{{nip_kepsek}}'    => $kepalaSekolah->nip ?? '-',
-            ];
-
-            foreach ($data['custom'] ?? [] as $namaField => $nilai) {
-                $tokenValue['{{' . $namaField . '}}'] = $nilai;
-            }
-
-            $isiAwal = strtr($template->isi, $tokenValue);
-        }
-
-        return view('internal.surat.edit-isi', [
-            'isiAwal'    => $isiAwal,
-            'judulSurat' => $judulSurat,
-            'suratId'    => null,
-            'meta'       => [
-                'template_id' => $data['template_id'] ?? null,
-                'siswa_id'    => $data['siswa_id'] ?? null,
-                'kategori'    => $kategori,
-                'no_surat'    => $data['no_surat'],
-                'perihal'     => $data['perihal'],
-                'ditujukan'   => $data['ditujukan'] ?? optional($siswa)->nama_lengkap,
-                'tgl_surat'   => $data['tgl_surat'],
-            ],
-        ]);
-    }
-
-    /**
-     * TAHAP 4 — benar-benar simpan ke arsip, sesudah isi dicek/diedit di editor.
+     * Simpan naskah baru ke arsip (bisa draft atau terbit).
      */
     public function simpanArsip(Request $request)
     {
         $data = $request->validate([
-            'template_id' => 'nullable|exists:konten,id',
-            'siswa_id'    => 'nullable|exists:siswa,id',
-            'kategori'    => 'nullable|string|max:100',
-            'no_surat'    => 'required|string|max:100|unique:surat,no_surat',
-            'perihal'     => 'required|string|max:200',
-            'ditujukan'   => 'nullable|string|max:150',
-            'tgl_surat'   => 'required|date',
-            'isi'         => 'required|string',
+            'template_id'      => 'nullable|exists:konten,id',
+            'kategori'         => 'nullable|string|max:100',
+            'no_surat'         => 'required|string|max:100|unique:surat,no_surat',
+            'perihal'          => 'required|string|max:200',
+            'ditujukan'        => 'nullable|string|max:150',
+            'tgl_surat'        => 'required|date',
+            'isi'              => 'required|string',
+            'status'           => 'nullable|in:draft,terbit,arsip',
+            'pihak_pertama'    => 'nullable|string|max:255',
+            'pihak_kedua'      => 'nullable|string|max:255',
+            'tembusan'         => 'nullable|string|max:500',
+            'konseptor'        => 'nullable|string|max:255',
+            'kode_klasifikasi' => 'nullable|string|max:100',
+            'lampiran'         => 'nullable|string|max:255',
+            'siswa_id'         => 'nullable|exists:siswa,id',
+            'ukuran_kertas'    => 'nullable|string|in:A4,F4,LETTER,LEGAL',
+            'kop_html'         => 'nullable|string',
+            'tampilkan_kop'    => 'nullable',
         ]);
 
         $template = ! empty($data['template_id']) ? Konten::find($data['template_id']) : null;
+        $status = $data['status'] ?? 'terbit';
 
         $surat = Surat::create([
             'no_surat'    => $data['no_surat'],
-            'jenis_surat' => $template->judul ?? ($data['kategori'] ?? 'Surat'),
-            'kategori'    => $data['kategori'] ?? optional($template)->kategori,
+            'jenis_surat' => $template->judul ?? ($data['perihal'] ?? 'Surat'),
+            'kategori'    => $data['kategori'] ?? optional($template)->kategori ?? 'Surat Dinas',
             'sumber'      => 'generate',
             'perihal'     => $data['perihal'],
             'tgl_surat'   => $data['tgl_surat'],
-            'ditujukan'   => $data['ditujukan'] ?? null,
+            'ditujukan'   => $data['ditujukan'] ?? ($data['pihak_kedua'] ?? null),
             'isi_data'    => [
-                'isi_final'   => $data['isi'],
-                'template_id' => $data['template_id'] ?? null,
-                'siswa_id'    => $data['siswa_id'] ?? null,
+                'isi_final'         => $data['isi'],
+                'template_id'       => $data['template_id'] ?? null,
+                'siswa_id'          => $data['siswa_id'] ?? null,
+                'pihak_pertama'     => $data['pihak_pertama'] ?? null,
+                'pihak_kedua'       => $data['pihak_kedua'] ?? null,
+                'tembusan'          => $data['tembusan'] ?? null,
+                'konseptor'         => $data['konseptor'] ?? null,
+                'kode_klasifikasi'  => $data['kode_klasifikasi'] ?? null,
+                'lampiran'          => $data['lampiran'] ?? null,
+                'ukuran_kertas'     => $data['ukuran_kertas'] ?? ($template->ukuran_kertas ?? 'A4'),
+                'kop_html'          => $data['kop_html'] ?? ($template->kop_html ?? null),
+                'tampilkan_kop'     => $request->has('tampilkan_kop') ? filter_var($request->input('tampilkan_kop'), FILTER_VALIDATE_BOOLEAN) : true,
             ],
-            'status'      => 'terbit',
+            'status'      => $status,
             'dibuat_oleh' => auth()->id(),
         ]);
 
-        return redirect()->route('portal.surat.cetak', $surat->id)->with('success', 'Surat berhasil dibuat dan diarsipkan.');
+        if ($request->expectsJson() || $request->ajax()) {
+            return response()->json([
+                'success'   => true,
+                'message'   => $status === 'draft' ? 'Naskah berhasil disimpan sebagai Draft.' : 'Naskah berhasil diterbitkan ke Arsip.',
+                'id'        => $surat->id,
+                'cetak_url' => route('portal.surat.cetak', $surat->id),
+                'index_url' => route('portal.surat.index'),
+            ]);
+        }
+
+        return redirect()->route('portal.surat.cetak', $surat->id)->with('success', 'Naskah berhasil dibuat dan disimpan.');
     }
 
     /**
-     * Buka lagi isi surat yang SUDAH diarsipkan buat diedit (misal ada salah ketik).
-     * Cuma untuk surat hasil generate — surat upload manual gak punya isi HTML.
+     * Perbarui naskah yang sudah tersimpan.
      */
-    public function editIsiForm(Surat $surat)
-    {
-        abort_if($surat->sumber === 'upload', 404, 'Surat hasil upload manual tidak bisa diedit isinya di sini — upload ulang filenya kalau perlu revisi.');
-
-        return view('internal.surat.edit-isi', [
-            'isiAwal'    => $surat->isi_data['isi_final'] ?? '',
-            'judulSurat' => $surat->jenis_surat,
-            'suratId'    => $surat->id,
-            'meta'       => [
-                'no_surat'  => $surat->no_surat,
-                'perihal'   => $surat->perihal,
-                'ditujukan' => $surat->ditujukan,
-                'tgl_surat' => optional($surat->tgl_surat)->format('Y-m-d'),
-            ],
-        ]);
-    }
-
     public function updateIsi(Request $request, Surat $surat)
     {
         abort_if($surat->sumber === 'upload', 404);
 
-        $data = $request->validate(['isi' => 'required|string']);
+        $data = $request->validate([
+            'isi'              => 'required|string',
+            'no_surat'         => 'nullable|string|max:100|unique:surat,no_surat,' . $surat->id,
+            'perihal'          => 'nullable|string|max:200',
+            'tgl_surat'        => 'nullable|date',
+            'ditujukan'        => 'nullable|string|max:150',
+            'status'           => 'nullable|in:draft,terbit,arsip',
+            'pihak_pertama'    => 'nullable|string|max:255',
+            'pihak_kedua'      => 'nullable|string|max:255',
+            'tembusan'         => 'nullable|string|max:500',
+            'konseptor'        => 'nullable|string|max:255',
+            'kode_klasifikasi' => 'nullable|string|max:100',
+            'lampiran'         => 'nullable|string|max:255',
+            'ukuran_kertas'    => 'nullable|string|in:A4,F4,LETTER,LEGAL',
+            'kop_html'         => 'nullable|string',
+            'tampilkan_kop'    => 'nullable',
+        ]);
 
         $isiData = $surat->isi_data ?? [];
         $isiData['isi_final'] = $data['isi'];
-        $surat->update(['isi_data' => $isiData]);
+        if (isset($data['pihak_pertama'])) $isiData['pihak_pertama'] = $data['pihak_pertama'];
+        if (isset($data['pihak_kedua'])) $isiData['pihak_kedua'] = $data['pihak_kedua'];
+        if (isset($data['tembusan'])) $isiData['tembusan'] = $data['tembusan'];
+        if (isset($data['konseptor'])) $isiData['konseptor'] = $data['konseptor'];
+        if (isset($data['kode_klasifikasi'])) $isiData['kode_klasifikasi'] = $data['kode_klasifikasi'];
+        if (isset($data['lampiran'])) $isiData['lampiran'] = $data['lampiran'];
+        if (isset($data['ukuran_kertas'])) $isiData['ukuran_kertas'] = $data['ukuran_kertas'];
+        if ($request->has('kop_html')) $isiData['kop_html'] = $data['kop_html'];
+        if ($request->has('tampilkan_kop')) $isiData['tampilkan_kop'] = filter_var($request->input('tampilkan_kop'), FILTER_VALIDATE_BOOLEAN);
+
+        $updatePayload = ['isi_data' => $isiData];
+        if (! empty($data['no_surat'])) $updatePayload['no_surat'] = $data['no_surat'];
+        if (! empty($data['perihal'])) $updatePayload['perihal'] = $data['perihal'];
+        if (! empty($data['tgl_surat'])) $updatePayload['tgl_surat'] = $data['tgl_surat'];
+        if (isset($data['ditujukan'])) $updatePayload['ditujukan'] = $data['ditujukan'];
+        if (! empty($data['status'])) $updatePayload['status'] = $data['status'];
+
+        $surat->update($updatePayload);
+
+        if ($request->expectsJson() || $request->ajax()) {
+            return response()->json([
+                'success'   => true,
+                'message'   => 'Naskah berhasil diperbarui.',
+                'id'        => $surat->id,
+                'cetak_url' => route('portal.surat.cetak', $surat->id),
+                'index_url' => route('portal.surat.index'),
+            ]);
+        }
 
         return redirect()->route('portal.surat.cetak', $surat->id)->with('success', 'Isi surat berhasil diperbarui.');
     }
@@ -331,40 +362,88 @@ class SuratController extends Controller
     }
 
     /**
-     * Download surat sebagai file Word (.doc) yang bisa dibuka & diedit di Microsoft Word.
-     * Memakai trik HTML-in-.doc (didukung Word sejak lama) — tidak butuh package composer tambahan.
+     * Download surat sebagai file Word (.doc) yang bisa dibuka & diedit di Microsoft Word (Dinamis).
      */
     public function downloadWord(Surat $surat)
     {
         $isi = $surat->isi_data['isi_final'] ?? '';
+        $ukuranKertas = strtoupper($surat->isi_data['ukuran_kertas'] ?? 'A4');
+        $tampilkanKop = $surat->isi_data['tampilkan_kop'] ?? true;
+        $kopHtml = $surat->isi_data['kop_html'] ?? null;
+
+        // Dimensi halaman Word standar
+        $wordPageSize = match ($ukuranKertas) {
+            'F4'     => '21.5cm 33.0cm',
+            'LETTER' => '21.59cm 27.94cm',
+            'LEGAL'  => '21.59cm 35.56cm',
+            default  => '21.0cm 29.7cm',
+        };
+
+        // Render Kop Surat Dinamis jika diaktifkan
+        $kopBagian = '';
+        if ($tampilkanKop) {
+            if (! empty(trim($kopHtml))) {
+                $kopBagian = '<div class="kop-area" style="border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 20px;">' . $kopHtml . '</div>';
+            } else {
+                $kopBagian = <<<KOP
+                <div class="kop-area" style="border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 20px;">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <tr>
+                            <td style="width: 80px; text-align: center; vertical-align: middle;">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/9/9c/Logo_Tut_Wuri_Handayani.png" width="70" alt="Logo" style="display:block; margin: 0 auto;">
+                            </td>
+                            <td style="text-align: center; vertical-align: middle; padding-left: 10px;">
+                                <div style="font-size: 13pt; font-weight: bold; text-transform: uppercase;">PEMERINTAH KOTA SURABAYA</div>
+                                <div style="font-size: 13pt; font-weight: bold; text-transform: uppercase;">DINAS PENDIDIKAN</div>
+                                <div style="font-size: 15pt; font-weight: bold; text-transform: uppercase; color: #0288d1;">SEKOLAH DASAR NEGERI SAWAHAN 4</div>
+                                <div style="font-size: 9.5pt; font-family: Arial, sans-serif; margin-top: 3px;">Jl. Kedung Anyar VII/58, Kec. Sawahan, Kota Surabaya, Jawa Timur 60252 — Telp. 031-5470382</div>
+                                <div style="font-size: 9.5pt; font-family: Arial, sans-serif;">NPSN: 20532345 — Website: sdnsawahan4sby.sch.id — Email: sdnsawahan4@gmail.com</div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+KOP;
+            }
+        }
 
         $html = <<<HTML
         <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
-        <head><meta charset="utf-8">
-        <style>
-            body { font-family: 'Times New Roman', serif; font-size: 13pt; line-height: 1.6; }
-            .kop { text-align: center; border-bottom: 3px double #000; padding-bottom: 10px; margin-bottom: 20px; }
-            .kop h2 { margin: 0; font-size: 15pt; }
-            .kop p { margin: 2px 0 0; font-size: 10pt; }
-            .judul { text-align: center; margin-bottom: 20px; }
-            .judul h3 { margin: 0; text-decoration: underline; font-size: 12pt; }
-        </style>
+        <head>
+            <meta charset="utf-8">
+            <title>{$surat->no_surat}</title>
+            <style>
+                @page Section1 {
+                    size: {$wordPageSize};
+                    margin: 2.0cm 2.0cm 2.0cm 2.0cm;
+                    mso-header-margin: 36pt;
+                    mso-footer-margin: 36pt;
+                }
+                div.Section1 {
+                    page: Section1;
+                }
+                body {
+                    font-family: 'Times New Roman', serif;
+                    font-size: 12pt;
+                    line-height: 1.6;
+                    color: #000;
+                }
+                table {
+                    border-collapse: collapse;
+                }
+            </style>
         </head>
         <body>
-            <div class="kop">
-                <h2>SEKOLAH DASAR NEGERI SAWAHAN 4 SURABAYA</h2>
-                <p>Jl. Kedung Anyar VII/58, Kec. Sawahan, Kota Surabaya, Jawa Timur 60252 — Telp. 031-5470382</p>
+            <div class="Section1">
+                {$kopBagian}
+                <div class="isi-naskah">
+                    {$isi}
+                </div>
             </div>
-            <div class="judul">
-                <h3>{$surat->jenis_surat}</h3>
-                <p>Nomor: {$surat->no_surat}</p>
-            </div>
-            <div>{$isi}</div>
         </body>
         </html>
         HTML;
 
-        $namaFile = str_replace('/', '-', $surat->no_surat) . '.doc';
+        $namaFile = preg_replace('/[^a-zA-Z0-9_\-]/', '_', $surat->no_surat) . '.doc';
 
         return response($html, 200, [
             'Content-Type'        => 'application/vnd.ms-word; charset=UTF-8',
@@ -374,6 +453,9 @@ class SuratController extends Controller
 
     public function destroy(Surat $surat)
     {
+        if ($surat->file_upload) {
+            Storage::disk('public')->delete($surat->file_upload);
+        }
         $surat->delete();
 
         return redirect()->route('portal.surat.index')->with('success', 'Surat berhasil dihapus dari arsip.');
