@@ -6,8 +6,13 @@ use App\Http\Controllers\Controller;
 use App\Models\Alumni;
 use App\Models\Guru;
 use App\Models\Konten;
+use App\Models\Role;
 use App\Models\Siswa;
+use App\Models\User;
+use App\Rules\NomorHpIndonesia;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 
 class CmsController extends Controller
@@ -199,6 +204,61 @@ class CmsController extends Controller
         return view('internal.cms.guru_index', [
             'guru' => $query->orderBy('nama_lengkap')->paginate(15)->withQueryString(),
         ]);
+    }
+
+    public function guruCreate()
+    {
+        return view('internal.cms.guru_create', [
+            'roles' => Role::orderBy('nama_role')->get(),
+        ]);
+    }
+
+    public function guruStore(Request $request)
+    {
+        $data = $request->validate([
+            'nama'               => 'required|string|max:150',
+            'username'           => 'required|string|max:100|unique:users,username',
+            'email'              => 'nullable|email|max:150|unique:users,email',
+            'password'           => 'required|string|min:6|confirmed',
+            'role_id'            => 'required|exists:roles,id',
+            'nip'                => 'required|string|max:30|unique:guru,nip',
+            'jabatan'            => 'nullable|string|max:100',
+            'status_kepegawaian' => 'nullable|in:PNS,PPPK,PPPK PW,GTT,PTT',
+            'mapel'              => 'nullable|string|max:100',
+            'no_telepon'         => ['nullable', 'string', 'max:20', new NomorHpIndonesia],
+            'foto'               => 'nullable|image|max:2048',
+        ]);
+
+        $fotoPath = null;
+        if ($request->hasFile('foto')) {
+            $fotoPath = $request->file('foto')->store('guru', 'public');
+        }
+
+        DB::transaction(function () use ($data, $fotoPath, $request) {
+            $user = User::create([
+                'nama'      => $data['nama'],
+                'username'  => $data['username'],
+                'email'     => $data['email'] ?? null,
+                'password'  => Hash::make($data['password']),
+                'role_id'   => $data['role_id'],
+                'is_active' => true,
+            ]);
+
+            Guru::create([
+                'user_id'            => $user->id,
+                'nip'                => $data['nip'],
+                'nama_lengkap'       => $data['nama'],
+                'jabatan'            => $data['jabatan'] ?? null,
+                'status_kepegawaian' => $data['status_kepegawaian'] ?? null,
+                'mapel'              => $data['mapel'] ?? null,
+                'no_telepon'         => $data['no_telepon'] ?? null,
+                'foto'               => $fotoPath,
+                'tampil_di_website'  => $request->boolean('tampil_di_website'),
+                'aktif'              => true,
+            ]);
+        });
+
+        return redirect()->route('portal.cms.guru.index')->with('success', 'Tenaga pendidik / guru baru berhasil ditambahkan.');
     }
 
     public function guruEdit(Guru $guru)

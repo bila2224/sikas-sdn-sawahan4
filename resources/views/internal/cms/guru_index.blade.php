@@ -6,9 +6,13 @@
 <div class="page-header">
   <div class="ph-row">
     <div>
-      <h1>Kelola Data Guru</h1>
-      <p>Atur foto & profil tenaga pendidik yang tampil di direktori publik</p>
+      <h1>Kelola Data Guru &amp; Tenaga Pendidik</h1>
+      <p>Atur data kepegawaian, foto &amp; profil yang tampil di direktori publik</p>
     </div>
+    <a href="{{ route('portal.cms.guru.create') }}" style="background:var(--primary);color:#fff;padding:9px 18px;border-radius:8px;text-decoration:none;font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:6px;box-shadow:0 2px 6px rgba(2,136,209,0.25)">
+      <span>➕</span>
+      <span>Tambah Guru Baru</span>
+    </a>
   </div>
 </div>
 
@@ -17,7 +21,12 @@
 @endif
 
 <div class="card">
-  <div class="card-header"><h3>👩‍🏫 Daftar Guru</h3></div>
+  <div class="card-header">
+    <h3>👩‍🏫 Daftar Guru &amp; Tenaga Pendidik</h3>
+    <a href="{{ route('portal.cms.guru.create') }}" class="card-link" style="background:var(--primary-light);color:var(--primary);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:700;font-size:12px">
+      + Tambah Guru
+    </a>
+  </div>
 
   <form method="GET" action="{{ route('portal.cms.guru.index') }}" style="margin-bottom:16px">
     <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari nama guru..."

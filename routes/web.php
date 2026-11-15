@@ -340,8 +340,10 @@ Route::middleware('auth')->prefix('portal')->name('portal.')->group(function () 
         Route::delete('/alumni/{alumnus}', [CmsController::class, 'alumniDestroy'])->name('alumni.destroy');
         Route::patch('/alumni/{alumnus}/toggle', [CmsController::class, 'alumniTogglePublish'])->name('alumni.toggle');
 
-        // Data Guru terhubung ke Data Guru Internal — CMS cuma atur toggle tampil/sembunyi di publik
+        // Data Guru & Tenaga Pendidik
         Route::get('/guru', [CmsController::class, 'guruIndex'])->name('guru.index');
+        Route::get('/guru/tambah', [CmsController::class, 'guruCreate'])->name('guru.create');
+        Route::post('/guru', [CmsController::class, 'guruStore'])->name('guru.store');
         Route::get('/guru/{guru}/edit', [CmsController::class, 'guruEdit'])->name('guru.edit');
         Route::put('/guru/{guru}', [CmsController::class, 'guruUpdate'])->name('guru.update');
     });

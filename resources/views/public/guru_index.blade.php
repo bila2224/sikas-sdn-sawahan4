@@ -7,7 +7,7 @@
 <!-- ========================================================
      ATMOSPHERIC HEADER & STAT BANNER
 ======================================================== -->
-<section class="relative w-full bg-gradient-to-b from-[#0288d1]/15 via-surface-ice-soft to-background overflow-hidden py-12 sm:py-16 border-b border-border-ice-subtle">
+<section class="relative w-full bg-gradient-to-b from-[#0288d1]/15 via-surface-ice-soft to-background overflow-hidden py-10 sm:py-14 border-b border-border-ice-subtle">
   <div class="absolute -top-32 -right-24 w-96 h-96 rounded-full bg-[#0288d1]/10 blur-3xl pointer-events-none"></div>
   <div class="absolute top-12 left-1/4 w-64 h-64 rounded-full bg-tertiary-container/10 blur-2xl pointer-events-none"></div>
 
@@ -16,113 +16,86 @@
     <div class="flex items-center gap-2 text-on-surface-variant text-xs font-bold uppercase tracking-wider mb-3">
       <span class="inline-flex items-center gap-1 text-[#0288d1]">
         <span class="material-symbols-outlined text-[16px]">school</span>
-        Civitas Akademika
+        Pendidik
       </span>
       <span>•</span>
       <span>SDN Sawahan IV/343 Surabaya</span>
     </div>
 
     <!-- Title & Intro -->
-    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
-      <div class="max-w-3xl">
-        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-on-surface tracking-tight">
-          Direktori Guru &amp; <span class="text-[#0288d1]">Tenaga Kependidikan</span>
-        </h1>
-        <p class="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">
-          Mengenal lebih dekat para pendidik berdedikasi tinggi, fasilitator pembelajaran kurikulum Merdeka, dan tim penunjang operasional sekolah berbudaya Adiwiyata mandiri.
-        </p>
-      </div>
+    <div class="max-w-3xl">
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-on-surface tracking-tight">
+        Direktori Guru &amp; <span class="text-[#0288d1]">Tenaga Kependidikan</span>
+      </h1>
+      <p class="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">
+        Mengenal lebih dekat para pendidik berdedikasi tinggi, fasilitator pembelajaran kurikulum Merdeka, dan tim penunjang operasional sekolah SDN Sawahan IV/343 Surabaya.
+      </p>
 
-      <!-- Live Academic Year Badge -->
-      <div class="inline-flex items-center gap-3 px-4 py-2.5 bg-white/90 backdrop-blur border border-border-ice-subtle rounded-2xl shadow-sm self-start lg:self-auto">
-        <div class="w-3 h-3 rounded-full bg-[#2e7d32] animate-pulse"></div>
-        <div class="flex flex-col text-xs">
-          <span class="text-[10px] text-slate-500 font-bold uppercase">Status Akademik</span>
-          <span class="font-bold text-on-surface">Pendidik Aktif SDN Sawahan 4</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Bento Key Metrics -->
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="bg-white/90 backdrop-blur p-4 rounded-2xl border border-border-ice-subtle shadow-sm flex items-center gap-3 hover:shadow-md transition-shadow">
-        <div class="w-12 h-12 rounded-xl bg-[#cee5ff] flex items-center justify-center text-[#0288d1] shrink-0">
-          <span class="material-symbols-outlined text-[24px]">groups</span>
-        </div>
-        <div class="flex flex-col min-w-0">
-          <span class="text-xl sm:text-2xl font-bold text-on-surface">{{ $guru->total() }}</span>
-          <span class="text-xs text-slate-500 truncate">Total Terdata</span>
-        </div>
-      </div>
-
-      <div class="bg-white/90 backdrop-blur p-4 rounded-2xl border border-border-ice-subtle shadow-sm flex items-center gap-3 hover:shadow-md transition-shadow">
-        <div class="w-12 h-12 rounded-xl bg-emerald-100 flex items-center justify-center text-tertiary shrink-0">
-          <span class="material-symbols-outlined text-[24px]">badge</span>
-        </div>
-        <div class="flex flex-col min-w-0">
-          <span class="text-xl sm:text-2xl font-bold text-on-surface">PNS &amp; PPPK</span>
-          <span class="text-xs text-slate-500 truncate">Aparatur Sipil Negara</span>
-        </div>
-      </div>
-
-      <div class="bg-white/90 backdrop-blur p-4 rounded-2xl border border-border-ice-subtle shadow-sm flex items-center gap-3 hover:shadow-md transition-shadow">
-        <div class="w-12 h-12 rounded-xl bg-sky-100 flex items-center justify-center text-primary shrink-0">
-          <span class="material-symbols-outlined text-[24px]">school</span>
-        </div>
-        <div class="flex flex-col min-w-0">
-          <span class="text-xl sm:text-2xl font-bold text-on-surface">S1 &amp; S2</span>
-          <span class="text-xs text-slate-500 truncate">Kualifikasi Akademik</span>
-        </div>
-      </div>
-
-      <div class="bg-white/90 backdrop-blur p-4 rounded-2xl border border-border-ice-subtle shadow-sm flex items-center gap-3 hover:shadow-md transition-shadow">
-        <div class="w-12 h-12 rounded-xl bg-amber-100 flex items-center justify-center text-[#f59e0b] shrink-0">
-          <span class="material-symbols-outlined text-[24px]">eco</span>
-        </div>
-        <div class="flex flex-col min-w-0">
-          <span class="text-xl sm:text-2xl font-bold text-on-surface">Adiwiyata</span>
-          <span class="text-xs text-slate-500 truncate">Pembina Lingkungan</span>
-        </div>
-      </div>
+      @auth
+        @if(auth()->user()->role && auth()->user()->role->nama_role === 'Admin')
+          <div class="mt-4 flex flex-wrap items-center gap-2.5">
+            <a href="{{ route('portal.cms.guru.create') }}" 
+               class="inline-flex items-center gap-2 px-4 py-2 bg-[#0288d1] hover:bg-[#0277bd] text-white rounded-xl text-xs font-extrabold shadow-md hover:shadow-lg transition-all">
+              <span class="material-symbols-outlined text-[18px]">person_add</span>
+              <span>+ Tambah Guru Baru</span>
+            </a>
+            <a href="{{ route('portal.cms.guru.index') }}" 
+               class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white/90 hover:bg-white text-slate-700 rounded-xl text-xs font-bold border border-slate-200 shadow-2xs transition-all">
+              <span class="material-symbols-outlined text-[16px]">edit_note</span>
+              <span>Kelola di CMS</span>
+            </a>
+          </div>
+        @endif
+      @endauth
     </div>
   </div>
 </section>
 
 <!-- ========================================================
-     FILTER & PENCARIAN
+     PENCARIAN DIREKTORI GURU
 ======================================================== -->
 <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
   <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-border-ice-subtle flex flex-col md:flex-row md:items-center justify-between gap-4">
     
-    <!-- Status Filter Pills -->
-    <div class="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
-      @php $statusAktif = request('status', '') @endphp
-      <a href="{{ route('guru.index', array_filter(['q' => request('q')])) }}"
-         class="px-4 py-2 rounded-xl text-xs font-bold transition-all shrink-0 {{ $statusAktif === '' ? 'bg-[#0288d1] text-white shadow-sm shadow-[#0288d1]/30' : 'bg-surface-ice-soft text-slate-700 hover:bg-surface-ice-light border border-border-ice-subtle' }}">
-        Semua Status
-      </a>
-      @foreach(['PNS', 'PPPK', 'PPPK PW', 'GTT', 'PTT'] as $st)
-        <a href="{{ route('guru.index', array_filter(['q' => request('q'), 'status' => $st])) }}"
-           class="px-4 py-2 rounded-xl text-xs font-bold transition-all shrink-0 {{ $statusAktif === $st ? 'bg-[#0288d1] text-white shadow-sm shadow-[#0288d1]/30' : 'bg-surface-ice-soft text-slate-700 hover:bg-surface-ice-light border border-border-ice-subtle' }}">
-          {{ $st }}
-        </a>
-      @endforeach
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-surface-ice-soft text-primary flex items-center justify-center border border-border-ice-subtle shrink-0">
+        <span class="material-symbols-outlined text-[20px]">groups</span>
+      </div>
+      <div>
+        <h3 class="text-xs font-bold text-on-surface">Daftar Dewan Guru &amp; Tenaga Kependidikan</h3>
+        <p class="text-[11px] text-slate-500">Menampilkan {{ $guru->total() }} pendidik terdaftar</p>
+      </div>
     </div>
 
-    <!-- Search Form -->
-    <form method="GET" action="{{ route('guru.index') }}" class="flex items-center gap-2 w-full md:w-80">
-      @if(request('status'))
-        <input type="hidden" name="status" value="{{ request('status') }}">
-      @endif
-      <div class="relative flex-1">
-        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">search</span>
-        <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari nama atau NIP..."
-               class="w-full pl-9 pr-4 py-2 bg-surface-ice-soft border border-border-ice-subtle rounded-xl text-xs text-on-surface placeholder:text-slate-400 focus:outline-none focus:border-primary focus:bg-white transition-all"/>
-      </div>
-      <button type="submit" class="px-4 py-2 bg-primary hover:bg-primary-dark text-white rounded-xl text-xs font-bold transition-colors shadow-xs">
-        Cari
-      </button>
-    </form>
+    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full md:w-auto">
+      @auth
+        @if(auth()->user()->role && auth()->user()->role->nama_role === 'Admin')
+          <a href="{{ route('portal.cms.guru.create') }}" 
+             class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition-all shadow-xs shrink-0"
+             title="Tambah Tenaga Pendidik & Guru Baru">
+            <span class="material-symbols-outlined text-[17px]">person_add</span>
+            <span>+ Tambah Guru</span>
+          </a>
+        @endif
+      @endauth
+
+      <!-- Search Form -->
+      <form method="GET" action="{{ route('guru.index') }}" class="flex items-center gap-2 w-full md:w-80">
+        <div class="relative flex-1">
+          <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">search</span>
+          <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari nama guru atau NIP..."
+                 class="w-full pl-9 pr-4 py-2 bg-surface-ice-soft border border-border-ice-subtle rounded-xl text-xs text-on-surface placeholder:text-slate-400 focus:outline-none focus:border-primary focus:bg-white transition-all"/>
+        </div>
+        <button type="submit" class="px-4 py-2 bg-primary hover:bg-primary-dark text-white rounded-xl text-xs font-bold transition-colors shadow-xs shrink-0">
+          Cari
+        </button>
+        @if(request('q'))
+          <a href="{{ route('guru.index') }}" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl text-xs font-bold transition-colors shrink-0" title="Reset pencarian">
+            Reset
+          </a>
+        @endif
+      </form>
+    </div>
   </div>
 </section>
 
@@ -146,13 +119,6 @@
               {{ strtoupper(substr($g->nama_lengkap, 0, 1)) }}
             </div>
           @endif
-
-          <!-- Status Kepegawaian Badge -->
-          <div class="absolute top-3 right-3">
-            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold shadow-xs {{ $g->status_kepegawaian === 'PNS' ? 'bg-emerald-100 text-tertiary border border-emerald-200' : 'bg-surface-ice-soft text-primary border border-border-ice-subtle' }}">
-              {{ $g->status_kepegawaian ?? 'Tendik' }}
-            </span>
-          </div>
         </div>
 
         <!-- Information Area -->
@@ -181,7 +147,7 @@
       <div class="col-span-4 p-12 text-center bg-white rounded-3xl border border-dashed border-slate-300">
         <span class="material-symbols-outlined text-4xl text-slate-400 mb-2 block">person_search</span>
         <p class="font-bold text-sm text-slate-600">Tidak ada data guru yang cocok dengan kriteria pencarian.</p>
-        <p class="text-xs text-slate-400 mt-1">Coba gunakan kata kunci lain atau pilih filter status "Semua".</p>
+        <p class="text-xs text-slate-400 mt-1">Coba gunakan kata kunci pencarian nama atau NIP lainnya.</p>
       </div>
     @endforelse
   </div>
