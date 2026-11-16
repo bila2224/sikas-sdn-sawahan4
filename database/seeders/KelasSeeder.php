@@ -17,7 +17,7 @@ class KelasSeeder extends Seeder
         }
 
         foreach (range(1, 6) as $tingkat) {
-            foreach (['A', 'B'] as $rombel) {
+            foreach (['A', 'B', 'C', 'D', 'E', 'F'] as $rombel) {
                 Kelas::firstOrCreate([
                     'tingkat'         => $tingkat,
                     'rombel'          => $rombel,

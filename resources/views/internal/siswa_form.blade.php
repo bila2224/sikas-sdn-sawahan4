@@ -9,9 +9,11 @@
       <h1>{{ isset($siswa) ? '✏️ Edit Data Siswa' : '➕ Tambah Siswa Baru' }}</h1>
       <p>Lengkapi data siswa beserta nomor WhatsApp wali murid</p>
     </div>
-    <a href="{{ route('portal.siswa.index') }}" class="btn btn-ghost" style="text-decoration:none">← Kembali</a>
+    <a href="{{ route('portal.siswa.index') }}" class="btn btn-ghost" style="text-decoration:none">← Kembali ke Daftar</a>
   </div>
 </div>
+
+@include('internal._siswa_tabs')
 
 @php
   $s = $siswa ?? null;
@@ -110,8 +112,21 @@
         <label style="font-size:12px;font-weight:600;display:block;margin-bottom:6px">Kelas</label>
         <select name="kelas_id" style="width:100%;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:13px">
           <option value="">- Belum ada kelas -</option>
-          @foreach($daftarKelas as $k)
-            <option value="{{ $k->id }}" {{ old('kelas_id', $s->kelas_id ?? '') == $k->id ? 'selected' : '' }}>Kelas {{ $k->tingkat }}{{ $k->rombel }}</option>
+          @foreach(range(1, 6) as $t)
+            @php $kelasTingkat = $daftarKelas->where('tingkat', $t); @endphp
+            @if($kelasTingkat->isNotEmpty())
+              <optgroup label="── Tingkat Kelas {{ $t }} (Rombel A–F) ──">
+                @foreach($kelasTingkat as $k)
+                  @php
+                    $isKelasSaya = isset($kelasWaliLogin) && $kelasWaliLogin && $kelasWaliLogin->id === $k->id;
+                    $selected = old('kelas_id', $s->kelas_id ?? ($kelasDipilihId ?? '')) == $k->id;
+                  @endphp
+                  <option value="{{ $k->id }}" {{ $selected ? 'selected' : '' }}>
+                    Kelas {{ $k->tingkat }}{{ $k->rombel }} (Wali: {{ $k->waliKelas ? $k->waliKelas->nama_lengkap : 'Belum ditentukan' }}) {{ $isKelasSaya ? '⭐ [Kelas Binaan Anda]' : '' }}
+                  </option>
+                @endforeach
+              </optgroup>
+            @endif
           @endforeach
         </select>
       </div>

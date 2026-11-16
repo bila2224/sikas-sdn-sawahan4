@@ -9,7 +9,8 @@
       <h1>👥 Data Siswa</h1>
       <p>Kelola data siswa, riwayat kelas, dan proses kenaikan kelas — SDN Sawahan 4</p>
     </div>
-    <div style="display:flex;gap:8px">
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a href="{{ route('portal.siswa.import.form') }}" class="ph-tag" style="text-decoration:none;background:#eef4ff;color:#0b4d8c;border:1px solid #b9ddf5;font-weight:700">📥 Import Siswa (CSV/Excel)</a>
       <a href="{{ route('portal.siswa.export', request()->query()) }}" class="ph-tag" style="text-decoration:none">⬇️ Export</a>
       <a href="{{ route('portal.siswa.create') }}" class="ph-tag" style="text-decoration:none;background:var(--primary);color:#fff">+ Tambah Siswa</a>
     </div>
@@ -68,9 +69,18 @@
 
     <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
       <select name="kelas_id" onchange="this.form.submit()" style="border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:12px">
-        <option value="">Semua Kelas</option>
-        @foreach($daftarKelas as $k)
-          <option value="{{ $k->id }}" {{ request('kelas_id') == $k->id ? 'selected' : '' }}>{{ $k->tingkat }}{{ $k->rombel }}</option>
+        <option value="">Semua Kelas (1A–6F)</option>
+        @foreach(range(1, 6) as $t)
+          @php $kelasTingkat = $daftarKelas->where('tingkat', $t); @endphp
+          @if($kelasTingkat->isNotEmpty())
+            <optgroup label="── Kelas {{ $t }} ──">
+              @foreach($kelasTingkat as $k)
+                <option value="{{ $k->id }}" {{ request('kelas_id') == $k->id ? 'selected' : '' }}>
+                  Kelas {{ $k->tingkat }}{{ $k->rombel }}
+                </option>
+              @endforeach
+            </optgroup>
+          @endif
         @endforeach
       </select>
       <select name="status" onchange="this.form.submit()" style="border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:12px">

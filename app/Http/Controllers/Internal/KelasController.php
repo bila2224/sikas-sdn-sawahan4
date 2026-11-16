@@ -10,12 +10,23 @@ use Illuminate\Http\Request;
 
 class KelasController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
+        $tahunAjaranList = TahunAjaran::orderByDesc('nama')->get();
+        $tahunAjaranAktif = TahunAjaran::where('status', 'aktif')->first();
+        $taId = $request->integer('tahun_ajaran_id') ?: ($tahunAjaranAktif->id ?? null);
+
+        $query = Kelas::with('waliKelas', 'tahunAjaran')
+                    ->withCount('siswa')
+                    ->when($taId, fn($q) => $q->where('tahun_ajaran_id', $taId))
+                    ->when($request->filled('tingkat'), fn($q) => $q->where('tingkat', $request->tingkat))
+                    ->orderBy('tingkat')->orderBy('rombel');
+
         return view('internal.kelas.index', [
-            'kelas' => Kelas::with('waliKelas', 'tahunAjaran')
-                        ->withCount('siswa')
-                        ->orderBy('tingkat')->orderBy('rombel')->get(),
+            'kelas'            => $query->get(),
+            'tahunAjaranList'  => $tahunAjaranList,
+            'tahunAjaranAktif' => $tahunAjaranAktif,
+            'taId'             => $taId,
         ]);
     }
 

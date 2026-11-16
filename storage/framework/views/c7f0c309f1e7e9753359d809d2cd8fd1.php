@@ -106,6 +106,21 @@
           <span class="font-bold text-sm text-on-surface">Dinas Pendidikan Kota Surabaya</span>
         </div>
       </div>
+
+      <!-- Video Profil Sekolah if Available -->
+      <?php if(isset($videoEmbedUrl) && $videoEmbedUrl): ?>
+        <div class="mt-8 pt-6 border-t border-slate-100">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="material-symbols-outlined text-primary text-xl">smart_display</span>
+            <span class="text-xs font-bold text-on-surface uppercase tracking-wider">Video Profil Resmi Satuan Pendidikan</span>
+          </div>
+          <div class="relative pt-[56.25%] max-w-3xl rounded-2xl overflow-hidden shadow-md bg-slate-900 border border-border-ice-subtle">
+            <iframe src="<?php echo e($videoEmbedUrl); ?>" title="Video Profil Resmi Sekolah" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen class="absolute inset-0 w-full h-full border-0"></iframe>
+          </div>
+        </div>
+      <?php endif; ?>
     </div>
   </div>
 </section>

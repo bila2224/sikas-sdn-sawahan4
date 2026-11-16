@@ -18,11 +18,29 @@ class PresensiController extends Controller
      */
     public function index(Request $request)
     {
+        $tahunAjaranAktif = TahunAjaran::where('status', 'aktif')->first();
         $tanggal = $request->filled('tanggal') ? Carbon::parse($request->tanggal) : now();
         $kelasId = $request->integer('kelas_id') ?: null;
 
-        $daftarKelas = Kelas::orderBy('tingkat')->orderBy('rombel')->get();
-        $kelasDipilih = $kelasId ? Kelas::find($kelasId) : $daftarKelas->first();
+        $daftarKelas = Kelas::with('waliKelas')
+            ->when($tahunAjaranAktif, fn ($q) => $q->where('tahun_ajaran_id', $tahunAjaranAktif->id))
+            ->orderBy('tingkat')
+            ->orderBy('rombel')
+            ->get();
+
+        $guruLogin = auth()->user()->guru;
+        $kelasWaliLogin = null;
+        if ($guruLogin) {
+            $kelasWaliLogin = $daftarKelas->firstWhere('wali_kelas_id', $guruLogin->id);
+        }
+
+        if ($kelasId) {
+            $kelasDipilih = $daftarKelas->firstWhere('id', $kelasId) ?: Kelas::with('waliKelas')->find($kelasId);
+        } elseif ($kelasWaliLogin) {
+            $kelasDipilih = $kelasWaliLogin;
+        } else {
+            $kelasDipilih = $daftarKelas->first();
+        }
 
         $siswa = collect();
         $presensiHariIni = collect();
@@ -43,7 +61,9 @@ class PresensiController extends Controller
             'tanggal'          => $tanggal,
             'siswa'            => $siswa,
             'presensiHariIni'  => $presensiHariIni,
-            'tahunAjaranAktif' => TahunAjaran::where('status', 'aktif')->first(),
+            'tahunAjaranAktif' => $tahunAjaranAktif,
+            'kelasWaliLogin'   => $kelasWaliLogin,
+            'guruLogin'        => $guruLogin,
         ]);
     }
 
@@ -89,11 +109,16 @@ class PresensiController extends Controller
      */
     public function rekap(Request $request)
     {
+        $tahunAjaranAktif = TahunAjaran::where('status', 'aktif')->first();
         $tanggal = $request->filled('tanggal') ? Carbon::parse($request->tanggal) : now();
 
-        $daftarKelas = Kelas::orderBy('tingkat')->orderBy('rombel')->get();
+        $daftarKelas = Kelas::with('waliKelas')
+            ->when($tahunAjaranAktif, fn ($q) => $q->where('tahun_ajaran_id', $tahunAjaranAktif->id))
+            ->orderBy('tingkat')->orderBy('rombel')->get();
 
-        $presensiHariIni = Presensi::whereDate('tanggal', $tanggal->toDateString())->get()->groupBy('kelas_id');
+        $presensiHariIni = Presensi::whereDate('tanggal', $tanggal->toDateString())
+            ->whereIn('kelas_id', $daftarKelas->pluck('id'))
+            ->get()->groupBy('kelas_id');
 
         $ringkasanKelas = $daftarKelas->map(function ($k) use ($presensiHariIni) {
             $data = $presensiHariIni->get($k->id, collect());
@@ -104,36 +129,67 @@ class PresensiController extends Controller
                 'alpa'         => $data->where('status', 'Alpa')->count(),
                 'sakit'        => $data->where('status', 'Sakit')->count(),
                 'izin'         => $data->where('status', 'Izin')->count(),
+                'total'        => $data->count(),
             ];
         });
 
+        // Rekap Siswa Tidak Masuk Hari Ini (Sakit, Izin, Alpha)
+        $siswaTidakMasuk = Presensi::with(['siswa.waliMurid', 'kelas.waliKelas', 'pencatat'])
+            ->whereDate('tanggal', $tanggal->toDateString())
+            ->whereIn('status', ['Sakit', 'Izin', 'Alpa'])
+            ->whereIn('kelas_id', $daftarKelas->pluck('id'))
+            ->orderBy('kelas_id')
+            ->orderBy('status')
+            ->get();
+
+        $totalTidakMasuk = $siswaTidakMasuk->count();
+        $totalSakit = $siswaTidakMasuk->where('status', 'Sakit')->count();
+        $totalIzin = $siswaTidakMasuk->where('status', 'Izin')->count();
+        $totalAlpa = $siswaTidakMasuk->where('status', 'Alpa')->count();
+
+        $guruLogin = auth()->user()->guru;
+        $kelasWaliLogin = $guruLogin ? $daftarKelas->firstWhere('wali_kelas_id', $guruLogin->id) : null;
+
         return view('internal.presensi.rekap', [
-            'tanggal'        => $tanggal,
-            'ringkasanKelas' => $ringkasanKelas,
-            'daftarKelas'    => $daftarKelas,
+            'tanggal'          => $tanggal,
+            'ringkasanKelas'   => $ringkasanKelas,
+            'daftarKelas'      => $daftarKelas,
+            'tahunAjaranAktif' => $tahunAjaranAktif,
+            'kelasWaliLogin'   => $kelasWaliLogin,
+            'guruLogin'        => $guruLogin,
+            'siswaTidakMasuk'  => $siswaTidakMasuk,
+            'totalTidakMasuk'  => $totalTidakMasuk,
+            'totalSakit'       => $totalSakit,
+            'totalIzin'        => $totalIzin,
+            'totalAlpa'        => $totalAlpa,
         ]);
     }
 
     /**
-     * Export rekap absensi ke Excel/CSV — mendukung 3 cakupan (satu kelas,
-     * satu tingkat, atau seluruh kelas) dan rentang bulan.
+     * Export rekap absensi ke Spreadsheet (Excel/CSV) — mendukung 1–12 bulan,
+     * pilihan rombel kelas yang diinginkan, dan format laporan lengkap.
      */
     public function export(Request $request)
     {
         $data = $request->validate([
-            'bulan_awal'    => 'required|date_format:Y-m',
-            'bulan_akhir'   => 'required|date_format:Y-m|after_or_equal:bulan_awal',
-            'cakupan'       => 'required|in:satu_kelas,satu_tingkat,semua_kelas',
-            'kelas_id'      => 'required_if:cakupan,satu_kelas|nullable|exists:kelas,id',
-            'tingkat'       => 'required_if:cakupan,satu_tingkat|nullable|integer|min:1|max:6',
+            'bulan_awal'      => 'required|date_format:Y-m',
+            'bulan_akhir'     => 'required|date_format:Y-m|after_or_equal:bulan_awal',
+            'cakupan'         => 'required|in:satu_kelas,satu_tingkat,semua_kelas',
+            'kelas_id'        => 'required_if:cakupan,satu_kelas|nullable|exists:kelas,id',
+            'tingkat'         => 'required_if:cakupan,satu_tingkat|nullable|integer|min:1|max:6',
+            'jenis_laporan'   => 'nullable|in:rekap_kehadiran,riwayat_tidak_masuk,rekap_per_kelas',
             'rekap_per_siswa' => 'nullable|boolean',
         ]);
 
+        $tahunAjaranAktif = TahunAjaran::where('status', 'aktif')->first();
         $tglAwal = Carbon::parse($data['bulan_awal'] . '-01')->startOfMonth();
         $tglAkhir = Carbon::parse($data['bulan_akhir'] . '-01')->endOfMonth();
-        $rekapPerSiswa = $request->boolean('rekap_per_siswa');
+        $jenisLaporan = $data['jenis_laporan'] ?? ($request->boolean('rekap_per_siswa', true) ? 'rekap_kehadiran' : 'rekap_per_kelas');
 
-        $kelasQuery = Kelas::query();
+        $kelasQuery = Kelas::with('waliKelas');
+        if ($tahunAjaranAktif) {
+            $kelasQuery->where('tahun_ajaran_id', $tahunAjaranAktif->id);
+        }
         if ($data['cakupan'] === 'satu_kelas') {
             $kelasQuery->where('id', $data['kelas_id']);
         } elseif ($data['cakupan'] === 'satu_tingkat') {
@@ -141,50 +197,169 @@ class PresensiController extends Controller
         }
         $daftarKelas = $kelasQuery->orderBy('tingkat')->orderBy('rombel')->get();
 
-        $presensi = Presensi::with('siswa')
-            ->whereIn('kelas_id', $daftarKelas->pluck('id'))
-            ->whereBetween('tanggal', [$tglAwal->toDateString(), $tglAkhir->toDateString()])
-            ->get()
-            ->groupBy('kelas_id');
+        $labelKelas = match ($data['cakupan']) {
+            'satu_kelas' => 'Kelas-' . ($daftarKelas->first() ? $daftarKelas->first()->tingkat . $daftarKelas->first()->rombel : 'Tertentu'),
+            'satu_tingkat' => 'Tingkat-' . $data['tingkat'],
+            default => 'Semua-Kelas',
+        };
 
-        $namaFile = 'rekap-presensi-' . $tglAwal->format('Ym') . '_sd_' . $tglAkhir->format('Ym') . '.csv';
+        // ================= LAPORAN 1: RIWAYAT SISWA TIDAK MASUK (SAKIT / IZIN / ALPA) =================
+        if ($jenisLaporan === 'riwayat_tidak_masuk') {
+            $presensiTidakMasuk = Presensi::with(['siswa.waliMurid', 'kelas.waliKelas', 'pencatat'])
+                ->whereIn('kelas_id', $daftarKelas->pluck('id'))
+                ->whereBetween('tanggal', [$tglAwal->toDateString(), $tglAkhir->toDateString()])
+                ->whereIn('status', ['Sakit', 'Izin', 'Alpa'])
+                ->orderBy('tanggal')
+                ->orderBy('kelas_id')
+                ->get();
 
-        return response()->streamDownload(function () use ($daftarKelas, $presensi, $rekapPerSiswa) {
-            $out = fopen('php://output', 'w');
-            fwrite($out, "\xEF\xBB\xBF");
+            $namaFile = 'daftar-siswa-tidak-masuk-' . $labelKelas . '-' . $tglAwal->format('Ym') . '_sd_' . $tglAkhir->format('Ym') . '.csv';
 
-            if ($rekapPerSiswa) {
-                fputcsv($out, ['Kelas', 'NIS', 'Nama Siswa', 'Hadir', 'Sakit', 'Izin', 'Alpa', 'Total Tercatat'], ';');
+            return response()->streamDownload(function () use ($presensiTidakMasuk) {
+                $out = fopen('php://output', 'w');
+                fwrite($out, "\xEF\xBB\xBF"); // UTF-8 BOM
 
+                fputcsv($out, [
+                    'No',
+                    'Tanggal',
+                    'Kelas',
+                    'NIS',
+                    'NISN',
+                    'Nama Siswa',
+                    'Jenis Kelamin',
+                    'Status Ketidakhadiran',
+                    'Keterangan / Alasan',
+                    'Nama Orang Tua / Wali',
+                    'No. WhatsApp Wali',
+                    'Guru Pencatat',
+                ], ';');
+
+                foreach ($presensiTidakMasuk as $idx => $p) {
+                    $s = $p->siswa;
+                    $wali = $s ? $s->waliMurid->first() : null;
+                    fputcsv($out, [
+                        $idx + 1,
+                        $p->tanggal ? $p->tanggal->format('d/m/Y') : '-',
+                        $p->kelas ? $p->kelas->tingkat . $p->kelas->rombel : '-',
+                        $s ? $s->nis : '-',
+                        $s ? $s->nisn : '-',
+                        $s ? $s->nama_lengkap : '-',
+                        $s ? ($s->jenis_kelamin === 'L' ? 'Laki-laki' : 'Perempuan') : '-',
+                        $p->status,
+                        $p->keterangan ?: '-',
+                        $wali ? $wali->nama_wali : '-',
+                        $wali ? $wali->no_wa : '-',
+                        $p->pencatat ? $p->pencatat->nama : '-',
+                    ], ';');
+                }
+
+                fclose($out);
+            }, $namaFile, ['Content-Type' => 'text/csv; charset=UTF-8']);
+        }
+
+        // ================= LAPORAN 2: REKAPITULASI KEHADIRAN SISWA =================
+        if ($jenisLaporan === 'rekap_kehadiran') {
+            $presensi = Presensi::with(['siswa.waliMurid'])
+                ->whereIn('kelas_id', $daftarKelas->pluck('id'))
+                ->whereBetween('tanggal', [$tglAwal->toDateString(), $tglAkhir->toDateString()])
+                ->get()
+                ->groupBy('kelas_id');
+
+            $namaFile = 'rekap-kehadiran-siswa-' . $labelKelas . '-' . $tglAwal->format('Ym') . '_sd_' . $tglAkhir->format('Ym') . '.csv';
+
+            return response()->streamDownload(function () use ($daftarKelas, $presensi) {
+                $out = fopen('php://output', 'w');
+                fwrite($out, "\xEF\xBB\xBF");
+
+                fputcsv($out, [
+                    'No',
+                    'Kelas',
+                    'NIS',
+                    'NISN',
+                    'Nama Siswa',
+                    'Jenis Kelamin',
+                    'Hadir (H)',
+                    'Sakit (S)',
+                    'Izin (I)',
+                    'Alpa (A)',
+                    'Total Hari Tercatat',
+                    '% Kehadiran',
+                    'Nama Wali',
+                    'No. WhatsApp Wali',
+                ], ';');
+
+                $no = 1;
                 foreach ($daftarKelas as $kelas) {
                     $dataKelas = $presensi->get($kelas->id, collect())->groupBy('siswa_id');
                     foreach ($dataKelas as $siswaId => $items) {
                         $siswa = $items->first()->siswa;
+                        if (! $siswa) continue;
+
+                        $hadir = $items->where('status', 'Hadir')->count();
+                        $sakit = $items->where('status', 'Sakit')->count();
+                        $izin = $items->where('status', 'Izin')->count();
+                        $alpa = $items->where('status', 'Alpa')->count();
+                        $total = $items->count();
+                        $persen = $total > 0 ? round(($hadir / $total) * 100, 1) . '%' : '0%';
+
+                        $wali = $siswa->waliMurid->first();
+
                         fputcsv($out, [
+                            $no++,
                             $kelas->tingkat . $kelas->rombel,
                             $siswa->nis ?? '-',
+                            $siswa->nisn ?? '-',
                             $siswa->nama_lengkap ?? '-',
-                            $items->where('status', 'Hadir')->count(),
-                            $items->where('status', 'Sakit')->count(),
-                            $items->where('status', 'Izin')->count(),
-                            $items->where('status', 'Alpa')->count(),
-                            $items->count(),
+                            $siswa->jenis_kelamin === 'L' ? 'Laki-laki' : 'Perempuan',
+                            $hadir,
+                            $sakit,
+                            $izin,
+                            $alpa,
+                            $total,
+                            $persen,
+                            $wali ? $wali->nama_wali : '-',
+                            $wali ? $wali->no_wa : '-',
                         ], ';');
                     }
                 }
-            } else {
-                fputcsv($out, ['Kelas', 'Total Hadir', 'Total Sakit', 'Total Izin', 'Total Alpa'], ';');
 
-                foreach ($daftarKelas as $kelas) {
-                    $dataKelas = $presensi->get($kelas->id, collect());
-                    fputcsv($out, [
-                        $kelas->tingkat . $kelas->rombel,
-                        $dataKelas->where('status', 'Hadir')->count(),
-                        $dataKelas->where('status', 'Sakit')->count(),
-                        $dataKelas->where('status', 'Izin')->count(),
-                        $dataKelas->where('status', 'Alpa')->count(),
-                    ], ';');
-                }
+                fclose($out);
+            }, $namaFile, ['Content-Type' => 'text/csv; charset=UTF-8']);
+        }
+
+        // ================= LAPORAN 3: REKAP RINGKAS PER KELAS =================
+        $presensi = Presensi::whereIn('kelas_id', $daftarKelas->pluck('id'))
+            ->whereBetween('tanggal', [$tglAwal->toDateString(), $tglAkhir->toDateString()])
+            ->get()
+            ->groupBy('kelas_id');
+
+        $namaFile = 'rekap-ringkas-per-kelas-' . $labelKelas . '-' . $tglAwal->format('Ym') . '_sd_' . $tglAkhir->format('Ym') . '.csv';
+
+        return response()->streamDownload(function () use ($daftarKelas, $presensi) {
+            $out = fopen('php://output', 'w');
+            fwrite($out, "\xEF\xBB\xBF");
+
+            fputcsv($out, ['Kelas', 'Wali Kelas', 'Total Hadir', 'Total Sakit', 'Total Izin', 'Total Alpa', 'Total Presensi Tercatat', '% Rata-rata Kehadiran'], ';');
+
+            foreach ($daftarKelas as $kelas) {
+                $dataKelas = $presensi->get($kelas->id, collect());
+                $hadir = $dataKelas->where('status', 'Hadir')->count();
+                $sakit = $dataKelas->where('status', 'Sakit')->count();
+                $izin = $dataKelas->where('status', 'Izin')->count();
+                $alpa = $dataKelas->where('status', 'Alpa')->count();
+                $total = $dataKelas->count();
+                $persen = $total > 0 ? round(($hadir / $total) * 100, 1) . '%' : '0%';
+
+                fputcsv($out, [
+                    'Kelas ' . $kelas->tingkat . $kelas->rombel,
+                    $kelas->waliKelas ? $kelas->waliKelas->nama_lengkap : '-',
+                    $hadir,
+                    $sakit,
+                    $izin,
+                    $alpa,
+                    $total,
+                    $persen,
+                ], ';');
             }
 
             fclose($out);
