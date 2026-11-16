@@ -56,6 +56,7 @@
     <div style="margin-bottom:16px">
       <label style="font-size:12px;font-weight:600;display:block;margin-bottom:6px">Tanggal Pengadaan</label>
       <input type="date" name="tgl_pengadaan" value="{{ old('tgl_pengadaan', isset($sarpras->tgl_pengadaan) ? $sarpras->tgl_pengadaan->format('Y-m-d') : '') }}"
+             min="2000-01-01" max="{{ now()->format('Y-m-d') }}"
              style="width:100%;max-width:220px;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:13px">
     </div>
 

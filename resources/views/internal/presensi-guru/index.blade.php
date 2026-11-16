@@ -124,10 +124,27 @@
 @else
   {{-- ============ TAMPILAN ADMIN: REKAP HARIAN + INPUT MANUAL ============ --}}
   <div class="card">
-    <form method="GET" action="{{ route('portal.presensi-guru.index') }}" style="margin-bottom:16px">
-      <input type="date" name="tanggal" value="{{ $tanggal->format('Y-m-d') }}" onchange="this.form.submit()"
-             style="border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:13px">
-    </form>
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px">
+      <form method="GET" action="{{ route('portal.presensi-guru.index') }}" style="display:flex;align-items:center;gap:8px">
+        <label style="font-size:12px;font-weight:700;color:var(--text-muted)">Pilih Tanggal Presensi:</label>
+        <input type="date" name="tanggal" value="{{ $tanggal->format('Y-m-d') }}" onchange="this.form.submit()"
+               min="2000-01-01" max="{{ now()->format('Y-m-d') }}"
+               style="border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:13px;font-weight:600;background:#fff">
+      </form>
+      <div style="display:flex;gap:6px;align-items:center">
+        @php
+          $prevDate = $tanggal->copy()->subDay();
+          $nextDate = $tanggal->copy()->addDay();
+        @endphp
+        @if($prevDate->year >= 2000)
+          <a href="{{ route('portal.presensi-guru.index', ['tanggal' => $prevDate->format('Y-m-d')]) }}" class="ph-tag" style="text-decoration:none;font-size:11px">◀ Kemarin</a>
+        @endif
+        <a href="{{ route('portal.presensi-guru.index') }}" class="ph-tag" style="text-decoration:none;font-size:11px">📅 Hari Ini</a>
+        @if($nextDate->lte(now()))
+          <a href="{{ route('portal.presensi-guru.index', ['tanggal' => $nextDate->format('Y-m-d')]) }}" class="ph-tag" style="text-decoration:none;font-size:11px">Besok ▶</a>
+        @endif
+      </div>
+    </div>
 
     <table class="mini-table">
       <thead><tr><th>Nama Guru</th><th>Status</th><th>Jam Masuk</th><th>Jarak</th><th>Sumber</th><th>Ubah Manual</th></tr></thead>

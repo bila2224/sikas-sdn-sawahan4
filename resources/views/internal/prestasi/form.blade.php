@@ -85,7 +85,7 @@
       <div>
         <label style="font-size:12px;font-weight:600;display:block;margin-bottom:6px">Tahun</label>
         <input type="number" name="tanggal_tahun_bantu" id="tanggal_tahun_bantu" value="{{ old('tanggal_tahun_bantu', isset($prestasi->tanggal) ? $prestasi->tanggal->format('Y') : date('Y')) }}"
-               placeholder="2025" min="2000" max="2100" onchange="document.getElementById('tanggal').value = this.value + '-01-01'"
+               placeholder="2025" min="2000" max="{{ date('Y') }}" onchange="document.getElementById('tanggal').value = this.value + '-01-01'"
                style="width:100%;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:13px">
         <input type="hidden" name="tanggal" id="tanggal" value="{{ old('tanggal', isset($prestasi->tanggal) ? $prestasi->tanggal->format('Y-m-d') : date('Y') . '-01-01') }}">
       </div>

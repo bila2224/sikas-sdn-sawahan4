@@ -67,7 +67,7 @@
     <input type="text" name="q" value="{{ request('q') }}" placeholder="🔍 Cari nama atau NIS..."
            style="width:100%;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-family:inherit;font-size:13px;margin-bottom:10px">
 
-    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px">
       <select name="kelas_id" onchange="this.form.submit()" style="border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:12px">
         <option value="">Semua Kelas (1A–6F)</option>
         @foreach(range(1, 6) as $t)
@@ -90,6 +90,11 @@
         <option value="lulus" {{ request('status') == 'lulus' ? 'selected' : '' }}>Alumni</option>
         <option value="nonaktif" {{ request('status') == 'nonaktif' ? 'selected' : '' }}>Tidak Aktif</option>
       </select>
+      <select name="gamis" onchange="this.form.submit()" style="border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:12px">
+        <option value="">Semua Bantuan GAMIS</option>
+        <option value="ya" {{ request('gamis') == 'ya' ? 'selected' : '' }}>🎁 Penerima GAMIS</option>
+        <option value="tidak" {{ request('gamis') == 'tidak' ? 'selected' : '' }}>Bukan Penerima</option>
+      </select>
       <select name="mutasi" onchange="this.form.submit()" style="border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:12px">
         <option value="">Semua Mutasi</option>
         <option value="mutasi_masuk" {{ request('mutasi') == 'mutasi_masuk' ? 'selected' : '' }}>Mutasi Masuk</option>
@@ -105,7 +110,7 @@
 
   <table class="mini-table">
     <thead>
-      <tr><th>Nama Siswa</th><th>NIS / NISN</th><th>Kelas</th><th>JK</th><th>No. WhatsApp Walmur</th><th>Status</th><th>Aksi</th></tr>
+      <tr><th>Nama Siswa</th><th>NIS / NISN</th><th>Kelas</th><th>JK</th><th>No. WhatsApp Walmur</th><th>Status</th><th>Bantuan GAMIS</th><th>Aksi</th></tr>
     </thead>
     <tbody>
       @forelse($siswa as $s)
@@ -145,6 +150,17 @@
             @endif
           </td>
           <td>
+            @if($s->is_penerima_gamis)
+              <span class="pill" style="background:#f3e8fd;color:#6a3d9a;font-weight:700;display:inline-flex;align-items:center;gap:4px">
+                <span>🎁</span> Penerima GAMIS
+              </span>
+            @else
+              <span class="pill" style="background:#f1f5f9;color:#64748b;font-size:11px">
+                Bukan
+              </span>
+            @endif
+          </td>
+          <td>
             <a href="{{ route('portal.siswa.edit', $s->id) }}" title="Edit" style="margin-right:6px;text-decoration:none">✏️</a>
             <a href="{{ route('portal.siswa.show', $s->id) }}" title="Detail" style="margin-right:6px;text-decoration:none">👁️</a>
             <form method="POST" action="{{ route('portal.siswa.destroy', $s->id) }}" style="display:inline" onsubmit="return confirm('Hapus data siswa ini?')">
@@ -154,7 +170,7 @@
           </td>
         </tr>
       @empty
-        <tr><td colspan="7" style="text-align:center;color:var(--text-muted)">Belum ada data siswa. Klik "+ Tambah Siswa" untuk mulai input.</td></tr>
+        <tr><td colspan="8" style="text-align:center;color:var(--text-muted)">Belum ada data siswa. Klik "+ Tambah Siswa" untuk mulai input.</td></tr>
       @endforelse
     </tbody>
   </table>

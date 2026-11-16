@@ -126,7 +126,7 @@
         </ol>
       </div>
 
-      <h4 style="font-size:13px;font-weight:800;margin:12px 0 6px">Struktur 18 Kolom Template (Sesuai Form Tambah Siswa):</h4>
+      <h4 style="font-size:13px;font-weight:800;margin:12px 0 6px">Struktur 19 Kolom Template (Sesuai Form Tambah Siswa):</h4>
       <div style="overflow-x:auto;max-height:420px;border:1px solid var(--border);border-radius:8px">
         <table class="mini-table" style="width:100%;font-size:11px;margin:0">
           <thead style="position:sticky;top:0;background:#f0f6ff;z-index:2">
@@ -206,6 +206,12 @@
               <td><span style="color:#1a7a4a;font-weight:700">Wajib *</span></td>
               <td>aktif</td>
               <td>aktif, mutasi_masuk, mutasi_keluar, nonaktif, alumni</td>
+            </tr>
+            <tr>
+              <td><code>bantuan_gamis</code></td>
+              <td>Opsional</td>
+              <td>Ya / Tidak</td>
+              <td>Status penerima bantuan GAMIS (Keluarga Miskin)</td>
             </tr>
 
             <tr style="background:#eef6ff"><td colspan="4" style="font-weight:800;color:var(--primary);padding:6px 10px">👨‍👩‍👦 DATA WALI MURID</td></tr>

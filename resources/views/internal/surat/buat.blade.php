@@ -64,6 +64,7 @@
       <div>
         <label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal Naskah / Berita Acara *</label>
         <input type="date" id="inputTglNaskah" 
+               min="2000-01-01" max="{{ now()->format('Y-m-d') }}"
                value="{{ old('tgl_surat', isset($surat) && $surat->tgl_surat ? $surat->tgl_surat->format('Y-m-d') : date('Y-m-d')) }}" 
                class="w-full sm:w-72 rounded-lg border-slate-200 text-xs px-3 py-2 text-slate-800 focus:ring-primary focus:border-primary shadow-2xs">
       </div>

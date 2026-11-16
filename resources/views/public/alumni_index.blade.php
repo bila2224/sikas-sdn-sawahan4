@@ -145,9 +145,15 @@
             <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-primary text-white shadow-2xs">
               Lulusan Th. {{ $a->angkatan }}
             </span>
-            <span class="inline-flex items-center gap-1 text-[10px] font-bold text-tertiary bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-              <span class="material-symbols-outlined text-[13px]">check_circle</span> Diterima
-            </span>
+            @if(!empty($a->sekolah_lanjut))
+              <span class="inline-flex items-center gap-1 text-[10px] font-bold text-tertiary bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                <span class="material-symbols-outlined text-[13px]">check_circle</span> Diterima
+              </span>
+            @else
+              <span class="inline-flex items-center gap-1 text-[10px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">
+                <span class="material-symbols-outlined text-[13px]">hourglass_empty</span> Dalam Penelusuran
+              </span>
+            @endif
           </div>
 
           <!-- Card Body -->
@@ -183,15 +189,17 @@
               <!-- Sekolah Lanjutan -->
               <div class="p-3 rounded-2xl bg-surface-ice-soft border border-border-ice-subtle/60">
                 <span class="text-[10px] font-bold text-slate-400 block uppercase">Melanjutkan ke SMP:</span>
-                <span class="font-bold text-primary text-xs block truncate mt-0.5">
-                  {{ $a->sekolah_lanjut ?: 'SMP Lanjutan Belum Diisi' }}
+                <span class="font-bold {{ !empty($a->sekolah_lanjut) ? 'text-primary' : 'text-slate-500 italic font-medium' }} text-xs block truncate mt-0.5">
+                  {{ $a->sekolah_lanjut ?: 'Belum Didata' }}
                 </span>
               </div>
 
               <!-- Jalur Masuk (Pengganti Cita-cita) -->
-              <div class="p-2.5 rounded-xl bg-sky-50/80 border border-sky-200/70 text-[11px] text-sky-900 flex items-center justify-between">
-                <span class="text-[10px] font-bold text-sky-700 uppercase">Jalur Masuk:</span>
-                <span class="font-extrabold text-sky-800 truncate">{{ $a->jalur_masuk ?: 'Jalur Zonasi' }}</span>
+              <div class="p-2.5 rounded-xl {{ !empty($a->jalur_masuk) ? 'bg-sky-50/80 border-sky-200/70 text-sky-900' : 'bg-slate-50 border-slate-200/70 text-slate-600' }} border text-[11px] flex items-center justify-between">
+                <span class="text-[10px] font-bold {{ !empty($a->jalur_masuk) ? 'text-sky-700' : 'text-slate-500' }} uppercase">Jalur Masuk:</span>
+                <span class="font-extrabold {{ !empty($a->jalur_masuk) ? 'text-sky-800' : 'text-slate-500 italic font-normal' }} truncate">
+                  {{ $a->jalur_masuk ?: 'Belum Didata' }}
+                </span>
               </div>
             </div>
           </div>
@@ -259,11 +267,17 @@
             </div>
             <div class="flex justify-between py-2 border-b border-slate-100">
               <span class="font-bold text-slate-500">Melanjutkan ke SMP</span>
-              <span class="font-bold text-primary">{{ $a->sekolah_lanjut ?: '-' }}</span>
+              <span class="font-bold {{ !empty($a->sekolah_lanjut) ? 'text-primary' : 'text-slate-500 italic font-normal' }}">
+                {{ $a->sekolah_lanjut ?: 'Belum Didata' }}
+              </span>
             </div>
             <div class="flex justify-between py-2 border-b border-slate-100">
               <span class="font-bold text-slate-500">Jalur Masuk SMP</span>
-              <span class="font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded border border-sky-200">{{ $a->jalur_masuk ?: 'Jalur Zonasi' }}</span>
+              @if(!empty($a->jalur_masuk))
+                <span class="font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded border border-sky-200">{{ $a->jalur_masuk }}</span>
+              @else
+                <span class="text-slate-500 italic font-normal">Belum Didata</span>
+              @endif
             </div>
             <div class="flex justify-between py-2 items-center">
               <span class="font-bold text-slate-500">Pemindaian Ijazah</span>

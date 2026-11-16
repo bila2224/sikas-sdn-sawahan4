@@ -12,25 +12,57 @@ class MbrController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Mbr::with('siswa.kelas', 'tahunAjaran');
+        $tahunAjaranAktif = TahunAjaran::where('status', 'aktif')->first();
+
+        // 1. Sinkronisasi Otomatis: Pastikan seluruh siswa yang tercatat sebagai penerima GAMIS
+        // otomatis muncul di Data GAMIS pada tahun ajaran aktif.
+        if ($tahunAjaranAktif) {
+            $gamisTanpaMbr = Siswa::where('is_gamis', true)
+                ->whereIn('status', ['aktif', 'mutasi_masuk'])
+                ->whereDoesntHave('mbr', fn ($q) => $q->where('tahun_ajaran_id', $tahunAjaranAktif->id))
+                ->get();
+
+            foreach ($gamisTanpaMbr as $gs) {
+                Mbr::firstOrCreate(
+                    [
+                        'siswa_id'        => $gs->id,
+                        'tahun_ajaran_id' => $tahunAjaranAktif->id,
+                    ],
+                    [
+                        'jenis_bantuan'     => 'GAMIS',
+                        'status_penyaluran' => 'menunggu',
+                    ]
+                );
+            }
+        }
+
+        // 2. Query data GAMIS yang diurutkan rapi berdasarkan kelas siswa (1A s/d 6F) lalu nama siswa
+        $query = Mbr::with('siswa.kelas', 'tahunAjaran')
+            ->when($tahunAjaranAktif, fn ($q) => $q->where('mbr.tahun_ajaran_id', $tahunAjaranAktif->id))
+            ->join('siswa', 'mbr.siswa_id', '=', 'siswa.id')
+            ->leftJoin('kelas', 'siswa.kelas_id', '=', 'kelas.id')
+            ->select('mbr.*')
+            ->orderBy('kelas.tingkat')
+            ->orderBy('kelas.rombel')
+            ->orderBy('siswa.nama_lengkap');
 
         if ($request->filled('q')) {
-            $query->whereHas('siswa', function ($s) use ($request) {
-                $s->where('nama_lengkap', 'like', '%' . $request->q . '%')
-                  ->orWhere('nis', 'like', '%' . $request->q . '%');
+            $query->where(function ($q) use ($request) {
+                $q->where('siswa.nama_lengkap', 'like', '%' . $request->q . '%')
+                  ->orWhere('siswa.nis', 'like', '%' . $request->q . '%');
             });
         }
 
         if ($request->filled('kelas_id')) {
-            $query->whereHas('siswa', fn ($s) => $s->where('kelas_id', $request->kelas_id));
+            $query->where('siswa.kelas_id', $request->kelas_id);
         }
 
         if ($request->filled('jenis_bantuan')) {
-            $query->where('jenis_bantuan', $request->jenis_bantuan);
+            $query->where('mbr.jenis_bantuan', $request->jenis_bantuan);
         }
 
         if ($request->filled('status_penyaluran')) {
-            $query->where('status_penyaluran', $request->status_penyaluran);
+            $query->where('mbr.status_penyaluran', $request->status_penyaluran);
         }
 
         if ($request->filled('status_ukuran')) {
@@ -38,23 +70,25 @@ class MbrController extends Controller
 
             if ($request->status_ukuran === 'lengkap') {
                 foreach ($kolomWajib as $kolom) {
-                    $query->whereNotNull($kolom)->where($kolom, '!=', '');
+                    $query->whereNotNull('mbr.' . $kolom)->where('mbr.' . $kolom, '!=', '');
                 }
             } else {
                 $query->where(function ($q) use ($kolomWajib) {
                     foreach ($kolomWajib as $kolom) {
-                        $q->orWhereNull($kolom)->orWhere($kolom, '');
+                        $q->orWhereNull('mbr.' . $kolom)->orWhere('mbr.' . $kolom, '');
                     }
                 });
             }
         }
 
-        $tahunAjaranAktif = TahunAjaran::where('status', 'aktif')->first();
         $semua = Mbr::when($tahunAjaranAktif, fn ($q) => $q->where('tahun_ajaran_id', $tahunAjaranAktif->id));
 
+        $daftarKelas = \App\Models\Kelas::when($tahunAjaranAktif, fn ($q) => $q->where('tahun_ajaran_id', $tahunAjaranAktif->id))
+            ->orderBy('tingkat')->orderBy('rombel')->get();
+
         return view('internal.mbr.index', [
-            'mbr'               => $query->latest()->paginate(15)->withQueryString(),
-            'daftarKelas'       => \App\Models\Kelas::orderBy('tingkat')->orderBy('rombel')->get(),
+            'mbr'               => $query->paginate(15)->withQueryString(),
+            'daftarKelas'       => $daftarKelas,
             'tahunAjaranAktif'  => $tahunAjaranAktif,
             'totalPenerima'     => (clone $semua)->count(),
             'totalUkuranLengkap'=> (clone $semua)->get()->filter(fn ($m) => $m->ukuranLengkap())->count(),
@@ -65,25 +99,38 @@ class MbrController extends Controller
 
     public function create()
     {
+        $tahunAjaranAktif = TahunAjaran::where('status', 'aktif')->first();
+
+        $daftarSiswa = Siswa::whereIn('status', ['aktif', 'mutasi_masuk'])
+            ->when($tahunAjaranAktif, function ($q) use ($tahunAjaranAktif) {
+                $q->whereDoesntHave('mbr', fn ($m) => $m->where('tahun_ajaran_id', $tahunAjaranAktif->id));
+            })
+            ->with('kelas')
+            ->orderBy('nama_lengkap')
+            ->get();
+
         return view('internal.mbr.form', [
-            'daftarSiswa'      => Siswa::whereDoesntHave('mbr')->orderBy('nama_lengkap')->get(),
-            'tahunAjaranAktif' => TahunAjaran::where('status', 'aktif')->first(),
+            'daftarSiswa'      => $daftarSiswa,
+            'tahunAjaranAktif' => $tahunAjaranAktif,
         ]);
     }
 
     public function store(Request $request)
     {
         $data = $this->validated($request);
-        Mbr::create($data);
+        $mbr = Mbr::create($data);
 
-        return redirect()->route('portal.mbr.index')->with('success', 'Data penerima MBR/GAMIS berhasil ditambahkan.');
+        // Pastikan status siswa sinkron sebagai penerima GAMIS
+        $mbr->siswa()->update(['is_gamis' => true]);
+
+        return redirect()->route('portal.mbr.index')->with('success', 'Data penerima bantuan GAMIS berhasil ditambahkan.');
     }
 
     public function edit(Mbr $mbr)
     {
         return view('internal.mbr.form', [
-            'mbr'         => $mbr,
-            'daftarSiswa' => Siswa::orderBy('nama_lengkap')->get(),
+            'mbr'         => $mbr->load('siswa.kelas'),
+            'daftarSiswa' => Siswa::whereIn('status', ['aktif', 'mutasi_masuk'])->with('kelas')->orderBy('nama_lengkap')->get(),
         ]);
     }
 
@@ -92,34 +139,57 @@ class MbrController extends Controller
         $data = $this->validated($request);
         $mbr->update($data);
 
-        return redirect()->route('portal.mbr.index')->with('success', 'Data penerima MBR/GAMIS berhasil diperbarui.');
+        // Pastikan status siswa sinkron sebagai penerima GAMIS
+        $mbr->siswa()->update(['is_gamis' => true]);
+
+        return redirect()->route('portal.mbr.index')->with('success', 'Data penerima bantuan GAMIS berhasil diperbarui.');
     }
 
     public function destroy(Mbr $mbr)
     {
+        $siswa = $mbr->siswa;
         $mbr->delete();
 
-        return redirect()->route('portal.mbr.index')->with('success', 'Data penerima berhasil dihapus.');
+        if ($siswa) {
+            $masihAdaMbr = Mbr::where('siswa_id', $siswa->id)->exists();
+            if (! $masihAdaMbr) {
+                $siswa->update(['is_gamis' => false]);
+            }
+        }
+
+        return redirect()->route('portal.mbr.index')->with('success', 'Data penerima bantuan GAMIS berhasil dihapus.');
     }
 
     public function export(Request $request)
     {
-        $query = Mbr::with('siswa.kelas');
+        $tahunAjaranAktif = TahunAjaran::where('status', 'aktif')->first();
 
+        $query = Mbr::with('siswa.kelas')
+            ->when($tahunAjaranAktif, fn ($q) => $q->where('mbr.tahun_ajaran_id', $tahunAjaranAktif->id))
+            ->join('siswa', 'mbr.siswa_id', '=', 'siswa.id')
+            ->leftJoin('kelas', 'siswa.kelas_id', '=', 'kelas.id')
+            ->select('mbr.*')
+            ->orderBy('kelas.tingkat')
+            ->orderBy('kelas.rombel')
+            ->orderBy('siswa.nama_lengkap');
+
+        if ($request->filled('kelas_id')) {
+            $query->where('siswa.kelas_id', $request->kelas_id);
+        }
         if ($request->filled('jenis_bantuan')) {
-            $query->where('jenis_bantuan', $request->jenis_bantuan);
+            $query->where('mbr.jenis_bantuan', $request->jenis_bantuan);
         }
         if ($request->filled('status_penyaluran')) {
-            $query->where('status_penyaluran', $request->status_penyaluran);
+            $query->where('mbr.status_penyaluran', $request->status_penyaluran);
         }
 
-        $data = $query->orderBy('id')->get();
+        $data = $query->get();
 
         return response()->streamDownload(function () use ($data) {
             $out = fopen('php://output', 'w');
             fwrite($out, "\xEF\xBB\xBF");
             fputcsv($out, [
-                'Nama Siswa', 'NIS', 'Kelas', 'Jenis Bantuan', 'No. Sepatu', 'Jenis Lengan', 'Ukuran Atasan',
+                'Nama Siswa', 'NIS', 'Kelas', 'Kategori Bantuan', 'No. Sepatu', 'Jenis Lengan', 'Ukuran Atasan',
                 'Jenis Celana', 'Ukuran Celana', 'Ukuran Baju Olahraga', 'Topi', 'Dasi', 'Status Penyaluran', 'Tgl Penyaluran', 'Catatan',
             ], ';');
 
@@ -143,7 +213,7 @@ class MbrController extends Controller
                 ], ';');
             }
             fclose($out);
-        }, 'data-mbr-gamis.csv', ['Content-Type' => 'text/csv; charset=UTF-8']);
+        }, 'data-siswa-gamis.csv', ['Content-Type' => 'text/csv; charset=UTF-8']);
     }
 
     private function validated(Request $request): array

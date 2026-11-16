@@ -9,14 +9,28 @@ class Siswa extends Model
     protected $table = 'siswa';
     protected $fillable = [
         'nis', 'nisn', 'nik', 'nama_lengkap', 'jenis_kelamin', 'agama', 'tempat_lahir', 'tanggal_lahir',
-        'alamat', 'kelas_id', 'status', 'is_mutasi', 'keterangan_mutasi',
+        'alamat', 'kelas_id', 'status', 'is_gamis', 'is_mutasi', 'keterangan_mutasi',
         'tanggal_mutasi', 'sekolah_asal', 'sekolah_tujuan', 'foto',
     ];
     protected $casts = [
         'tanggal_lahir' => 'date',
         'tanggal_mutasi' => 'date',
         'is_mutasi' => 'boolean',
+        'is_gamis' => 'boolean',
     ];
+
+    public function getIsPenerimaGamisAttribute(): bool
+    {
+        if ($this->is_gamis) {
+            return true;
+        }
+
+        if ($this->relationLoaded('mbr') && $this->mbr->isNotEmpty()) {
+            return true;
+        }
+
+        return false;
+    }
 
     public function kelas()
     {

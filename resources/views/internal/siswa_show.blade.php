@@ -34,6 +34,13 @@
     <div><strong>Kelas:</strong> {{ $siswa->kelas ? $siswa->kelas->tingkat . $siswa->kelas->rombel : '-' }}</div>
     <div><strong>Tempat, Tgl Lahir:</strong> {{ $siswa->tempat_lahir }}, {{ optional($siswa->tanggal_lahir)->translatedFormat('d F Y') }}</div>
     <div><strong>Status:</strong> {{ \App\Http\Controllers\Internal\SiswaController::labelStatus($siswa->status) }}</div>
+    <div><strong>Bantuan GAMIS:</strong> 
+      @if($siswa->is_penerima_gamis)
+        <span class="pill" style="background:#f3e8fd;color:#6a3d9a;font-weight:700">🎁 Penerima Bantuan GAMIS</span>
+      @else
+        <span class="pill" style="background:#f1f5f9;color:#64748b">Bukan Penerima</span>
+      @endif
+    </div>
 
     @if(in_array($siswa->status, ['mutasi_masuk', 'mutasi_keluar']))
       @if($siswa->tanggal_mutasi)

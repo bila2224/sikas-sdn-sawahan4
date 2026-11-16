@@ -22,10 +22,23 @@
       </p>
     </div>
     <div style="text-align:right">
-      <span class="ph-tag" style="display:inline-block;margin-bottom:6px;font-size:12px">📅 {{ $tanggal->translatedFormat('l, d F Y') }}</span><br>
+      <div style="display:flex;align-items:center;gap:6px;justify-content:flex-end;margin-bottom:6px">
+        @php
+          $prevDate = $tanggal->copy()->subDay();
+          $nextDate = $tanggal->copy()->addDay();
+        @endphp
+        @if($prevDate->year >= 2000)
+          <a href="{{ route('portal.presensi.index', array_merge(request()->query(), ['tanggal' => $prevDate->format('Y-m-d')])) }}" class="ph-tag" style="text-decoration:none;font-size:11px" title="Hari Sebelumnya">◀</a>
+        @endif
+        <span class="ph-tag" style="font-size:12px">📅 {{ $tanggal->translatedFormat('l, d F Y') }}</span>
+        @if($nextDate->lte(now()))
+          <a href="{{ route('portal.presensi.index', array_merge(request()->query(), ['tanggal' => $nextDate->format('Y-m-d')])) }}" class="ph-tag" style="text-decoration:none;font-size:11px" title="Hari Berikutnya">▶</a>
+        @endif
+      </div>
       <form method="GET" action="{{ route('portal.presensi.index') }}" id="formTanggal">
         @if($kelasDipilih)<input type="hidden" name="kelas_id" value="{{ $kelasDipilih->id }}">@endif
         <input type="date" name="tanggal" value="{{ $tanggal->format('Y-m-d') }}" onchange="document.getElementById('formTanggal').submit()"
+               min="2000-01-01" max="{{ now()->format('Y-m-d') }}"
                style="border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:13px;font-weight:600;background:#fff">
       </form>
     </div>

@@ -228,7 +228,7 @@
             </a>
             <a href="{{ route('portal.mbr.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium {{ request()->routeIs('portal.mbr.*') ? 'bg-primary text-white font-bold' : 'text-on-surface-variant hover:text-primary hover:bg-sky-50' }}">
               <span class="material-symbols-outlined text-base">card_giftcard</span>
-              <span>Data MBR</span>
+              <span>Data GAMIS</span>
             </a>
             <a href="{{ route('portal.prestasi.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium {{ request()->routeIs('portal.prestasi.*') ? 'bg-primary text-white font-bold' : 'text-on-surface-variant hover:text-primary hover:bg-sky-50' }}">
               <span class="material-symbols-outlined text-base">military_tech</span>

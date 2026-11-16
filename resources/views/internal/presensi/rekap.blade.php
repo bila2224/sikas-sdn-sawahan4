@@ -17,6 +17,7 @@
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
       <form method="GET" action="{{ route('portal.presensi.rekap') }}" id="formTglRekap">
         <input type="date" name="tanggal" value="{{ $tanggal->format('Y-m-d') }}" onchange="document.getElementById('formTglRekap').submit()"
+               min="2000-01-01" max="{{ now()->format('Y-m-d') }}"
                style="border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:13px;font-weight:600;background:#fff">
       </form>
       <a href="{{ route('portal.presensi.rekap') }}" class="ph-tag" style="text-decoration:none;font-size:12px">📅 Hari Ini</a>
@@ -312,9 +313,11 @@
 
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
         <input type="month" id="inBulanAwal" name="bulan_awal" value="{{ now()->startOfYear()->format('Y-m') }}" required 
+               min="2000-01" max="{{ now()->format('Y-m') }}"
                style="flex:1;border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-size:13px;font-weight:600">
         <span style="font-size:12px;color:var(--text-muted);font-weight:700">s/d</span>
         <input type="month" id="inBulanAkhir" name="bulan_akhir" value="{{ now()->format('Y-m') }}" required 
+               min="2000-01" max="{{ now()->format('Y-m') }}"
                style="flex:1;border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-size:13px;font-weight:600">
       </div>
       <small style="color:var(--text-muted);display:block;margin-bottom:18px">Data akan diakumulasikan sepanjang rentang bulan tersebut.</small>

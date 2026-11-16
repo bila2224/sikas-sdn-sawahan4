@@ -21,9 +21,9 @@
       @endforeach
     </select>
     <select name="tahun" onchange="this.form.submit()" style="border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:13px">
-      @foreach(range(now()->year - 1, now()->year + 1) as $th)
+      @for($th = now()->year; $th >= 2000; $th--)
         <option value="{{ $th }}" {{ $tahun == $th ? 'selected' : '' }}>{{ $th }}</option>
-      @endforeach
+      @endfor
     </select>
   </form>
 
