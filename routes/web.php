@@ -81,7 +81,7 @@ Route::middleware('auth')->prefix('portal')->name('portal.')->group(function () 
 
     // Portal Guru — sekarang 1 halaman ber-tab (Beranda, Dokumen, Modul Ajar, Kehadiran, Laporan & Izin, Profil)
     // Diakses Admin, Guru Biasa (portal miliknya sendiri), dan Kepala Sekolah (buat approve izin/monitoring)
-    Route::middleware('role:Admin,Guru Biasa,Kepala Sekolah')->group(function () {
+    Route::middleware('role:Admin,Guru Biasa,Kepala Sekolah,Security')->group(function () {
         Route::get('/guru', [PortalGuruController::class, 'beranda'])->name('guru.index');
         Route::get('/guru/dokumen', [PortalGuruController::class, 'dokumen'])->name('guru.dokumen');
         Route::get('/guru/modul-ajar', [PortalGuruController::class, 'modulAjar'])->name('guru.modul-ajar');

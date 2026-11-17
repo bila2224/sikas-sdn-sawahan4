@@ -52,6 +52,14 @@ class DatabaseSeeder extends Seeder
                 'password'  => 'Sarpras@123',
                 'jabatan'   => 'Penanggung Jawab Sarana Prasarana',
             ],
+            [
+                'role'      => 'Security',
+                'nama'      => 'Pak Slamet',
+                'username'  => 'security',
+                'nip'       => '199001012022011001',
+                'password'  => 'keamanan@123',
+                'jabatan'   => 'Petugas Keamanan Sekolah',
+            ],
         ];
 
         foreach ($akunDemo as $akun) {
