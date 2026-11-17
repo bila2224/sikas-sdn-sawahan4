@@ -434,8 +434,3 @@
     <?php echo $__env->yieldPushContent('scripts'); ?>
 </body>
 </html>
-<<<<<<<< HEAD:storage/framework/views/3ed69dda1173a2671bac339ba89d95ad.php
-<?php /**PATH C:\Dhani\Kuliah\Proyek Akhir Kuliah\Full ver 1\sikas-sdn-sawahan4\resources\views/layouts/public.blade.php ENDPATH**/ ?>
-========
-<?php /**PATH E:\PA KU\sikas-sdn-sawahan4\resources\views/layouts/public.blade.php ENDPATH**/ ?>
->>>>>>>> 9239363adfe16a8eeae464fe9639e33e192a9a52:storage/framework/views/78ccd63b790d835a76e9f7e1aedc7981.php
