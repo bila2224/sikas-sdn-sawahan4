@@ -962,8 +962,4 @@
 </script>
 <?php $__env->stopPush(); ?>
 
-<<<<<<<< HEAD:storage/framework/views/6e5bbbf09661579166fc06b357bd950a.php
 <?php echo $__env->make('layouts.public', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\Dhani\Kuliah\Proyek Akhir Kuliah\Full ver 1\sikas-sdn-sawahan4\resources\views/public/home.blade.php ENDPATH**/ ?>
-========
-<?php echo $__env->make('layouts.public', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH E:\PA KU\sikas-sdn-sawahan4\resources\views/public/home.blade.php ENDPATH**/ ?>
->>>>>>>> 9239363adfe16a8eeae464fe9639e33e192a9a52:storage/framework/views/c088d9d66f2efbd4e58e20a7413fa454.php
