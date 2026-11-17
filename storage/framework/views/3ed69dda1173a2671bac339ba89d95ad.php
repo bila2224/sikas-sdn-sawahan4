@@ -333,7 +333,13 @@
                    onerror="this.src='<?php echo e(asset('images/logo-sekolah.jpg')); ?>'"/>
               <div>
                 <h3 class="text-lg font-extrabold text-white tracking-tight">SDN SAWAHAN IV/343 SURABAYA</h3>
-                <p class="text-xs text-shield-sky-bright font-semibold">Sekolah Berbudaya Lingkungan &amp; Adiwiyata</p>
+                <div class="flex items-center gap-2 flex-wrap mt-0.5">
+                  <span class="text-xs text-shield-sky-bright font-semibold">Sekolah Berbudaya Lingkungan &amp; Adiwiyata</span>
+                  <span class="text-slate-600">|</span>
+                  <span class="text-[11px] text-accent-star-gold font-bold">NPSN: 20553954</span>
+                  <span class="text-slate-600">|</span>
+                  <span class="text-[11px] text-emerald-400 font-bold">Akreditasi A</span>
+                </div>
               </div>
             </div>
             <p class="text-xs text-slate-300 leading-relaxed max-w-md">

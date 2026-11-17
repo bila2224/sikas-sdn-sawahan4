@@ -1,3 +1,5 @@
+
+
 <?php $__env->startSection('title', 'Profil SDN Sawahan IV/343 Surabaya - Sekolah Adiwiyata & Berprestasi'); ?>
 
 <?php $__env->startPush('styles'); ?>
@@ -777,113 +779,31 @@
         <p class="text-xs text-slate-500 mt-1">Data lulusan dan persebaran sekolah lanjutan akan muncul setelah proses kelulusan.</p>
       </div>
     <?php endif; ?>
-  </div>
-</section>
 
-<!-- ========================================================
-     7. DATA IDENTITAS RESMI SEKOLAH & LOKASI PETA
-======================================================== -->
-<section class="py-16 bg-surface-card-cyan border-t border-border-ice-subtle" id="lokasi-sekolah">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-      
-      <!-- Kolom Data Pokok Sekolah (Dapodik) -->
-      <div class="lg:col-span-6 space-y-6">
-        <div>
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-border-ice-subtle text-primary font-bold text-xs uppercase tracking-wider mb-2">
-            <span class="material-symbols-outlined text-[16px]">verified</span>
-            Data Pokok Pendidikan (Dapodik)
-          </div>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-on-surface tracking-tight">
-            Identitas Resmi Satuan Pendidikan
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-600 mt-1">
-            Terdaftar resmi di Kementerian Pendidikan Dasar &amp; Menengah dan Dinas Pendidikan Kota Surabaya.
-          </p>
-        </div>
-
-        <div class="bg-white rounded-3xl p-6 border border-border-ice-subtle shadow-sm divide-y divide-slate-100 text-xs sm:text-sm">
-          <div class="py-3 flex justify-between items-center">
-            <span class="text-slate-500 font-medium">Nama Sekolah</span>
-            <span class="font-bold text-on-surface">SDN SAWAHAN IV/343</span>
-          </div>
-          <div class="py-3 flex justify-between items-center">
-            <span class="text-slate-500 font-medium">NPSN</span>
-            <span class="font-mono font-bold text-primary">20553954</span>
-          </div>
-          <div class="py-3 flex justify-between items-center">
-            <span class="text-slate-500 font-medium">Status &amp; Bentuk</span>
-            <span class="font-bold text-on-surface">Negeri &bull; Sekolah Dasar (SD)</span>
-          </div>
-          <div class="py-3 flex justify-between items-center">
-            <span class="text-slate-500 font-medium">Akreditasi BAN-S/M</span>
-            <span class="font-bold text-tertiary bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">A (Unggul)</span>
-          </div>
-          <div class="py-3 flex justify-between items-center">
-            <span class="text-slate-500 font-medium">Status Lingkungan</span>
-            <span class="font-bold text-tertiary bg-adiwiyata-light px-2.5 py-0.5 rounded-full border border-adiwiyata-leaf/30">Adiwiyata Mandiri</span>
-          </div>
-          <div class="py-3 flex justify-between items-center">
-            <span class="text-slate-500 font-medium">Alamat Lengkap</span>
-            <span class="font-semibold text-right text-on-surface max-w-[240px]">Jl. Sawahan Kidul No. 5 / Kedung Anyar VII/58, Surabaya</span>
-          </div>
-          <div class="py-3 flex justify-between items-center">
-            <span class="text-slate-500 font-medium">Nomor Telepon</span>
-            <span class="font-mono font-semibold text-on-surface">(031) 5470382</span>
-          </div>
-        </div>
-
-        <!-- Video Profil Sekolah if Available -->
-        <?php if($videoEmbedUrl): ?>
-          <div class="rounded-3xl overflow-hidden border border-border-ice-subtle shadow-md bg-white p-3">
-            <span class="text-xs font-bold text-on-surface block mb-2 px-1">Tonton Video Profil Sekolah:</span>
-            <div class="relative pt-[56.25%] bg-slate-900 rounded-2xl overflow-hidden">
-              <iframe src="<?php echo e($videoEmbedUrl); ?>" title="Video Profil Sekolah" 
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                      allowfullscreen class="absolute inset-0 w-full h-full border-0"></iframe>
-            </div>
-          </div>
-        <?php endif; ?>
+    <!-- Closing Banner: Navigasi Informasi & Kunjungan -->
+    <div class="mt-12 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-primary to-shield-sky-vibrant text-white shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div class="space-y-1.5 max-w-xl">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-white text-[11px] font-bold uppercase tracking-wider">
+          <span class="material-symbols-outlined text-[15px]">contact_support</span>
+          Layanan Informasi &amp; Kunjungan
+        </span>
+        <h3 class="text-lg sm:text-xl font-extrabold tracking-tight">
+          Ingin Berkonsultasi atau Mengenal Sekolah Lebih Dekat?
+        </h3>
+        <p class="text-xs sm:text-sm text-white/90 leading-relaxed">
+          Pelayanan Tata Usaha &amp; front office kami buka Senin &ndash; Jumat (07.00 &ndash; 15.00 WIB). Rincian kontak resmi, nomor telepon, dan denah lokasi peta sekolah dapat Anda temukan pada area navigasi footer di bawah.
+        </p>
       </div>
-
-      <!-- Kolom Lokasi Google Maps -->
-      <div class="lg:col-span-6 space-y-6">
-        <div>
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-border-ice-subtle text-primary font-bold text-xs uppercase tracking-wider mb-2">
-            <span class="material-symbols-outlined text-[16px]">map</span>
-            Lokasi &amp; Akses Sekolah
-          </div>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-on-surface tracking-tight">
-            Denah &amp; Lokasi Fisik Sekolah
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-600 mt-1">
-            Berada di pusat kota Surabaya yang mudah diakses transportasi umum dan jalur aman sekolah.
-          </p>
-        </div>
-
-        <div class="rounded-3xl overflow-hidden border border-border-ice-subtle shadow-md bg-white p-2">
-          <div class="h-[380px] w-full rounded-2xl overflow-hidden relative">
-            <iframe 
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3957.708892414705!2d112.7289569!3d-7.2739414!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd7fb921f08e92f%3A0xc47bcf0b3684a86!2sSDN%20Sawahan%20IV%20Surabaya!5e0!3m2!1sid!2sid!4v1711200000000!5m2!1sid!2sid" 
-              class="w-full h-full border-0" 
-              allowfullscreen="" 
-              loading="lazy" 
-              referrerpolicy="no-referrer-when-downgrade" 
-              title="Peta Lokasi SDN Sawahan IV Surabaya">
-            </iframe>
-          </div>
-        </div>
-
-        <div class="p-5 rounded-2xl bg-white border border-border-ice-subtle flex items-start gap-3 shadow-xs">
-          <span class="material-symbols-outlined text-primary text-2xl shrink-0 mt-0.5">pin_drop</span>
-          <div class="text-xs leading-relaxed text-slate-600">
-            <strong class="text-on-surface block mb-0.5">Akses Masuk &amp; Jam Pelayanan Sekolah:</strong>
-            Senin &ndash; Jumat: 06.30 &ndash; 15.00 WIB &bull; Pelayanan Tata Usaha &amp; Pengaduan Masyarakat di Ruang Front Office TU.
-          </div>
-        </div>
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
+        <a href="<?php echo e(route('profil')); ?>" class="px-5 py-2.5 rounded-xl bg-white text-primary font-bold text-xs shadow-md hover:bg-surface-ice-soft transition-all flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[16px]">info</span>
+          <span>Profil Lengkap &amp; Dapodik</span>
+        </a>
+        <a href="<?php echo e(route('guru.index')); ?>" class="px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-bold text-xs backdrop-blur-sm transition-all flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[16px]">groups</span>
+          <span>Direktori Guru</span>
+        </a>
       </div>
-
     </div>
 
   </div>
