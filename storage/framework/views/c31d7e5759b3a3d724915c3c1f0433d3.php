@@ -88,6 +88,7 @@
     $isKepsekSidebar = auth()->user()->role->nama_role === 'Kepala Sekolah';
     $isGuruBiasaSidebar = auth()->user()->role->nama_role === 'Guru Biasa';
     $isGuruSarprasSidebar = auth()->user()->role->nama_role === 'Guru Sarpras';
+    $isSecuritySidebar = auth()->user()->role->nama_role === 'Security';
 
     // Active status for navigation groups
     $aktifCms = request()->routeIs('portal.cms.beranda.*', 'portal.cms.profil.*', 'portal.cms.guru.*', 'portal.cms.berita.*', 'portal.cms.alumni.*');
@@ -239,7 +240,7 @@
         <?php endif; ?>
 
         <!-- PORTAL GURU (Admin, Guru Biasa, Kepsek) -->
-        <?php if($isAdminSidebar || $isGuruBiasaSidebar || $isKepsekSidebar): ?>
+        <?php if($isAdminSidebar || $isGuruBiasaSidebar || $isKepsekSidebar || $isSecuritySidebar): ?>
         <a href="<?php echo e(route('portal.guru.index')); ?>" 
            class="flex items-center justify-between px-4 py-2.5 rounded-xl transition-all font-semibold text-sm <?php echo e($aktifGuru ? 'bg-[#0288d1] text-white shadow-[0_4px_12px_rgba(2,136,209,0.3)]' : 'text-on-surface-variant hover:bg-surface-container-high/60 hover:text-primary'); ?>">
           <div class="flex items-center gap-3">

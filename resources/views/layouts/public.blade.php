@@ -235,7 +235,7 @@
               <a class="inline-flex items-center gap-2 bg-gradient-to-r from-primary to-shield-sky-vibrant hover:from-primary-dark hover:to-primary text-white text-xs font-bold px-5 py-2.5 rounded-full shadow-md shadow-primary/25 hover:shadow-lg transition-all transform active:scale-95" 
                  href="{{ route('login') }}">
                 <span class="material-symbols-outlined text-[16px] text-accent-star-gold">lock</span>
-                <span>Portal SIKAS / Guru</span>
+                <span>LOGIN</span>
               </a>
             @endauth
           </div>
@@ -393,7 +393,7 @@
               Lokasi Sekolah
             </h4>
             <div class="rounded-xl overflow-hidden border border-slate-700 shadow-md">
-              <iframe src="https://maps.google.com/maps?q=-7.267812794745,112.71796731477&z=16&output=embed"
+              <iframe src="https://maps.google.com/maps?q=-7.265008062304942,112.72446917151328&z=17&output=embed"
                       width="100%" height="160" style="border:0;display:block" allowfullscreen="" loading="lazy"></iframe>
             </div>
             <a href="https://maps.google.com/?q=SD+Negeri+Sawahan+4+Surabaya" target="_blank" 
