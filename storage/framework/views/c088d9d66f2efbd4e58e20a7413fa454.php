@@ -1,5 +1,3 @@
-
-
 <?php $__env->startSection('title', 'Profil SDN Sawahan IV/343 Surabaya - Sekolah Adiwiyata & Berprestasi'); ?>
 
 <?php $__env->startPush('styles'); ?>
@@ -834,31 +832,15 @@
       </div>
     <?php endif; ?>
 
-    <!-- Closing Banner: Navigasi Informasi & Kunjungan -->
-    <div class="mt-12 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-primary to-shield-sky-vibrant text-white shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-6">
-      <div class="space-y-1.5 max-w-xl">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-white text-[11px] font-bold uppercase tracking-wider">
-          <span class="material-symbols-outlined text-[15px]">contact_support</span>
-          Layanan Informasi &amp; Kunjungan
-        </span>
-        <h3 class="text-lg sm:text-xl font-extrabold tracking-tight">
-          Ingin Berkonsultasi atau Mengenal Sekolah Lebih Dekat?
-        </h3>
-        <p class="text-xs sm:text-sm text-white/90 leading-relaxed">
-          Pelayanan Tata Usaha &amp; front office kami buka Senin &ndash; Jumat (07.00 &ndash; 15.00 WIB). Rincian kontak resmi, nomor telepon, dan denah lokasi peta sekolah dapat Anda temukan pada area navigasi footer di bawah.
-        </p>
-      </div>
-      <div class="flex flex-wrap items-center gap-3 shrink-0">
-        <a href="<?php echo e(route('profil')); ?>" class="px-5 py-2.5 rounded-xl bg-white text-primary font-bold text-xs shadow-md hover:bg-surface-ice-soft transition-all flex items-center gap-1.5">
-          <span class="material-symbols-outlined text-[16px]">info</span>
-          <span>Profil Lengkap &amp; Dapodik</span>
-        </a>
-        <a href="<?php echo e(route('guru.index')); ?>" class="px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-bold text-xs backdrop-blur-sm transition-all flex items-center gap-1.5">
-          <span class="material-symbols-outlined text-[16px]">groups</span>
-          <span>Direktori Guru</span>
+    <?php if(isset($alumniTerbaru) && $alumniTerbaru->isNotEmpty()): ?>
+      <div class="mt-10 text-center">
+        <a href="<?php echo e(route('alumni.index')); ?>" 
+           class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-white border border-border-ice-subtle hover:border-primary text-primary font-extrabold text-xs shadow-xs hover:shadow transition-all group">
+          <span>Lihat Seluruh Direktori Alumni &amp; Tracer Kelulusan</span>
+          <span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
         </a>
       </div>
-    </div>
+    <?php endif; ?>
 
   </div>
 </section>
@@ -962,4 +944,4 @@
 </script>
 <?php $__env->stopPush(); ?>
 
-<?php echo $__env->make('layouts.public', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\Dhani\Kuliah\Proyek Akhir Kuliah\Full ver 1\sikas-sdn-sawahan4\resources\views/public/home.blade.php ENDPATH**/ ?>
+<?php echo $__env->make('layouts.public', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH E:\PA KU\sikas-sdn-sawahan4\resources\views/public/home.blade.php ENDPATH**/ ?>

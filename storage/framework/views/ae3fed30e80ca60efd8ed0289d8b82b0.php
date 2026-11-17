@@ -203,10 +203,6 @@
 <section class="py-16 bg-gradient-to-b from-surface-ice-soft to-white border-t border-border-ice-subtle scroll-mt-24" id="fasilitas">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center max-w-2xl mx-auto mb-12">
-      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-border-ice-subtle text-primary font-bold text-xs uppercase tracking-wider mb-2 shadow-xs">
-        <span class="material-symbols-outlined text-[16px]">domain</span>
-        Sarana &amp; Prasarana
-      </div>
       <h2 class="text-2xl sm:text-3xl font-extrabold text-on-surface tracking-tight">
         Fasilitas Penunjang Pembelajaran Berkelanjutan
       </h2>
@@ -215,9 +211,9 @@
       </p>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
       <div class="bg-white rounded-3xl p-5 border border-border-ice-subtle shadow-sm hover:border-primary transition-all flex flex-col gap-3 group">
-        <div class="w-full h-36 rounded-2xl overflow-hidden bg-slate-100 border border-border-ice-subtle/60">
+        <div class="w-full h-40 rounded-2xl overflow-hidden bg-slate-100 border border-border-ice-subtle/60">
           <img src="<?php echo e(asset('images/fasilitas/greenhouse.jpg')); ?>" alt="Green House & Biopori" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"/>
         </div>
         <div class="flex items-center gap-2">
@@ -230,20 +226,7 @@
       </div>
 
       <div class="bg-white rounded-3xl p-5 border border-border-ice-subtle shadow-sm hover:border-primary transition-all flex flex-col gap-3 group">
-        <div class="w-full h-36 rounded-2xl overflow-hidden bg-slate-100 border border-border-ice-subtle/60">
-          <img src="<?php echo e(asset('images/fasilitas/lab-komputer.jpg')); ?>" alt="Laboratorium TIK Digital" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"/>
-        </div>
-        <div class="flex items-center gap-2">
-          <div class="w-8 h-8 rounded-lg bg-sky-50 text-primary flex items-center justify-center font-bold shrink-0">
-            <span class="material-symbols-outlined text-[20px]">computer</span>
-          </div>
-          <h4 class="font-bold text-sm text-on-surface">Laboratorium TIK Digital</h4>
-        </div>
-        <p class="text-xs text-slate-600 leading-relaxed">Dilengkapi perangkat komputer dan internet memadai untuk Asesmen Nasional Berbasis Komputer (ANBK).</p>
-      </div>
-
-      <div class="bg-white rounded-3xl p-5 border border-border-ice-subtle shadow-sm hover:border-primary transition-all flex flex-col gap-3 group">
-        <div class="w-full h-36 rounded-2xl overflow-hidden bg-slate-100 border border-border-ice-subtle/60">
+        <div class="w-full h-40 rounded-2xl overflow-hidden bg-slate-100 border border-border-ice-subtle/60">
           <img src="<?php echo e(asset('images/fasilitas/perpustakaan.jpg')); ?>" alt="Perpustakaan Ramah Anak" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"/>
         </div>
         <div class="flex items-center gap-2">
@@ -256,7 +239,7 @@
       </div>
 
       <div class="bg-white rounded-3xl p-5 border border-border-ice-subtle shadow-sm hover:border-primary transition-all flex flex-col gap-3 group">
-        <div class="w-full h-36 rounded-2xl overflow-hidden bg-slate-100 border border-border-ice-subtle/60">
+        <div class="w-full h-40 rounded-2xl overflow-hidden bg-slate-100 border border-border-ice-subtle/60">
           <img src="<?php echo e(asset('images/fasilitas/lapangan.jpg')); ?>" alt="Lapangan Olahraga & Upacara" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"/>
         </div>
         <div class="flex items-center gap-2">

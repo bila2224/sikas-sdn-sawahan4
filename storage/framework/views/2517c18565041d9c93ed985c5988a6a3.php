@@ -305,8 +305,4 @@
     </script>
 </body>
 </html>
-<<<<<<<< HEAD:storage/framework/views/b61e1ad763f99c1ca0e1b9f98a964778.php
-<?php /**PATH C:\Dhani\Kuliah\Proyek Akhir Kuliah\Full ver 1\sikas-sdn-sawahan4\resources\views/auth/login.blade.php ENDPATH**/ ?>
-========
 <?php /**PATH E:\PA KU\sikas-sdn-sawahan4\resources\views/auth/login.blade.php ENDPATH**/ ?>
->>>>>>>> 9239363adfe16a8eeae464fe9639e33e192a9a52:storage/framework/views/2517c18565041d9c93ed985c5988a6a3.php

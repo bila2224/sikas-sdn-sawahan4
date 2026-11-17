@@ -495,8 +495,4 @@
 </div>
 <?php $__env->stopSection(); ?>
 
-<<<<<<<< HEAD:storage/framework/views/388af4c24e37ccf21466e36c50cae9d1.php
-<?php echo $__env->make('layouts.internal', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\Dhani\Kuliah\Proyek Akhir Kuliah\Full ver 1\sikas-sdn-sawahan4\resources\views/internal/dashboard.blade.php ENDPATH**/ ?>
-========
 <?php echo $__env->make('layouts.internal', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH E:\PA KU\sikas-sdn-sawahan4\resources\views/internal/dashboard.blade.php ENDPATH**/ ?>
->>>>>>>> 9239363adfe16a8eeae464fe9639e33e192a9a52:storage/framework/views/283d5ebcb9570b749e2384197d9f9423.php
