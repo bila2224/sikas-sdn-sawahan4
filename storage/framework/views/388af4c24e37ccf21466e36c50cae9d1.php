@@ -1,3 +1,5 @@
+
+
 <?php $__env->startSection('title', 'Dashboard Kas & Administrasi'); ?>
 
 <?php $__env->startSection('content'); ?>
@@ -298,7 +300,7 @@
             <div class="w-10 h-10 rounded-lg bg-white text-rose-600 flex items-center justify-center mb-2 shadow-xs group-hover:scale-105 transition-transform">
               <span class="material-symbols-outlined text-xl">card_giftcard</span>
             </div>
-            <span class="text-xs font-bold text-on-surface group-hover:text-rose-600">Data MBR</span>
+            <span class="text-xs font-bold text-on-surface group-hover:text-rose-600">Data GAMIS</span>
             <span class="text-[10px] text-slate-500 mt-0.5">Seragam & Sepatu</span>
           </a>
 

@@ -143,11 +143,27 @@ class PortalGuruController extends Controller
      */
     public function kehadiran(Request $request)
     {
-        $guru = $this->guruAktif();
-        abort_unless($guru, 404, 'Data kepegawaian Anda tidak ditemukan.');
+        $user = auth()->user();
+        $isAdminOrKepsek = in_array($user->role->nama_role, ['Admin', 'Kepala Sekolah']);
 
-        $bulan = $request->integer('bulan') ?: now()->month;
-        $tahun = $request->integer('tahun') ?: now()->year;
+        $daftarGuru = $isAdminOrKepsek
+            ? Guru::where('aktif', true)->orderBy('nama_lengkap')->get()
+            : collect();
+
+        $guru = $this->guruAktif();
+        if ($isAdminOrKepsek) {
+            if ($request->filled('guru_id')) {
+                $guru = Guru::find($request->guru_id) ?: $guru;
+            }
+            if (! $guru) {
+                $guru = $daftarGuru->first();
+            }
+        }
+        abort_unless($guru, 404, 'Data kepegawaian tidak ditemukan.');
+
+        $tahunSekarang = now()->year;
+        $bulan = max(1, min(12, $request->integer('bulan') ?: now()->month));
+        $tahun = max(2000, min($tahunSekarang, $request->integer('tahun') ?: $tahunSekarang));
 
         $absenHariIni = KehadiranGuru::where('guru_id', $guru->id)->where('tanggal', now()->toDateString())->first();
 
@@ -155,13 +171,15 @@ class PortalGuruController extends Controller
             ->whereYear('tanggal', $tahun)->whereMonth('tanggal', $bulan)->get()->keyBy(fn ($k) => $k->tanggal->format('Y-m-d'));
 
         return view('internal.portal-guru.kehadiran', [
-            'guru'           => $guru,
-            'absenHariIni'   => $absenHariIni,
-            'bulan'          => $bulan,
-            'tahun'          => $tahun,
-            'kehadiranBulan' => $kehadiranBulan,
-            'pengaturan'     => PengaturanSekolah::ambil(),
-            'rekap'          => [
+            'guru'             => $guru,
+            'daftarGuru'       => $daftarGuru,
+            'isAdminOrKepsek'  => $isAdminOrKepsek,
+            'absenHariIni'     => $absenHariIni,
+            'bulan'            => $bulan,
+            'tahun'            => $tahun,
+            'kehadiranBulan'   => $kehadiranBulan,
+            'pengaturan'       => PengaturanSekolah::ambil(),
+            'rekap'            => [
                 'hadir' => $kehadiranBulan->where('status', 'Hadir')->count(),
                 'izin'  => $kehadiranBulan->where('status', 'Izin')->count(),
                 'sakit' => $kehadiranBulan->where('status', 'Sakit')->count(),
@@ -184,8 +202,9 @@ class PortalGuruController extends Controller
             $daftarGuru = Guru::where('aktif', true)->orderBy('nama_lengkap')->get();
             $kehadiranHariIni = KehadiranGuru::where('tanggal', $tanggal->toDateString())->get()->keyBy('guru_id');
 
-            $bulan = $request->integer('bulan') ?: now()->month;
-            $tahun = $request->integer('tahun') ?: now()->year;
+            $tahunSekarang = now()->year;
+            $bulan = max(1, min(12, $request->integer('bulan') ?: now()->month));
+            $tahun = max(2000, min($tahunSekarang, $request->integer('tahun') ?: $tahunSekarang));
             $kehadiranBulan = KehadiranGuru::whereYear('tanggal', $tahun)->whereMonth('tanggal', $bulan)->get()->groupBy('guru_id');
 
             $rekapGuru = $daftarGuru->map(function ($g) use ($kehadiranBulan) {

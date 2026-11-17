@@ -35,9 +35,9 @@
       <label style="font-size:12px;font-weight:600;display:block;margin-bottom:6px">Tahun Pengadaan</label>
       <select name="tahun_pengadaan" style="width:100%;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:13px">
         <option value="">Semua Tahun</option>
-        @foreach(range(now()->year, now()->year - 10) as $th)
+        @for($th = now()->year; $th >= 2000; $th--)
           <option value="{{ $th }}">{{ $th }}</option>
-        @endforeach
+        @endfor
       </select>
     </div>
 

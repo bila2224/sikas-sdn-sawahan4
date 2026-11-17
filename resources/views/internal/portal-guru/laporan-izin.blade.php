@@ -47,7 +47,22 @@
     </div>
 
     <div class="card">
-      <div class="card-header"><h3>📊 Rekap Kehadiran {{ \Carbon\Carbon::createFromDate($tahun, $bulan, 1)->translatedFormat('F Y') }}</h3></div>
+      <div class="card-header" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+        <h3 style="margin:0">📊 Rekap Kehadiran {{ \Carbon\Carbon::createFromDate($tahun, $bulan, 1)->translatedFormat('F Y') }}</h3>
+        <form method="GET" action="{{ route('portal.guru.laporan-izin') }}" style="display:flex;gap:6px;align-items:center">
+          <input type="hidden" name="tanggal" value="{{ $tanggal->format('Y-m-d') }}">
+          <select name="bulan" onchange="this.form.submit()" style="border:1px solid var(--border);border-radius:6px;padding:4px 8px;font-size:12px;font-weight:600;background:#fff">
+            @foreach(['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'] as $idx => $namaBln)
+              <option value="{{ $idx + 1 }}" {{ $bulan == ($idx + 1) ? 'selected' : '' }}>{{ $namaBln }}</option>
+            @endforeach
+          </select>
+          <select name="tahun" onchange="this.form.submit()" style="border:1px solid var(--border);border-radius:6px;padding:4px 8px;font-size:12px;font-weight:600;background:#fff">
+            @for($th = now()->year; $th >= 2000; $th--)
+              <option value="{{ $th }}" {{ $tahun == $th ? 'selected' : '' }}>{{ $th }}</option>
+            @endfor
+          </select>
+        </form>
+      </div>
       <table class="mini-table">
         <thead><tr><th>Nama Guru</th><th>Hadir</th><th>Izin</th><th>Alpa</th><th>%</th></tr></thead>
         <tbody>

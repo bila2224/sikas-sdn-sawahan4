@@ -26,12 +26,14 @@
       <div>
         <label style="font-size:12px;font-weight:600;display:block;margin-bottom:6px">Tanggal Mulai *</label>
         <input type="date" name="tgl_mulai" value="{{ old('tgl_mulai') }}" required
+               min="2000-01-01" max="{{ now()->format('Y-m-d') }}"
                style="width:100%;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:13px">
         @error('tgl_mulai') <small style="color:var(--danger)">{{ $message }}</small> @enderror
       </div>
       <div>
         <label style="font-size:12px;font-weight:600;display:block;margin-bottom:6px">Tanggal Selesai *</label>
         <input type="date" name="tgl_selesai" value="{{ old('tgl_selesai') }}" required
+               min="2000-01-01" max="{{ now()->format('Y-m-d') }}"
                style="width:100%;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:13px">
         @error('tgl_selesai') <small style="color:var(--danger)">{{ $message }}</small> @enderror
       </div>

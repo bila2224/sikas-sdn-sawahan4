@@ -20,6 +20,9 @@
     transform: scale(1);
     position: relative;
   }
+  .slide-bg {
+    transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
 </style>
 <?php $__env->stopPush(); ?>
 
@@ -27,16 +30,51 @@
 
 <!-- ========================================================
      1. HERO SECTION: PENGENALAN SDN SAWAHAN IV/343 SURABAYA
-======================================================== -->
-<section class="relative bg-gradient-to-r from-[#007cd4] via-[#0090ea] to-[#005fb8] text-white overflow-hidden shadow-xl" id="hero-slider">
+======================================================= -->
+<section class="relative bg-slate-950 text-white overflow-hidden shadow-xl" id="hero-slider">
+  <!-- Slide Background Layers -->
+  <div class="absolute inset-0 z-0 overflow-hidden">
+    <!-- Slide 0 BG: Sekolah Berprestasi (Gambar 2: Gedung & Lapangan Megah) -->
+    <div class="slide-bg absolute inset-0 opacity-100" data-bg="0">
+      <img src="<?php echo e(asset('images/hero/hero-sekolah.jpg')); ?>" alt="Gedung & Lapangan SDN Sawahan IV/343" 
+           class="w-full h-full object-cover" 
+           style="object-position: center 74%;" />
+      <!-- Gradien tipis: transparan di kanan agar warna asli lapangan sangat dominan -->
+      <div class="absolute inset-0 bg-gradient-to-r from-slate-950/75 via-slate-950/30 to-transparent"></div>
+      <div class="absolute inset-0 bg-black/10"></div>
+    </div>
+
+    <!-- Slide 1 BG: Karakter Adiwiyata / Siswa (Gambar 3: Kegiatan Siswa di Lapangan) -->
+    <div class="slide-bg absolute inset-0 opacity-0 pointer-events-none" data-bg="1">
+      <img src="<?php echo e(asset('images/hero/hero-siswa.jpg')); ?>" alt="Aktivitas & Karakter Siswa SDN Sawahan IV/343" 
+           class="w-full h-full object-cover" 
+           style="object-position: center 65%;" />
+      <!-- Gradien tipis: transparan di kanan agar aksi siswa dominan -->
+      <div class="absolute inset-0 bg-gradient-to-r from-slate-950/75 via-slate-950/30 to-transparent"></div>
+      <div class="absolute inset-0 bg-black/10"></div>
+    </div>
+
+    <!-- Slide 2 BG: Mendidik dengan Hati (Gambar 1: Dewan Guru & Tenaga Kependidikan) -->
+    <div class="slide-bg absolute inset-0 opacity-0 pointer-events-none" data-bg="2">
+      <img src="<?php echo e(asset('images/hero/hero-guru.jpg')); ?>" alt="Dewan Guru SDN Sawahan IV/343 Surabaya" 
+           class="w-full h-full object-cover" 
+           style="object-position: center 82%;" />
+      <!-- Gradien tipis: transparan di kanan agar jajaran baris guru terlihat jelas & warna batik korpri dominan -->
+      <div class="absolute inset-0 bg-gradient-to-r from-slate-950/75 via-slate-950/30 to-transparent"></div>
+      <div class="absolute inset-0 bg-black/10"></div>
+    </div>
+
+    <!-- Subtle Grid & Vignette Overlay -->
+    <div class="absolute inset-0 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:28px_28px] opacity-10 pointer-events-none"></div>
+    <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-slate-950/75 to-transparent pointer-events-none"></div>
+  </div>
+
   <!-- Ambient Decorative Lights -->
-  <div class="absolute -top-32 -right-32 w-[550px] h-[550px] bg-shield-sky-bright/30 rounded-full blur-3xl pointer-events-none"></div>
-  <div class="absolute -bottom-24 -left-20 w-[450px] h-[450px] bg-tertiary/25 rounded-full blur-3xl pointer-events-none"></div>
-  <div class="absolute top-1/2 left-1/3 w-72 h-72 bg-accent-star-gold/15 rounded-full blur-2xl pointer-events-none"></div>
-  <div class="absolute inset-0 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:28px_28px] opacity-15 pointer-events-none"></div>
+  <div class="absolute -top-32 -right-32 w-[550px] h-[550px] bg-shield-sky-bright/20 rounded-full blur-3xl pointer-events-none z-1"></div>
+  <div class="absolute -bottom-24 -left-20 w-[450px] h-[450px] bg-tertiary/20 rounded-full blur-3xl pointer-events-none z-1"></div>
 
   <!-- Hero Container -->
-  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24 min-h-[580px] flex items-center">
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24 min-h-[580px] flex items-center">
     
     <!-- SLIDE 1: Identitas Resmi Sekolah -->
     <div class="slide-item slide-active w-full" data-slide="0">
@@ -51,12 +89,12 @@
             <span>✨ <?php echo e($heroBadge ?? 'SDN Sawahan IV/343 Surabaya — Akreditasi A · NPSN 20553954'); ?></span>
           </div>
 
-          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15] drop-shadow-sm">
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15] drop-shadow-[0_2px_8px_rgba(0,0,0,0.7)]">
             <?php echo e($heroJudul ?? 'Sekolah Unggul Berbudi, Berbudaya Lingkungan, dan Berprestasi'); ?>
 
           </h1>
 
-          <p class="text-base sm:text-lg text-white/90 leading-relaxed max-w-2xl mx-auto lg:mx-0 font-normal">
+          <p class="text-base sm:text-lg text-white leading-relaxed max-w-2xl mx-auto lg:mx-0 font-normal drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)]">
             <?php echo e($heroDeskripsi ?? 'SD Negeri Sawahan 4 berdiri sejak 1970 di Kecamatan Sawahan, Kota Surabaya. Berkomitmen menyelenggarakan pendidikan dasar inklusif, pembiasaan budaya Adiwiyata, dan keunggulan akademik.'); ?>
 
           </p>
@@ -158,11 +196,11 @@
             <span>Sekolah Berbudaya Lingkungan Hidup (Adiwiyata Mandiri)</span>
           </div>
 
-          <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15] drop-shadow-sm">
+          <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15] drop-shadow-[0_2px_8px_rgba(0,0,0,0.7)]">
             Membentuk Karakter Cinta Lingkungan Sejak Dini
           </h2>
 
-          <p class="text-base sm:text-lg text-white/90 leading-relaxed max-w-2xl mx-auto lg:mx-0 font-normal">
+          <p class="text-base sm:text-lg text-white leading-relaxed max-w-2xl mx-auto lg:mx-0 font-normal drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)]">
             SDN Sawahan IV/343 Surabaya menerapkan kurikulum terintegrasi lingkungan melalui Bank Sampah, pembibitan TOGA, Green House, pembuatan kompos organik, dan lubang resapan biopori.
           </p>
 
@@ -221,11 +259,11 @@
             <span>Lingkungan Belajar Ramah Anak &amp; Terbuka</span>
           </div>
 
-          <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15] drop-shadow-sm">
+          <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15] drop-shadow-[0_2px_8px_rgba(0,0,0,0.7)]">
             Mendidik dengan Hati, Meraih Prestasi Sejati
           </h2>
 
-          <p class="text-base sm:text-lg text-white/90 leading-relaxed max-w-2xl mx-auto lg:mx-0 font-normal">
+          <p class="text-base sm:text-lg text-white leading-relaxed max-w-2xl mx-auto lg:mx-0 font-normal drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)]">
             Dengan pendidik bersertifikasi profesional, sarana TIK digital, dan iklim sekolah yang aman menyenangkan, setiap siswa didorong untuk berkembang optimal sesuai minat dan bakatnya.
           </p>
 
@@ -617,9 +655,15 @@
                   Lulusan Th. <?php echo e($a->angkatan); ?>
 
                 </span>
-                <span class="inline-flex items-center gap-1 text-[10px] font-bold text-tertiary bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-                  <span class="material-symbols-outlined text-[13px]">check_circle</span> Diterima
-                </span>
+                <?php if(!empty($a->sekolah_lanjut)): ?>
+                  <span class="inline-flex items-center gap-1 text-[10px] font-bold text-tertiary bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                    <span class="material-symbols-outlined text-[13px]">check_circle</span> Diterima
+                  </span>
+                <?php else: ?>
+                  <span class="inline-flex items-center gap-1 text-[10px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">
+                    <span class="material-symbols-outlined text-[13px]">hourglass_empty</span> Dalam Penelusuran
+                  </span>
+                <?php endif; ?>
               </div>
 
               <!-- Body Kartu -->
@@ -661,16 +705,19 @@
                   <!-- Sekolah Lanjutan -->
                   <div class="p-3 rounded-2xl bg-surface-ice-soft border border-border-ice-subtle/60">
                     <span class="text-[10px] font-bold text-slate-400 block uppercase">Melanjutkan ke SMP:</span>
-                    <span class="font-bold text-primary text-xs block truncate mt-0.5">
-                      <?php echo e($a->sekolah_lanjut ?: 'SMP Lanjutan Belum Diisi'); ?>
+                    <span class="font-bold <?php echo e(!empty($a->sekolah_lanjut) ? 'text-primary' : 'text-slate-500 italic font-medium'); ?> text-xs block truncate mt-0.5">
+                      <?php echo e($a->sekolah_lanjut ?: 'Belum Didata'); ?>
 
                     </span>
                   </div>
 
                   <!-- Jalur Masuk (Pengganti Cita-cita) -->
-                  <div class="p-2.5 rounded-xl bg-sky-50/80 border border-sky-200/70 text-[11px] text-sky-900 flex items-center justify-between">
-                    <span class="text-[10px] font-bold text-sky-700 uppercase">Jalur Masuk:</span>
-                    <span class="font-extrabold text-sky-800 truncate"><?php echo e($a->jalur_masuk ?: 'Jalur Zonasi'); ?></span>
+                  <div class="p-2.5 rounded-xl <?php echo e(!empty($a->jalur_masuk) ? 'bg-sky-50/80 border-sky-200/70 text-sky-900' : 'bg-slate-50 border-slate-200/70 text-slate-600'); ?> border text-[11px] flex items-center justify-between">
+                    <span class="text-[10px] font-bold <?php echo e(!empty($a->jalur_masuk) ? 'text-sky-700' : 'text-slate-500'); ?> uppercase">Jalur Masuk:</span>
+                    <span class="font-extrabold <?php echo e(!empty($a->jalur_masuk) ? 'text-sky-800' : 'text-slate-500 italic font-normal'); ?> truncate">
+                      <?php echo e($a->jalur_masuk ?: 'Belum Didata'); ?>
+
+                    </span>
                   </div>
                 </div>
               </div>
@@ -739,11 +786,18 @@
                 </div>
                 <div class="flex justify-between py-2 border-b border-slate-100">
                   <span class="font-bold text-slate-500">Melanjutkan ke SMP</span>
-                  <span class="font-bold text-primary"><?php echo e($a->sekolah_lanjut ?: '-'); ?></span>
+                  <span class="font-bold <?php echo e(!empty($a->sekolah_lanjut) ? 'text-primary' : 'text-slate-500 italic font-normal'); ?>">
+                    <?php echo e($a->sekolah_lanjut ?: 'Belum Didata'); ?>
+
+                  </span>
                 </div>
                 <div class="flex justify-between py-2 border-b border-slate-100">
                   <span class="font-bold text-slate-500">Jalur Masuk SMP</span>
-                  <span class="font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded border border-sky-200"><?php echo e($a->jalur_masuk ?: 'Jalur Zonasi'); ?></span>
+                  <?php if(!empty($a->jalur_masuk)): ?>
+                    <span class="font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded border border-sky-200"><?php echo e($a->jalur_masuk); ?></span>
+                  <?php else: ?>
+                    <span class="text-slate-500 italic font-normal">Belum Didata</span>
+                  <?php endif; ?>
                 </div>
                 <div class="flex justify-between py-2 items-center">
                   <span class="font-bold text-slate-500">Pemindaian Ijazah</span>
@@ -815,6 +869,7 @@
 <script>
   let currentSlide = 0;
   const slides = document.querySelectorAll('.slide-item');
+  const bgSlides = document.querySelectorAll('.slide-bg');
   const dots = document.querySelectorAll('.carousel-dot');
   let autoSlideTimer;
 
@@ -830,6 +885,18 @@
         slide.classList.add('slide-inactive');
       }
     });
+
+    if (bgSlides.length) {
+      bgSlides.forEach((bg, i) => {
+        if (i === index) {
+          bg.classList.remove('opacity-0', 'pointer-events-none');
+          bg.classList.add('opacity-100');
+        } else {
+          bg.classList.remove('opacity-100');
+          bg.classList.add('opacity-0', 'pointer-events-none');
+        }
+      });
+    }
 
     dots.forEach((dot, i) => {
       if (i === index) {

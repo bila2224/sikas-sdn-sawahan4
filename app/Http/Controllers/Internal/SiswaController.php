@@ -13,7 +13,7 @@ class SiswaController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Siswa::with('kelas', 'waliMurid');
+        $query = Siswa::with('kelas', 'waliMurid', 'mbr');
 
         if ($request->filled('q')) {
             $query->where(function ($q) use ($request) {
@@ -46,6 +46,20 @@ class SiswaController extends Controller
             $query->where('status', $request->mutasi);
         }
 
+        if ($request->filled('gamis')) {
+            if ($request->gamis === 'ya') {
+                $query->where(function ($q) {
+                    $q->where('is_gamis', true)->orWhereHas('mbr');
+                });
+            } elseif ($request->gamis === 'tidak') {
+                $query->where(function ($q) {
+                    $q->where(function ($sub) {
+                        $sub->where('is_gamis', false)->orWhereNull('is_gamis');
+                    })->whereDoesntHave('mbr');
+                });
+            }
+        }
+
         if ($request->filled('jk')) {
             $query->where('jenis_kelamin', $request->jk);
         }
@@ -62,6 +76,11 @@ class SiswaController extends Controller
             ->count();
         $totalTinggalKelas = RiwayatKelas::where('status_naik', 'tinggal')
             ->whereHas('tahunAjaran', fn ($t) => $t->where('status', 'aktif'))
+            ->count();
+        $totalGamis = Siswa::whereIn('status', ['aktif', 'mutasi_masuk'])
+            ->where(function ($q) {
+                $q->where('is_gamis', true)->orWhereHas('mbr');
+            })
             ->count();
 
         $tahunAjaranAktif = \App\Models\TahunAjaran::where('status', 'aktif')->first();
@@ -80,6 +99,7 @@ class SiswaController extends Controller
             'totalPunyaWa'      => $totalPunyaWa,
             'totalBelumWa'      => max($totalSiswaAktif - $totalPunyaWa, 0),
             'totalTinggalKelas' => $totalTinggalKelas,
+            'totalGamis'        => $totalGamis,
             'idSiswaTinggalKelas' => $idSiswaTinggalKelas,
         ]);
     }
@@ -159,6 +179,7 @@ class SiswaController extends Controller
         $siswa = Siswa::create($data);
 
         $this->simpanWaliUtama($request, $siswa);
+        $this->sinkronisasiGamis($siswa);
 
         return redirect()->route('portal.siswa.index')->with('success', 'Data siswa berhasil ditambahkan.');
     }
@@ -194,6 +215,7 @@ class SiswaController extends Controller
         $siswa->update($data);
 
         $this->simpanWaliUtama($request, $siswa);
+        $this->sinkronisasiGamis($siswa);
 
         return redirect()->route('portal.siswa.index')->with('success', 'Data siswa berhasil diperbarui.');
     }
@@ -242,6 +264,34 @@ class SiswaController extends Controller
         }
     }
 
+    /**
+     * Sinkronisasi data penerima GAMIS ke tabel bantuan GAMIS (mbr) di tahun ajaran aktif.
+     */
+    private function sinkronisasiGamis(Siswa $siswa): void
+    {
+        $tahunAjaranAktif = \App\Models\TahunAjaran::where('status', 'aktif')->first();
+        if (! $tahunAjaranAktif) {
+            return;
+        }
+
+        if ($siswa->is_gamis) {
+            \App\Models\Mbr::firstOrCreate(
+                [
+                    'siswa_id'        => $siswa->id,
+                    'tahun_ajaran_id' => $tahunAjaranAktif->id,
+                ],
+                [
+                    'jenis_bantuan'     => 'GAMIS',
+                    'status_penyaluran' => 'menunggu',
+                ]
+            );
+        } else {
+            \App\Models\Mbr::where('siswa_id', $siswa->id)
+                ->where('tahun_ajaran_id', $tahunAjaranAktif->id)
+                ->delete();
+        }
+    }
+
     public function destroy(Siswa $siswa)
     {
         if ($siswa->foto) {
@@ -257,7 +307,7 @@ class SiswaController extends Controller
      */
     public function export(Request $request)
     {
-        $query = Siswa::with('kelas', 'waliMurid');
+        $query = Siswa::with('kelas', 'waliMurid', 'mbr');
 
         if ($request->filled('q')) {
             $query->where('nama_lengkap', 'like', '%' . $request->q . '%');
@@ -272,13 +322,26 @@ class SiswaController extends Controller
                 $query->where('status', $request->status);
             }
         }
+        if ($request->filled('gamis')) {
+            if ($request->gamis === 'ya') {
+                $query->where(function ($q) {
+                    $q->where('is_gamis', true)->orWhereHas('mbr');
+                });
+            } elseif ($request->gamis === 'tidak') {
+                $query->where(function ($q) {
+                    $q->where(function ($sub) {
+                        $sub->where('is_gamis', false)->orWhereNull('is_gamis');
+                    })->whereDoesntHave('mbr');
+                });
+            }
+        }
 
         $daftarSiswa = $query->orderBy('nama_lengkap')->get();
 
         return response()->streamDownload(function () use ($daftarSiswa) {
             $out = fopen('php://output', 'w');
             fwrite($out, "\xEF\xBB\xBF");
-            fputcsv($out, ['NIS', 'NISN', 'NIK', 'Nama Lengkap', 'Kelas', 'Jenis Kelamin', 'No. WA Wali', 'Status'], ';');
+            fputcsv($out, ['NIS', 'NISN', 'NIK', 'Nama Lengkap', 'Kelas', 'Jenis Kelamin', 'No. WA Wali', 'Status', 'Bantuan GAMIS'], ';');
 
             foreach ($daftarSiswa as $s) {
                 fputcsv($out, [
@@ -290,6 +353,7 @@ class SiswaController extends Controller
                     $s->jenis_kelamin,
                     optional($s->waliMurid->first())->no_wa ?? '-',
                     $this->labelStatus($s->status),
+                    $s->is_penerima_gamis ? 'Penerima GAMIS' : 'Bukan',
                 ], ';');
             }
             fclose($out);
@@ -322,12 +386,15 @@ class SiswaController extends Controller
             'alamat'            => 'nullable|string',
             'kelas_id'          => 'nullable|exists:kelas,id',
             'status'            => 'required|in:aktif,mutasi_masuk,mutasi_keluar,lulus,nonaktif',
+            'is_gamis'          => 'nullable',
             'keterangan_mutasi' => 'nullable|string|max:255',
             'tanggal_mutasi'    => 'nullable|date',
             'sekolah_asal'      => 'nullable|string|max:150',
             'sekolah_tujuan'    => 'nullable|string|max:150',
             'foto'              => 'nullable|image|max:2048',
         ]);
+
+        $data['is_gamis'] = $request->boolean('is_gamis');
 
         // 'foto' ditangani terpisah lewat Storage di store()/update(), jangan ikut disimpan sebagai path mentah
         unset($data['foto']);
@@ -393,6 +460,7 @@ class SiswaController extends Controller
                 'alamat_lengkap',
                 'kelas',
                 'status_siswa',
+                'bantuan_gamis',
                 'nama_wali',
                 'nik_wali',
                 'hubungan_wali',
@@ -415,6 +483,7 @@ class SiswaController extends Controller
                 'Jl. Contoh No. 12, Sawahan, Surabaya',
                 '1A',
                 'aktif',
+                'Ya',
                 'Bapak Sucipto',
                 '3578010101700001',
                 'Ayah',
@@ -437,6 +506,7 @@ class SiswaController extends Controller
                 'Jl. Sawahan Baru I No. 8, Surabaya',
                 '1A',
                 'aktif',
+                'Tidak',
                 'Ibu Nurul Hidayati',
                 '3578014502750002',
                 'Ibu',
@@ -459,6 +529,7 @@ class SiswaController extends Controller
                 'Jl. Simo Sidomulyo No. 45, Surabaya',
                 '1A',
                 'aktif',
+                'Tidak',
                 'Bapak Hendrik Alexander',
                 '3578012007720003',
                 'Ayah',
@@ -645,6 +716,9 @@ class SiswaController extends Controller
                     continue;
                 }
 
+                $gamisRaw = strtolower((string)$getVal(['bantuan_gamis', 'gamis', 'penerima_gamis', 'status_gamis'], ''));
+                $isGamis = in_array($gamisRaw, ['ya', '1', 'true', 'gamis', 'y', 'penerima']);
+
                 $payloadSiswa = [
                     'nama_lengkap'  => $nama,
                     'jenis_kelamin' => $jk,
@@ -655,6 +729,7 @@ class SiswaController extends Controller
                     'kelas_id'      => $targetKelasId,
                     'status'        => $status,
                     'is_mutasi'     => $isMutasi,
+                    'is_gamis'      => ($gamisRaw !== '') ? $isGamis : ($siswaExisting->is_gamis ?? false),
                 ];
 
                 if (!empty($nik)) {
@@ -673,6 +748,8 @@ class SiswaController extends Controller
                     $payloadSiswa['nisn'] = $nisn;
                     $siswa = Siswa::create($payloadSiswa);
                 }
+
+                $this->sinkronisasiGamis($siswa);
 
                 // Data Wali Murid
                 $namaWali = $getVal(['nama_wali_murid', 'nama_wali', 'wali']);

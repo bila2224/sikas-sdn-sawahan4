@@ -81,6 +81,7 @@
         <div>
           <label style="font-size:12px;font-weight:600;display:block;margin-bottom:6px">Tanggal Lahir *</label>
           <input type="date" name="tanggal_lahir" value="{{ old('tanggal_lahir', isset($s->tanggal_lahir) ? $s->tanggal_lahir->format('Y-m-d') : '') }}" required
+                 min="2000-01-01" max="{{ now()->format('Y-m-d') }}"
                  style="width:100%;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-family:inherit;font-size:13px">
         </div>
         <div>
@@ -143,9 +144,17 @@
             <option value="nonaktif" {{ $statusSekarang == 'nonaktif' ? 'selected' : '' }}>⚫ Tidak Aktif</option>
           </select>
         </div>
+        <div>
+          <label style="font-size:12px;font-weight:600;display:block;margin-bottom:6px">Bantuan GAMIS *</label>
+          <select name="is_gamis" style="width:100%;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:13px">
+            <option value="0" {{ old('is_gamis', ($s && $s->is_penerima_gamis) ? '1' : '0') == '0' ? 'selected' : '' }}>⚪ Bukan Penerima</option>
+            <option value="1" {{ old('is_gamis', ($s && $s->is_penerima_gamis) ? '1' : '0') == '1' ? 'selected' : '' }}>🎁 Ya, Penerima GAMIS</option>
+          </select>
+        </div>
         <div id="wrapTglMutasi" style="display:none">
           <label style="font-size:12px;font-weight:600;display:block;margin-bottom:6px">Tanggal Mutasi</label>
           <input type="date" name="tanggal_mutasi" value="{{ old('tanggal_mutasi', isset($s->tanggal_mutasi) ? $s->tanggal_mutasi->format('Y-m-d') : '') }}"
+                 min="2000-01-01" max="{{ now()->format('Y-m-d') }}"
                  style="width:100%;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:13px">
         </div>
         <div id="wrapAsalMutasi" style="display:none;grid-column:1/-1">

@@ -128,8 +128,9 @@ class PresensiGuruController extends Controller
      */
     public function rekap(Request $request)
     {
-        $bulan = $request->integer('bulan') ?: now()->month;
-        $tahun = $request->integer('tahun') ?: now()->year;
+        $tahunSekarang = now()->year;
+        $bulan = max(1, min(12, $request->integer('bulan') ?: now()->month));
+        $tahun = max(2000, min($tahunSekarang, $request->integer('tahun') ?: $tahunSekarang));
 
         $guru = Guru::where('aktif', true)->orderBy('nama_lengkap')->get();
 

@@ -2333,6 +2333,7 @@ LINE 1: select * from \"kelas\" where \"guru_id\" = $1 and \"tahun_ajaran...
 #9 C:/Users/ASUS/.gemini/antigravity/brain/568fc922-42a6-484b-bc36-d5da52700985/scratch/test_siswa_nav.php(20): Illuminate/View/View->render()
 #10 {main}
 "} 
+<<<<<<< HEAD
 [2026-11-17 01:39:06] local.ERROR: Undefined variable $videoEmbedUrl (View: C:\Dhani\Kuliah\Proyek Akhir Kuliah\Full ver 1\sikas-sdn-sawahan4\resources\views\public\home.blade.php) {"exception":"[object] (Illuminate\\View\\ViewException(code: 0): Undefined variable $videoEmbedUrl (View: C:\\Dhani\\Kuliah\\Proyek Akhir Kuliah\\Full ver 1\\sikas-sdn-sawahan4\\resources\\views\\public\\home.blade.php) at C:/Dhani/Kuliah/Proyek Akhir Kuliah/Full ver 1/sikas-sdn-sawahan4/storage/framework/views/6e5bbbf09661579166fc06b357bd950a.php:838)
 [stacktrace]
 #0 C:/Dhani/Kuliah/Proyek Akhir Kuliah/Full ver 1/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/View/Engines/PhpEngine.php(60): Illuminate/View/Engines/CompilerEngine->handleViewException(Object(ErrorException), 1)
@@ -2686,4 +2687,230 @@ LINE 1: select * from \"kelas\" where \"guru_id\" = $1 and \"tahun_ajaran...
 #55 C:/Dhani/Kuliah/Proyek Akhir Kuliah/Full ver 1/sikas-sdn-sawahan4/public/index.php(20): Illuminate/Foundation/Application->handleRequest(Object(Illuminate/Http/Request))
 #56 C:/Dhani/Kuliah/Proyek Akhir Kuliah/Full ver 1/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php(23): require_once('C://Dhani//Kuliah...')
 #57 {main}
+=======
+[2026-11-15 20:12:55] local.ERROR: PHP Parse error: Syntax error, unexpected T_NS_SEPARATOR on line 1 {"exception":"[object] (Psy\\Exception\\ParseErrorException(code: 0): PHP Parse error: Syntax error, unexpected T_NS_SEPARATOR on line 1 at E:/PA KU/sikas-sdn-sawahan4/vendor/psy/psysh/src/Exception/ParseErrorException.php:44)
+[stacktrace]
+#0 E:/PA KU/sikas-sdn-sawahan4/vendor/psy/psysh/src/CodeCleaner.php(657): Psy/Exception/ParseErrorException::fromParseError(Object(PhpParser/Error))
+#1 E:/PA KU/sikas-sdn-sawahan4/vendor/psy/psysh/src/CodeCleaner.php(273): Psy/CodeCleaner->parse('<?php foreach(A...', false)
+#2 E:/PA KU/sikas-sdn-sawahan4/vendor/psy/psysh/src/Shell.php(1399): Psy/CodeCleaner->clean(Array, false)
+#3 E:/PA KU/sikas-sdn-sawahan4/vendor/psy/psysh/src/Shell.php(1506): Psy/Shell->appendCode('foreach(App//Mod...', true, false)
+#4 E:/PA KU/sikas-sdn-sawahan4/vendor/psy/psysh/src/Shell.php(2215): Psy/Shell->setCode('foreach(App//Mod...', true)
+#5 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/tinker/src/Console/TinkerCommand.php(77): Psy/Shell->execute('foreach(App//Mod...')
+#6 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Laravel/Tinker/Console/TinkerCommand->handle()
+#7 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate/Container/BoundMethod::Illuminate/Container/{closure}()
+#8 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(95): Illuminate/Container/Util::unwrapIfClosure(Object(Closure))
+#9 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate/Container/BoundMethod::callBoundMethod(Object(Illuminate/Foundation/Application), Array, Object(Closure))
+#10 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Container/Container.php(696): Illuminate/Container/BoundMethod::call(Object(Illuminate/Foundation/Application), Array, Array, NULL)
+#11 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Console/Command.php(213): Illuminate/Container/Container->call(Array)
+#12 E:/PA KU/sikas-sdn-sawahan4/vendor/symfony/console/Command/Command.php(341): Illuminate/Console/Command->execute(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#13 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Console/Command.php(182): Symfony/Component/Console/Command/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#14 E:/PA KU/sikas-sdn-sawahan4/vendor/symfony/console/Application.php(1117): Illuminate/Console/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#15 E:/PA KU/sikas-sdn-sawahan4/vendor/symfony/console/Application.php(356): Symfony/Component/Console/Application->doRunCommand(Object(Laravel/Tinker/Console/TinkerCommand), Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#16 E:/PA KU/sikas-sdn-sawahan4/vendor/symfony/console/Application.php(195): Symfony/Component/Console/Application->doRun(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#17 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(198): Symfony/Component/Console/Application->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#18 E:/PA KU/sikas-sdn-sawahan4/artisan(19): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#19 E:/PA KU/sikas-sdn-sawahan4/artisan(20): {closure}()
+#20 {main}
+"} 
+[2026-11-16 19:25:00] local.ERROR: Maximum execution time of 60 seconds exceeded {"exception":"[object] (Symfony\\Component\\ErrorHandler\\Error\\FatalError(code: 0): Maximum execution time of 60 seconds exceeded at E:/PA KU/sikas-sdn-sawahan4/vendor/symfony/translation/Loader/ArrayLoader.php:21)
+[stacktrace]
+#0 {main}
+"} 
+[2026-11-16 19:52:14] local.ERROR: Writing to C:/Users/ASUS/AppData/Roaming/PsySH/psysh_history is not allowed. {"exception":"[object] (ErrorException(code: 0): Writing to C:/Users/ASUS/AppData/Roaming/PsySH/psysh_history is not allowed. at E:/PA KU/sikas-sdn-sawahan4/vendor/psy/psysh/src/ConfigPaths.php:480)
+[stacktrace]
+#0 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/HandleExceptions.php(258): Illuminate/Foundation/Bootstrap/HandleExceptions->handleError(1024, 'Writing to C:/U...', 'E://PA KU//sikas-...', 480)
+#1 [internal function]: Illuminate/Foundation/Bootstrap/HandleExceptions->Illuminate/Foundation/Bootstrap/{closure}(1024, 'Writing to C:/U...', 'E://PA KU//sikas-...', 480)
+#2 E:/PA KU/sikas-sdn-sawahan4/vendor/psy/psysh/src/ConfigPaths.php(480): trigger_error('Writing to C:/U...', 1024)
+#3 E:/PA KU/sikas-sdn-sawahan4/vendor/psy/psysh/src/Configuration.php(1068): Psy/ConfigPaths::touchFileWithMkdir('C:/Users/ASUS/A...')
+#4 E:/PA KU/sikas-sdn-sawahan4/vendor/psy/psysh/src/Configuration.php(1106): Psy/Configuration->setHistoryFile('C:/Users/ASUS/A...')
+#5 E:/PA KU/sikas-sdn-sawahan4/vendor/psy/psysh/src/Configuration.php(1285): Psy/Configuration->getHistoryFile()
+#6 E:/PA KU/sikas-sdn-sawahan4/vendor/psy/psysh/src/Shell.php(192): Psy/Configuration->getReadline()
+#7 E:/PA KU/sikas-sdn-sawahan4/vendor/psy/psysh/src/Shell.php(2213): Psy/Shell->boot()
+#8 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/tinker/src/Console/TinkerCommand.php(77): Psy/Shell->execute('echo 'Tahun Aja...')
+#9 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Laravel/Tinker/Console/TinkerCommand->handle()
+#10 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate/Container/BoundMethod::Illuminate/Container/{closure}()
+#11 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(95): Illuminate/Container/Util::unwrapIfClosure(Object(Closure))
+#12 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate/Container/BoundMethod::callBoundMethod(Object(Illuminate/Foundation/Application), Array, Object(Closure))
+#13 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Container/Container.php(696): Illuminate/Container/BoundMethod::call(Object(Illuminate/Foundation/Application), Array, Array, NULL)
+#14 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Console/Command.php(213): Illuminate/Container/Container->call(Array)
+#15 E:/PA KU/sikas-sdn-sawahan4/vendor/symfony/console/Command/Command.php(341): Illuminate/Console/Command->execute(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#16 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Console/Command.php(182): Symfony/Component/Console/Command/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#17 E:/PA KU/sikas-sdn-sawahan4/vendor/symfony/console/Application.php(1117): Illuminate/Console/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#18 E:/PA KU/sikas-sdn-sawahan4/vendor/symfony/console/Application.php(356): Symfony/Component/Console/Application->doRunCommand(Object(Laravel/Tinker/Console/TinkerCommand), Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#19 E:/PA KU/sikas-sdn-sawahan4/vendor/symfony/console/Application.php(195): Symfony/Component/Console/Application->doRun(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#20 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(198): Symfony/Component/Console/Application->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#21 E:/PA KU/sikas-sdn-sawahan4/artisan(19): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#22 E:/PA KU/sikas-sdn-sawahan4/artisan(20): {closure}()
+#23 {main}
+"} 
+[2026-11-16 20:02:55] local.ERROR: SQLSTATE[42703]: Undefined column: 7 ERROR:  kolom « is_aktif » tidak ada
+LINE 1: select * from "tahun_ajaran" where "is_aktif" = $1 limit 1
+                                           ^ (Connection: pgsql, SQL: select * from "tahun_ajaran" where "is_aktif" = 1 limit 1) {"userId":1,"exception":"[object] (Illuminate\\Database\\QueryException(code: 42703): SQLSTATE[42703]: Undefined column: 7 ERROR:  kolom « is_aktif » tidak ada
+LINE 1: select * from \"tahun_ajaran\" where \"is_aktif\" = $1 limit 1
+                                           ^ (Connection: pgsql, SQL: select * from \"tahun_ajaran\" where \"is_aktif\" = 1 limit 1) at E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Database/Connection.php:825)
+[stacktrace]
+#0 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Database/Connection.php(779): Illuminate/Database/Connection->runQueryCallback('select * from \"...', Array, Object(Closure))
+#1 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Database/Connection.php(398): Illuminate/Database/Connection->run('select * from \"...', Array, Object(Closure))
+#2 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php(3106): Illuminate/Database/Connection->select('select * from \"...', Array, true)
+#3 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php(3091): Illuminate/Database/Query/Builder->runSelect()
+#4 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php(3676): Illuminate/Database/Query/Builder->Illuminate/Database/Query/{closure}()
+#5 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php(3090): Illuminate/Database/Query/Builder->onceWithColumns(Array, Object(Closure))
+#6 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php(811): Illuminate/Database/Query/Builder->get(Array)
+#7 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php(793): Illuminate/Database/Eloquent/Builder->getModels(Array)
+#8 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Database/Concerns/BuildsQueries.php(343): Illuminate/Database/Eloquent/Builder->get(Array)
+#9 C:/Users/ASUS/.gemini/antigravity/brain/568fc922-42a6-484b-bc36-d5da52700985/scratch/test_gamis_module.php(35): Illuminate/Database/Eloquent/Builder->first()
+#10 {main}
+
+[previous exception] [object] (PDOException(code: 42703): SQLSTATE[42703]: Undefined column: 7 ERROR:  kolom « is_aktif » tidak ada
+LINE 1: select * from \"tahun_ajaran\" where \"is_aktif\" = $1 limit 1
+                                           ^ at E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Database/Connection.php:412)
+[stacktrace]
+#0 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Database/Connection.php(412): PDOStatement->execute()
+#1 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Database/Connection.php(812): Illuminate/Database/Connection->Illuminate/Database/{closure}('select * from \"...', Array)
+#2 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Database/Connection.php(779): Illuminate/Database/Connection->runQueryCallback('select * from \"...', Array, Object(Closure))
+#3 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Database/Connection.php(398): Illuminate/Database/Connection->run('select * from \"...', Array, Object(Closure))
+#4 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php(3106): Illuminate/Database/Connection->select('select * from \"...', Array, true)
+#5 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php(3091): Illuminate/Database/Query/Builder->runSelect()
+#6 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php(3676): Illuminate/Database/Query/Builder->Illuminate/Database/Query/{closure}()
+#7 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php(3090): Illuminate/Database/Query/Builder->onceWithColumns(Array, Object(Closure))
+#8 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php(811): Illuminate/Database/Query/Builder->get(Array)
+#9 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php(793): Illuminate/Database/Eloquent/Builder->getModels(Array)
+#10 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Database/Concerns/BuildsQueries.php(343): Illuminate/Database/Eloquent/Builder->get(Array)
+#11 C:/Users/ASUS/.gemini/antigravity/brain/568fc922-42a6-484b-bc36-d5da52700985/scratch/test_gamis_module.php(35): Illuminate/Database/Eloquent/Builder->first()
+#12 {main}
+"} 
+[2026-11-16 20:03:04] local.ERROR: SQLSTATE[42703]: Undefined column: 7 ERROR:  kolom « aktif » tidak ada
+LINE 1: select * from "tahun_ajaran" where "aktif" = $1 limit 1
+                                           ^ (Connection: pgsql, SQL: select * from "tahun_ajaran" where "aktif" = 1 limit 1) {"userId":1,"exception":"[object] (Illuminate\\Database\\QueryException(code: 42703): SQLSTATE[42703]: Undefined column: 7 ERROR:  kolom « aktif » tidak ada
+LINE 1: select * from \"tahun_ajaran\" where \"aktif\" = $1 limit 1
+                                           ^ (Connection: pgsql, SQL: select * from \"tahun_ajaran\" where \"aktif\" = 1 limit 1) at E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Database/Connection.php:825)
+[stacktrace]
+#0 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Database/Connection.php(779): Illuminate/Database/Connection->runQueryCallback('select * from \"...', Array, Object(Closure))
+#1 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Database/Connection.php(398): Illuminate/Database/Connection->run('select * from \"...', Array, Object(Closure))
+#2 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php(3106): Illuminate/Database/Connection->select('select * from \"...', Array, true)
+#3 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php(3091): Illuminate/Database/Query/Builder->runSelect()
+#4 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php(3676): Illuminate/Database/Query/Builder->Illuminate/Database/Query/{closure}()
+#5 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php(3090): Illuminate/Database/Query/Builder->onceWithColumns(Array, Object(Closure))
+#6 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php(811): Illuminate/Database/Query/Builder->get(Array)
+#7 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php(793): Illuminate/Database/Eloquent/Builder->getModels(Array)
+#8 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Database/Concerns/BuildsQueries.php(343): Illuminate/Database/Eloquent/Builder->get(Array)
+#9 C:/Users/ASUS/.gemini/antigravity/brain/568fc922-42a6-484b-bc36-d5da52700985/scratch/test_gamis_module.php(35): Illuminate/Database/Eloquent/Builder->first()
+#10 {main}
+
+[previous exception] [object] (PDOException(code: 42703): SQLSTATE[42703]: Undefined column: 7 ERROR:  kolom « aktif » tidak ada
+LINE 1: select * from \"tahun_ajaran\" where \"aktif\" = $1 limit 1
+                                           ^ at E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Database/Connection.php:412)
+[stacktrace]
+#0 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Database/Connection.php(412): PDOStatement->execute()
+#1 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Database/Connection.php(812): Illuminate/Database/Connection->Illuminate/Database/{closure}('select * from \"...', Array)
+#2 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Database/Connection.php(779): Illuminate/Database/Connection->runQueryCallback('select * from \"...', Array, Object(Closure))
+#3 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Database/Connection.php(398): Illuminate/Database/Connection->run('select * from \"...', Array, Object(Closure))
+#4 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php(3106): Illuminate/Database/Connection->select('select * from \"...', Array, true)
+#5 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php(3091): Illuminate/Database/Query/Builder->runSelect()
+#6 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php(3676): Illuminate/Database/Query/Builder->Illuminate/Database/Query/{closure}()
+#7 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php(3090): Illuminate/Database/Query/Builder->onceWithColumns(Array, Object(Closure))
+#8 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php(811): Illuminate/Database/Query/Builder->get(Array)
+#9 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php(793): Illuminate/Database/Eloquent/Builder->getModels(Array)
+#10 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Database/Concerns/BuildsQueries.php(343): Illuminate/Database/Eloquent/Builder->get(Array)
+#11 C:/Users/ASUS/.gemini/antigravity/brain/568fc922-42a6-484b-bc36-d5da52700985/scratch/test_gamis_module.php(35): Illuminate/Database/Eloquent/Builder->first()
+#12 {main}
+"} 
+[2026-11-16 20:18:58] local.ERROR: PHP Parse error: Syntax error, unexpected T_NS_SEPARATOR, expecting T_VARIABLE on line 1 {"exception":"[object] (Psy\\Exception\\ParseErrorException(code: 0): PHP Parse error: Syntax error, unexpected T_NS_SEPARATOR, expecting T_VARIABLE on line 1 at E:/PA KU/sikas-sdn-sawahan4/vendor/psy/psysh/src/Exception/ParseErrorException.php:44)
+[stacktrace]
+#0 E:/PA KU/sikas-sdn-sawahan4/vendor/psy/psysh/src/CodeCleaner.php(657): Psy/Exception/ParseErrorException::fromParseError(Object(PhpParser/Error))
+#1 E:/PA KU/sikas-sdn-sawahan4/vendor/psy/psysh/src/CodeCleaner.php(273): Psy/CodeCleaner->parse('<?php echo json...', false)
+#2 E:/PA KU/sikas-sdn-sawahan4/vendor/psy/psysh/src/Shell.php(1399): Psy/CodeCleaner->clean(Array, false)
+#3 E:/PA KU/sikas-sdn-sawahan4/vendor/psy/psysh/src/Shell.php(1506): Psy/Shell->appendCode('echo json_encod...', true, false)
+#4 E:/PA KU/sikas-sdn-sawahan4/vendor/psy/psysh/src/Shell.php(2215): Psy/Shell->setCode('echo json_encod...', true)
+#5 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/tinker/src/Console/TinkerCommand.php(77): Psy/Shell->execute('echo json_encod...')
+#6 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Laravel/Tinker/Console/TinkerCommand->handle()
+#7 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate/Container/BoundMethod::Illuminate/Container/{closure}()
+#8 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(95): Illuminate/Container/Util::unwrapIfClosure(Object(Closure))
+#9 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate/Container/BoundMethod::callBoundMethod(Object(Illuminate/Foundation/Application), Array, Object(Closure))
+#10 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Container/Container.php(696): Illuminate/Container/BoundMethod::call(Object(Illuminate/Foundation/Application), Array, Array, NULL)
+#11 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Console/Command.php(213): Illuminate/Container/Container->call(Array)
+#12 E:/PA KU/sikas-sdn-sawahan4/vendor/symfony/console/Command/Command.php(341): Illuminate/Console/Command->execute(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#13 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Console/Command.php(182): Symfony/Component/Console/Command/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#14 E:/PA KU/sikas-sdn-sawahan4/vendor/symfony/console/Application.php(1117): Illuminate/Console/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#15 E:/PA KU/sikas-sdn-sawahan4/vendor/symfony/console/Application.php(356): Symfony/Component/Console/Application->doRunCommand(Object(Laravel/Tinker/Console/TinkerCommand), Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#16 E:/PA KU/sikas-sdn-sawahan4/vendor/symfony/console/Application.php(195): Symfony/Component/Console/Application->doRun(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#17 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(198): Symfony/Component/Console/Application->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#18 E:/PA KU/sikas-sdn-sawahan4/artisan(19): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#19 E:/PA KU/sikas-sdn-sawahan4/artisan(20): {closure}()
+#20 {main}
+"} 
+[2026-11-16 20:19:23] local.ERROR: The "intl" PHP extension is required to use the [format] method. {"exception":"[object] (RuntimeException(code: 0): The \"intl\" PHP extension is required to use the [format] method. at E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Support/Number.php:385)
+[stacktrace]
+#0 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Support/Number.php(38): Illuminate/Support/Number::ensureIntlExtensionIsInstalled()
+#1 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Support/Number.php(173): Illuminate/Support/Number::format(88, 2, NULL)
+#2 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Database/Console/TableCommand.php(212): Illuminate/Support/Number::fileSize(88, 2)
+#3 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Database/Console/TableCommand.php(180): Illuminate/Database/Console/TableCommand->displayForCli(Array)
+#4 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Database/Console/TableCommand.php(81): Illuminate/Database/Console/TableCommand->display(Array)
+#5 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Illuminate/Database/Console/TableCommand->handle(Object(Illuminate/Database/DatabaseManager))
+#6 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate/Container/BoundMethod::Illuminate/Container/{closure}()
+#7 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(95): Illuminate/Container/Util::unwrapIfClosure(Object(Closure))
+#8 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate/Container/BoundMethod::callBoundMethod(Object(Illuminate/Foundation/Application), Array, Object(Closure))
+#9 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Container/Container.php(696): Illuminate/Container/BoundMethod::call(Object(Illuminate/Foundation/Application), Array, Array, NULL)
+#10 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Console/Command.php(213): Illuminate/Container/Container->call(Array)
+#11 E:/PA KU/sikas-sdn-sawahan4/vendor/symfony/console/Command/Command.php(341): Illuminate/Console/Command->execute(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#12 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Console/Command.php(182): Symfony/Component/Console/Command/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#13 E:/PA KU/sikas-sdn-sawahan4/vendor/symfony/console/Application.php(1117): Illuminate/Console/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#14 E:/PA KU/sikas-sdn-sawahan4/vendor/symfony/console/Application.php(356): Symfony/Component/Console/Application->doRunCommand(Object(Illuminate/Database/Console/TableCommand), Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#15 E:/PA KU/sikas-sdn-sawahan4/vendor/symfony/console/Application.php(195): Symfony/Component/Console/Application->doRun(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#16 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(198): Symfony/Component/Console/Application->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#17 E:/PA KU/sikas-sdn-sawahan4/artisan(19): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#18 E:/PA KU/sikas-sdn-sawahan4/artisan(20): {closure}()
+#19 {main}
+"} 
+[2026-11-16 20:46:59] local.ERROR: Writing to C:/Users/ASUS/AppData/Roaming/PsySH/psysh_history is not allowed. {"exception":"[object] (ErrorException(code: 0): Writing to C:/Users/ASUS/AppData/Roaming/PsySH/psysh_history is not allowed. at E:/PA KU/sikas-sdn-sawahan4/vendor/psy/psysh/src/ConfigPaths.php:480)
+[stacktrace]
+#0 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/HandleExceptions.php(258): Illuminate/Foundation/Bootstrap/HandleExceptions->handleError(1024, 'Writing to C:/U...', 'E://PA KU//sikas-...', 480)
+#1 [internal function]: Illuminate/Foundation/Bootstrap/HandleExceptions->Illuminate/Foundation/Bootstrap/{closure}(1024, 'Writing to C:/U...', 'E://PA KU//sikas-...', 480)
+#2 E:/PA KU/sikas-sdn-sawahan4/vendor/psy/psysh/src/ConfigPaths.php(480): trigger_error('Writing to C:/U...', 1024)
+#3 E:/PA KU/sikas-sdn-sawahan4/vendor/psy/psysh/src/Configuration.php(1068): Psy/ConfigPaths::touchFileWithMkdir('C:/Users/ASUS/A...')
+#4 E:/PA KU/sikas-sdn-sawahan4/vendor/psy/psysh/src/Configuration.php(1106): Psy/Configuration->setHistoryFile('C:/Users/ASUS/A...')
+#5 E:/PA KU/sikas-sdn-sawahan4/vendor/psy/psysh/src/Configuration.php(1285): Psy/Configuration->getHistoryFile()
+#6 E:/PA KU/sikas-sdn-sawahan4/vendor/psy/psysh/src/Shell.php(192): Psy/Configuration->getReadline()
+#7 E:/PA KU/sikas-sdn-sawahan4/vendor/psy/psysh/src/Shell.php(2213): Psy/Shell->boot()
+#8 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/tinker/src/Console/TinkerCommand.php(77): Psy/Shell->execute('echo 'OK';')
+#9 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Laravel/Tinker/Console/TinkerCommand->handle()
+#10 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate/Container/BoundMethod::Illuminate/Container/{closure}()
+#11 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(95): Illuminate/Container/Util::unwrapIfClosure(Object(Closure))
+#12 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate/Container/BoundMethod::callBoundMethod(Object(Illuminate/Foundation/Application), Array, Object(Closure))
+#13 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Container/Container.php(696): Illuminate/Container/BoundMethod::call(Object(Illuminate/Foundation/Application), Array, Array, NULL)
+#14 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Console/Command.php(213): Illuminate/Container/Container->call(Array)
+#15 E:/PA KU/sikas-sdn-sawahan4/vendor/symfony/console/Command/Command.php(341): Illuminate/Console/Command->execute(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#16 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Console/Command.php(182): Symfony/Component/Console/Command/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#17 E:/PA KU/sikas-sdn-sawahan4/vendor/symfony/console/Application.php(1117): Illuminate/Console/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#18 E:/PA KU/sikas-sdn-sawahan4/vendor/symfony/console/Application.php(356): Symfony/Component/Console/Application->doRunCommand(Object(Laravel/Tinker/Console/TinkerCommand), Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#19 E:/PA KU/sikas-sdn-sawahan4/vendor/symfony/console/Application.php(195): Symfony/Component/Console/Application->doRun(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#20 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(198): Symfony/Component/Console/Application->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#21 E:/PA KU/sikas-sdn-sawahan4/artisan(19): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#22 E:/PA KU/sikas-sdn-sawahan4/artisan(20): {closure}()
+#23 {main}
+"} 
+[2026-11-16 20:47:45] local.ERROR: Undefined variable $errors (View: E:\PA KU\sikas-sdn-sawahan4\resources\views\internal\portal-guru\kehadiran.blade.php) {"userId":1,"exception":"[object] (Illuminate\\View\\ViewException(code: 0): Undefined variable $errors (View: E:\\PA KU\\sikas-sdn-sawahan4\\resources\\views\\internal\\portal-guru\\kehadiran.blade.php) at E:/PA KU/sikas-sdn-sawahan4/storage/framework/views/09105b06ac835a59d952d51bb49b57e4.php:9)
+[stacktrace]
+#0 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/View/Engines/PhpEngine.php(60): Illuminate/View/Engines/CompilerEngine->handleViewException(Object(ErrorException), 0)
+#1 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/View/Engines/CompilerEngine.php(75): Illuminate/View/Engines/PhpEngine->evaluatePath('E://PA KU//sikas-...', Array)
+#2 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/View/View.php(209): Illuminate/View/Engines/CompilerEngine->get('E://PA KU//sikas-...', Array)
+#3 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/View/View.php(192): Illuminate/View/View->getContents()
+#4 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/View/View.php(161): Illuminate/View/View->renderContents()
+#5 C:/Users/ASUS/.gemini/antigravity/brain/156e4347-612a-4c5d-902d-2ebdec85383e/scratch/test_calendars.php(27): Illuminate/View/View->render()
+#6 {main}
+
+[previous exception] [object] (ErrorException(code: 0): Undefined variable $errors at E:/PA KU/sikas-sdn-sawahan4/storage/framework/views/09105b06ac835a59d952d51bb49b57e4.php:9)
+[stacktrace]
+#0 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/HandleExceptions.php(258): Illuminate/Foundation/Bootstrap/HandleExceptions->handleError(2, 'Undefined varia...', 'E://PA KU//sikas-...', 9)
+#1 E:/PA KU/sikas-sdn-sawahan4/storage/framework/views/09105b06ac835a59d952d51bb49b57e4.php(9): Illuminate/Foundation/Bootstrap/HandleExceptions->Illuminate/Foundation/Bootstrap/{closure}(2, 'Undefined varia...', 'E://PA KU//sikas-...', 9)
+#2 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Filesystem/Filesystem.php(123): require('E://PA KU//sikas-...')
+#3 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Filesystem/Filesystem.php(124): Illuminate/Filesystem/Filesystem::Illuminate/Filesystem/{closure}()
+#4 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/View/Engines/PhpEngine.php(58): Illuminate/Filesystem/Filesystem->getRequire('E://PA KU//sikas-...', Array)
+#5 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/View/Engines/CompilerEngine.php(75): Illuminate/View/Engines/PhpEngine->evaluatePath('E://PA KU//sikas-...', Array)
+#6 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/View/View.php(209): Illuminate/View/Engines/CompilerEngine->get('E://PA KU//sikas-...', Array)
+#7 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/View/View.php(192): Illuminate/View/View->getContents()
+#8 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/View/View.php(161): Illuminate/View/View->renderContents()
+#9 C:/Users/ASUS/.gemini/antigravity/brain/156e4347-612a-4c5d-902d-2ebdec85383e/scratch/test_calendars.php(27): Illuminate/View/View->render()
+#10 {main}
+>>>>>>> 9239363adfe16a8eeae464fe9639e33e192a9a52
 "} 

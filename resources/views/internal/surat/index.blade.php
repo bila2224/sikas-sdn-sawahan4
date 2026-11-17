@@ -76,9 +76,11 @@
         <!-- Tanggal Rentang -->
         <div class="flex items-center gap-1.5 sm:col-span-2">
           <input type="date" name="tgl_awal" value="{{ request('tgl_awal') }}" 
+                 min="2000-01-01" max="{{ now()->format('Y-m-d') }}"
                  class="flex-1 rounded-xl border-slate-200 text-xs px-3 py-2 text-slate-700 focus:ring-primary focus:border-primary shadow-2xs">
           <span class="text-xs text-slate-400">s/d</span>
           <input type="date" name="tgl_akhir" value="{{ request('tgl_akhir') }}" 
+                 min="2000-01-01" max="{{ now()->format('Y-m-d') }}"
                  class="flex-1 rounded-xl border-slate-200 text-xs px-3 py-2 text-slate-700 focus:ring-primary focus:border-primary shadow-2xs">
           
           <button type="submit" class="px-3.5 py-2 bg-slate-800 text-white rounded-xl text-xs font-bold hover:bg-slate-900 transition-colors shrink-0">
@@ -268,6 +270,7 @@
       <div>
         <label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal Surat *</label>
         <input type="date" name="tgl_surat" required value="{{ date('Y-m-d') }}" 
+               min="2000-01-01" max="{{ now()->format('Y-m-d') }}"
                class="w-full rounded-xl border-slate-200 text-xs px-3 py-2 text-slate-800 focus:ring-primary shadow-2xs">
       </div>
 

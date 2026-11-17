@@ -58,6 +58,7 @@
     <div style="margin-bottom:24px">
       <label style="font-size:12px;font-weight:600;display:block;margin-bottom:6px">Tanggal Surat *</label>
       <input type="date" name="tgl_surat" value="{{ old('tgl_surat', now()->format('Y-m-d')) }}" required
+             min="2000-01-01" max="{{ now()->format('Y-m-d') }}"
              style="width:100%;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:13px">
       @error('tgl_surat') <small style="color:var(--danger)">{{ $message }}</small> @enderror
     </div>

@@ -35,7 +35,7 @@
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
       <div>
         <label style="font-size:12px;font-weight:600;display:block;margin-bottom:6px">Tahun Angkatan (Lulus) *</label>
-        <input type="text" name="angkatan" value="{{ old('angkatan', $alumnus->angkatan ?? date('Y')) }}" required maxlength="4"
+        <input type="number" name="angkatan" value="{{ old('angkatan', $alumnus->angkatan ?? date('Y')) }}" required min="2000" max="{{ date('Y') }}"
                style="width:100%;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-family:inherit;font-size:13px">
         @error('angkatan') <small style="color:var(--danger)">{{ $message }}</small> @enderror
       </div>
