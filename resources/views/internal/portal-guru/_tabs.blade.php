@@ -1,18 +1,20 @@
-<div class="card" style="display:flex;gap:4px;padding:4px;margin-bottom:20px;overflow-x:auto">
+<div class="flex items-center gap-2 p-1.5 bg-white border border-[#b9ddf5]/70 rounded-2xl shadow-xs overflow-x-auto mb-6">
   @php
     $tabs = [
-      ['route' => 'portal.guru.index', 'icon' => '🏠', 'label' => 'Beranda'],
-      ['route' => 'portal.guru.dokumen', 'icon' => '📄', 'label' => 'Dokumen'],
-      ['route' => 'portal.guru.modul-ajar', 'icon' => '📚', 'label' => 'Modul Ajar'],
-      ['route' => 'portal.guru.kehadiran', 'icon' => '📅', 'label' => 'Kehadiran'],
-      ['route' => 'portal.guru.laporan-izin', 'icon' => '📊', 'label' => 'Laporan & Izin'],
+      ['route' => 'portal.guru.index', 'icon' => 'home', 'label' => 'Beranda Guru'],
+      ['route' => 'portal.guru.dokumen', 'icon' => 'description', 'label' => 'Dokumen Kepegawaian'],
+      ['route' => 'portal.guru.modul-ajar', 'icon' => 'menu_book', 'label' => 'Modul Ajar'],
+      ['route' => 'portal.guru.kehadiran', 'icon' => 'event_available', 'label' => 'Kehadiran & Laporan Izin'],
     ];
   @endphp
   @foreach($tabs as $tab)
+    @php 
+      $isActive = request()->routeIs($tab['route']) || ($tab['route'] === 'portal.guru.kehadiran' && request()->routeIs('portal.guru.laporan-izin')); 
+    @endphp
     <a href="{{ route($tab['route']) }}"
-       style="flex-shrink:0;padding:9px 16px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap;
-              {{ request()->routeIs($tab['route']) ? 'background:var(--primary);color:#fff' : 'color:var(--text-main)' }}">
-      {{ $tab['icon'] }} {{ $tab['label'] }}
+       class="flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition-all {{ $isActive ? 'bg-[#0288d1] text-white shadow-sm' : 'text-slate-600 hover:text-[#0288d1] hover:bg-sky-50' }}">
+      <span class="material-symbols-outlined text-lg">{{ $tab['icon'] }}</span>
+      <span>{{ $tab['label'] }}</span>
     </a>
   @endforeach
 </div>

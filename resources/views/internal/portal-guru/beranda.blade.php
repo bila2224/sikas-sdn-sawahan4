@@ -3,117 +3,217 @@
 @section('title', 'Portal Guru')
 
 @section('content')
-@include('internal.portal-guru._tabs')
+<div class="flex flex-col w-full gap-6">
 
-@if(session('success'))
-  <div class="card" style="background:#e8f8f0;border:1px solid #a3d9b8;color:#1a7a4a;padding:14px 18px;font-size:13px">{{ session('success') }}</div>
-@endif
+  @include('internal.portal-guru._tabs')
 
-<div class="page-header">
-  <div class="ph-row">
-    <div>
-      <h1>Selamat {{ now()->hour < 11 ? 'Pagi' : (now()->hour < 15 ? 'Siang' : 'Sore') }}, {{ $guru->nama_lengkap }} 👋</h1>
-      <p>{{ now()->translatedFormat('l, d F Y') }} @if($tahunAjaranAktif) — Tahun Ajaran {{ $tahunAjaranAktif->nama }} Semester {{ $tahunAjaranAktif->semester }} @endif</p>
+  @if(session('success'))
+    <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-semibold flex items-center gap-3">
+      <span class="material-symbols-outlined text-emerald-600">check_circle</span>
+      <div>{{ session('success') }}</div>
     </div>
-  </div>
-</div>
+  @endif
 
-<div class="card" style="background:var(--primary-deep);color:#fff;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
-  <div style="display:flex;align-items:center;gap:14px">
-    <div style="font-size:28px">📍</div>
-    <div>
-      <div style="font-weight:700">Presensi Mandiri Guru (GPS)</div>
-      <span class="pill" style="background:rgba(255,255,255,.15);color:#fff">{{ $absenHariIni ? '✅ Sudah Presensi' : '⚠️ Belum Presensi Hari Ini' }}</span>
-    </div>
-  </div>
-  <a href="{{ route('portal.guru.kehadiran') }}" style="background:#fff;color:var(--primary-deep);border-radius:8px;padding:10px 20px;font-size:13px;font-weight:700;text-decoration:none">📍 Presensi Sekarang</a>
-</div>
-
-{{-- BANNER PRESENSI SISWA KELAS BINAAN --}}
-@if($kelasWali && $statusPresensiSiswaHariIni)
-  <div class="card" style="background:{{ $statusPresensiSiswaHariIni->sudahInput ? '#f0faf4' : '#fff9e6' }};border:1px solid {{ $statusPresensiSiswaHariIni->sudahInput ? '#a3d9b8' : '#f0d078' }};display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-radius:12px">
-    <div style="display:flex;align-items:center;gap:14px">
-      <div style="font-size:28px">🏫</div>
-      <div>
-        <div style="font-weight:800;font-size:14px;color:{{ $statusPresensiSiswaHariIni->sudahInput ? '#1a7a4a' : '#8a6d00' }}">
-          Presensi Siswa Kelas {{ $kelasWali->tingkat }}{{ $kelasWali->rombel }} (Kelas Binaan Anda)
-        </div>
-        <div style="font-size:12px;color:var(--text-muted);margin-top:2px">
-          @if($statusPresensiSiswaHariIni->sudahInput)
-            ✅ Absensi hari ini telah tercatat: 
-            <strong>{{ $statusPresensiSiswaHariIni->hadir }}</strong> Hadir, 
-            <strong>{{ $statusPresensiSiswaHariIni->sakit }}</strong> Sakit, 
-            <strong>{{ $statusPresensiSiswaHariIni->izin }}</strong> Izin, 
-            <strong>{{ $statusPresensiSiswaHariIni->alpa }}</strong> Alpha.
+  <!-- Banner Presensi Mandiri -->
+  <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#0288d1] via-[#0077b6] to-[#01579b] p-6 sm:p-8 text-white shadow-md border border-[#0288d1]/30">
+    <div class="absolute -right-10 -top-10 w-60 h-60 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+    <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div class="flex flex-col gap-2 max-w-2xl">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-white text-[11px] uppercase tracking-wider font-bold">
+            <span class="material-symbols-outlined text-sm">badge</span>
+            Portal Terpadu Guru
+          </span>
+          @if($absenHariIni)
+            <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-500/90 text-white text-[11px] font-bold">
+              <span class="material-symbols-outlined text-sm">done_all</span> Sudah Presensi Hari Ini
+            </span>
           @else
-            ⚠️ <strong>Perhatian:</strong> Kehadiran {{ $statusPresensiSiswaHariIni->totalSiswa }} siswa Kelas {{ $kelasWali->tingkat }}{{ $kelasWali->rombel }} hari ini belum diinput.
+            <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-amber-400 text-slate-900 text-[11px] font-bold">
+              <span class="material-symbols-outlined text-sm">schedule</span> Belum Presensi Hari Ini
+            </span>
           @endif
         </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+          Selamat {{ now()->hour < 11 ? 'Pagi' : (now()->hour < 15 ? 'Siang' : 'Sore') }}, {{ $guru->nama_lengkap }} 👋
+        </h1>
+        <p class="text-xs sm:text-sm text-sky-100">
+          {{ now()->translatedFormat('l, d F Y') }} @if($tahunAjaranAktif) &bull; Tahun Ajaran <strong>{{ $tahunAjaranAktif->nama }} (Semester {{ $tahunAjaranAktif->semester }})</strong> @endif
+        </p>
+      </div>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="{{ route('portal.guru.kehadiran') }}" 
+           class="flex items-center gap-2 px-5 py-3 rounded-2xl bg-white text-[#0288d1] font-bold text-xs sm:text-sm shadow-md hover:bg-sky-50 transition-all hover:scale-[1.02]">
+          <span class="material-symbols-outlined text-lg">location_on</span>
+          <span>{{ $absenHariIni ? 'Buka Kalender Presensi' : 'Presensi Sekarang (GPS)' }}</span>
+        </a>
       </div>
     </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <a href="{{ route('portal.siswa.create', ['kelas_id' => $kelasWali->id]) }}" 
-         style="background:#fff;color:var(--primary);border:1px solid #b9ddf5;border-radius:8px;padding:10px 14px;font-size:12px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px">
-        <span>➕</span> Tambah 1 Siswa
-      </a>
-      <a href="{{ route('portal.siswa.import.form', ['kelas_id' => $kelasWali->id]) }}" 
-         style="background:#fff;color:#0b4d8c;border:1px solid #b9ddf5;border-radius:8px;padding:10px 14px;font-size:12px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px">
-        <span>📥</span> Import 30–40 Siswa (CSV)
-      </a>
-      <a href="{{ route('portal.presensi.index', ['kelas_id' => $kelasWali->id, 'tanggal' => now()->format('Y-m-d')]) }}" 
-         style="background:{{ $statusPresensiSiswaHariIni->sudahInput ? '#1a7a4a' : '#e67e22' }};color:#fff;border-radius:8px;padding:10px 18px;font-size:12px;font-weight:800;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,0.15);display:inline-flex;align-items:center">
-        {{ $statusPresensiSiswaHariIni->sudahInput ? '✏️ Periksa Presensi' : '📝 Absen Siswa Sekarang →' }}
-      </a>
-    </div>
   </div>
-@endif
 
-@php $belumUpload = collect($dokumenWajibStatus)->filter(fn($v) => !$v)->keys(); @endphp
-@if($belumUpload->isNotEmpty())
-  <div class="card" style="background:#fde8e8;border:1px solid #f0b8b8;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
-    <div style="color:#8a1a1a;font-size:13px">
-      ⚠️ Anda belum mengupload <strong>{{ $belumUpload->implode(', ') }}</strong>. Segera lengkapi sebelum batas waktu.
-    </div>
-    <a href="{{ route('portal.guru.dokumen') }}" style="background:var(--primary-deep);color:#fff;border-radius:8px;padding:8px 16px;font-size:12px;font-weight:700;text-decoration:none">Upload Sekarang</a>
-  </div>
-@endif
-
-<div class="stats-grid">
-  <div class="stat-card"><div class="sc-icon" style="background:#e6f1fb">📄</div><div><div class="sc-val">{{ $totalDokumen }}</div><div class="sc-lbl">Dokumen Diupload</div></div></div>
-  <div class="stat-card"><div class="sc-icon" style="background:#fde8e8">⚠️</div><div><div class="sc-val">{{ $belumUpload->count() }}</div><div class="sc-lbl">Belum Diupload</div></div></div>
-  <div class="stat-card"><div class="sc-icon" style="background:#e8f8f0">📚</div><div><div class="sc-val">{{ $totalModulAjar }}</div><div class="sc-lbl">Modul Ajar</div></div></div>
-  <div class="stat-card"><div class="sc-icon" style="background:#e8f8f0">✅</div><div><div class="sc-val">{{ $rekapBulanIni['total'] > 0 ? round($rekapBulanIni['hadir']/$rekapBulanIni['total']*100) : 0 }}%</div><div class="sc-lbl">Kehadiran Bulan Ini</div></div></div>
-</div>
-
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
-  <div class="card">
-    <div class="card-header"><h3>📄 Status Dokumen Wajib</h3><a href="{{ route('portal.guru.dokumen') }}" class="card-link">Upload →</a></div>
-    @foreach($dokumenWajibStatus as $jenis => $sudah)
-      <div style="margin-bottom:12px">
-        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px">
-          <span>{{ $jenis }}</span>
-          <span style="color:{{ $sudah ? '#1a7a4a' : '#8a1a1a' }};font-weight:600">{{ $sudah ? 'Sudah upload ✓' : 'Belum upload' }}</span>
+  <!-- Banner Presensi Kelas Binaan-->
+  @if($kelasWali && $statusPresensiSiswaHariIni)
+    <div class="p-5 rounded-2xl {{ $statusPresensiSiswaHariIni->sudahInput ? 'bg-emerald-50 border-emerald-200' : 'bg-amber-50 border-amber-200' }} border shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-2xl {{ $statusPresensiSiswaHariIni->sudahInput ? 'bg-emerald-500 text-white' : 'bg-amber-500 text-white' }} flex items-center justify-center shrink-0 shadow-xs">
+          <span class="material-symbols-outlined text-2xl">school</span>
         </div>
-        <div style="height:4px;background:#eee;border-radius:2px"><div style="height:4px;width:{{ $sudah ? '100' : '0' }}%;background:#27ae60;border-radius:2px"></div></div>
+        <div>
+          <div class="font-extrabold text-sm {{ $statusPresensiSiswaHariIni->sudahInput ? 'text-emerald-900' : 'text-amber-900' }}">
+            Presensi Siswa Kelas {{ $kelasWali->tingkat }}{{ $kelasWali->rombel }} (Kelas Binaan Anda)
+          </div>
+          <div class="text-xs text-slate-600 mt-0.5">
+            @if($statusPresensiSiswaHariIni->sudahInput)
+              Absensi hari ini tercatat: <strong>{{ $statusPresensiSiswaHariIni->hadir }}</strong> Hadir, <strong>{{ $statusPresensiSiswaHariIni->sakit }}</strong> Sakit, <strong>{{ $statusPresensiSiswaHariIni->izin }}</strong> Izin, <strong>{{ $statusPresensiSiswaHariIni->alpa }}</strong> Alpha.
+            @else
+              Kehadiran {{ $statusPresensiSiswaHariIni->totalSiswa }} siswa Kelas {{ $kelasWali->tingkat }}{{ $kelasWali->rombel }} hari ini belum diinput.
+            @endif
+          </div>
+        </div>
       </div>
-    @endforeach
-  </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="{{ route('portal.presensi.index', ['kelas_id' => $kelasWali->id, 'tanggal' => now()->format('Y-m-d')]) }}" 
+           class="px-4 py-2 rounded-xl {{ $statusPresensiSiswaHariIni->sudahInput ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-amber-500 hover:bg-amber-600' }} text-white font-bold text-xs transition-colors shadow-xs">
+          {{ $statusPresensiSiswaHariIni->sudahInput ? 'Periksa Presensi Siswa' : 'Absen Siswa Sekarang &rarr;' }}
+        </a>
+      </div>
+    </div>
+  @endif
 
-  <div class="card">
-    <div class="card-header"><h3>📅 Rekap Kehadiran</h3></div>
-    <div style="display:flex;gap:10px">
-      <div style="flex:1;background:#e8f8f0;border-radius:8px;padding:14px;text-align:center"><div style="font-size:22px;font-weight:800;color:#1a7a4a">{{ $rekapBulanIni['hadir'] }}</div><small>Hadir</small></div>
-      <div style="flex:1;background:#fef3e2;border-radius:8px;padding:14px;text-align:center"><div style="font-size:22px;font-weight:800;color:#8a5a00">{{ $rekapBulanIni['izin'] }}</div><small>Izin</small></div>
-      <div style="flex:1;background:#fde8e8;border-radius:8px;padding:14px;text-align:center"><div style="font-size:22px;font-weight:800;color:#8a1a1a">{{ $rekapBulanIni['alpa'] }}</div><small>Alpha</small></div>
+  <!-- Alert Dokumen Wajib Belum Diunggah -->
+  @php $belumUpload = collect($dokumenWajibStatus)->filter(fn($v) => !$v)->keys(); @endphp
+  @if($belumUpload->isNotEmpty())
+    <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="material-symbols-outlined text-rose-600 text-xl">warning</span>
+        <span class="text-xs sm:text-sm text-rose-900">
+          Anda belum mengunggah dokumen wajib: <strong class="text-rose-800">{{ $belumUpload->implode(', ') }}</strong>.
+        </span>
+      </div>
+      <a href="{{ route('portal.guru.dokumen') }}" class="px-3.5 py-1.5 rounded-xl bg-rose-600 text-white font-bold text-xs hover:bg-rose-700 transition-colors text-center shrink-0">
+        Unggah Berkas
+      </a>
+    </div>
+  @endif
+
+  <!-- Stat Cards Bento 4 Kolom -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    <div class="p-5 rounded-2xl bg-white border border-[#b9ddf5]/70 shadow-xs flex items-center justify-between hover:shadow-md transition-shadow">
+      <div>
+        <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Dokumen Diunggah</span>
+        <div class="text-2xl sm:text-3xl font-extrabold text-slate-800 mt-1">{{ $totalDokumen }}</div>
+      </div>
+      <div class="w-12 h-12 rounded-2xl bg-sky-50 text-[#0288d1] flex items-center justify-center border border-sky-100">
+        <span class="material-symbols-outlined text-2xl">description</span>
+      </div>
     </div>
 
-    <div class="card-header" style="margin-top:16px"><h3>⚡ Akses Cepat</h3></div>
-    <div style="display:flex;flex-direction:column;gap:8px">
-      <a href="{{ route('portal.guru.kehadiran') }}" style="display:block;background:var(--primary-deep);color:#fff;border-radius:8px;padding:10px;text-align:center;text-decoration:none;font-size:13px;font-weight:600">📍 Presensi Guru (GPS)</a>
-      <a href="{{ route('portal.siswa.import.form') }}" style="display:block;background:#eef4ff;color:#0b4d8c;border:1px solid #b9ddf5;border-radius:8px;padding:10px;text-align:center;text-decoration:none;font-size:13px;font-weight:700">📥 Import 30–40 Siswa (CSV/Excel)</a>
-      <a href="{{ route('portal.siswa.create') }}" style="display:block;background:#f5faff;color:#0288d1;border:1px solid #b9ddf5;border-radius:8px;padding:10px;text-align:center;text-decoration:none;font-size:13px;font-weight:700">➕ Tambah Siswa Baru (Manual 1 Siswa)</a>
-      <a href="{{ route('portal.presensi.index') }}" style="display:block;background:#e8f8f0;color:#1a7a4a;border:1px solid #a3d9b8;border-radius:8px;padding:10px;text-align:center;text-decoration:none;font-size:13px;font-weight:700">📋 Presensi Siswa Harian</a>
+    <div class="p-5 rounded-2xl bg-white border border-[#b9ddf5]/70 shadow-xs flex items-center justify-between hover:shadow-md transition-shadow">
+      <div>
+        <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Belum Diunggah</span>
+        <div class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-1">{{ $belumUpload->count() }}</div>
+      </div>
+      <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center border border-amber-100">
+        <span class="material-symbols-outlined text-2xl">pending_actions</span>
+      </div>
+    </div>
+
+    <div class="p-5 rounded-2xl bg-white border border-[#b9ddf5]/70 shadow-xs flex items-center justify-between hover:shadow-md transition-shadow">
+      <div>
+        <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Modul Ajar</span>
+        <div class="text-2xl sm:text-3xl font-extrabold text-slate-800 mt-1">{{ $totalModulAjar }}</div>
+      </div>
+      <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center border border-indigo-100">
+        <span class="material-symbols-outlined text-2xl">auto_stories</span>
+      </div>
+    </div>
+
+    <div class="p-5 rounded-2xl bg-white border border-[#b9ddf5]/70 shadow-xs flex items-center justify-between hover:shadow-md transition-shadow">
+      <div>
+        <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Kehadiran Bulan Ini</span>
+        <div class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-1">
+          {{ $rekapBulanIni['total'] > 0 ? round($rekapBulanIni['hadir']/$rekapBulanIni['total']*100) : 0 }}%
+        </div>
+      </div>
+      <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-100">
+        <span class="material-symbols-outlined text-2xl">check_circle</span>
+      </div>
     </div>
   </div>
+
+  <!-- Status Dokumen & Rekap Kehadiran -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="p-6 rounded-3xl bg-white border border-[#b9ddf5]/70 shadow-xs flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-slate-100 mb-5">
+          <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+            <span class="material-symbols-outlined text-[#0288d1]">verified</span>
+            Status Dokumen Wajib
+          </h3>
+          <a href="{{ route('portal.guru.dokumen') }}" class="text-xs font-bold text-[#0288d1] hover:underline flex items-center gap-1">
+            <span>Kelola Dokumen</span>
+            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+          </a>
+        </div>
+        <div class="space-y-4">
+          @foreach($dokumenWajibStatus as $jenis => $sudah)
+            <div class="p-3.5 rounded-2xl bg-slate-50/70 border border-slate-200/60">
+              <div class="flex justify-between items-center text-xs font-semibold mb-2">
+                <span class="text-slate-800 font-bold">{{ $jenis }}</span>
+                <span class="inline-flex items-center gap-1 {{ $sudah ? 'text-emerald-700 bg-emerald-100/70' : 'text-amber-800 bg-amber-100/70' }} px-2.5 py-0.5 rounded-full text-[11px] font-bold">
+                  {{ $sudah ? 'Sudah Terunggah ✓' : 'Belum Terunggah' }}
+                </span>
+              </div>
+              <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                <div class="h-full {{ $sudah ? 'bg-emerald-500 w-full' : 'bg-transparent w-0' }} transition-all duration-300"></div>
+              </div>
+            </div>
+          @endforeach
+        </div>
+      </div>
+    </div>
+
+    <div class="p-6 rounded-3xl bg-white border border-[#b9ddf5]/70 shadow-xs flex flex-col justify-between gap-6">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-slate-100 mb-5">
+          <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+            <span class="material-symbols-outlined text-[#0288d1]">analytics</span>
+            Rekap Kehadiran Bulan Ini
+          </h3>
+          <a href="{{ route('portal.guru.kehadiran') }}" class="text-xs font-bold text-[#0288d1] hover:underline flex items-center gap-1">
+            <span>Buka Kalender</span>
+            <span class="material-symbols-outlined text-sm">calendar_month</span>
+          </a>
+        </div>
+        <div class="grid grid-cols-3 gap-3 mb-6">
+          <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-100 text-center">
+            <div class="text-2xl font-extrabold text-emerald-700">{{ $rekapBulanIni['hadir'] }}</div>
+            <div class="text-xs font-bold text-emerald-600 mt-0.5">Hadir</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-100 text-center">
+            <div class="text-2xl font-extrabold text-amber-700">{{ $rekapBulanIni['izin'] }}</div>
+            <div class="text-xs font-bold text-amber-600 mt-0.5">Izin/Sakit</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-100 text-center">
+            <div class="text-2xl font-extrabold text-rose-700">{{ $rekapBulanIni['alpa'] }}</div>
+            <div class="text-xs font-bold text-rose-600 mt-0.5">Alpha</div>
+          </div>
+        </div>
+        <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">Akses Cepat Pengajar</h4>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <a href="{{ route('portal.guru.kehadiran') }}" class="flex items-center gap-3 p-3 rounded-xl bg-sky-50 text-[#0288d1] font-bold text-xs hover:bg-sky-100 transition-colors border border-sky-100">
+            <span class="material-symbols-outlined text-lg">my_location</span>
+            <span>Presensi GPS Mandiri</span>
+          </a>
+          <a href="{{ route('portal.guru.modul-ajar') }}" class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 text-slate-700 font-bold text-xs hover:bg-slate-100 transition-colors border border-slate-200">
+            <span class="material-symbols-outlined text-lg">upload_file</span>
+            <span>Unggah Modul Ajar</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
 </div>
 @endsection

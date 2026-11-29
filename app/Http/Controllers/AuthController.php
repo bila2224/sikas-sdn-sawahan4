@@ -108,11 +108,6 @@ class AuthController extends Controller
         $user->refresh();
     }
 
-    /**
-     * Arahkan pengguna ke tampilan portal internal sesuai perannya.
-     * Ketiganya memakai dashboard yang sama; konten & menu sidebar
-     * menyesuaikan otomatis berdasarkan role (lihat layouts/internal.blade.php).
-     */
     private function tujuanSesuaiPeran($user): string
     {
         return match ($user->role->nama_role) {

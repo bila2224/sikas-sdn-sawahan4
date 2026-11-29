@@ -137,9 +137,7 @@ class PortalGuruController extends Controller
     }
 
     /**
-     * TAB "Kehadiran" — presensi GPS pribadi + kalender rekap bulan ini
-     * (absen sendiri submit ke PresensiGuruController::absen, lapor tidak masuk
-     * ke IzinGuruController::store dengan tanggal mulai = selesai = hari ini).
+     * TAB "Kehadiran"
      */
     public function kehadiran(Request $request)
     {
@@ -170,6 +168,31 @@ class PortalGuruController extends Controller
         $kehadiranBulan = KehadiranGuru::where('guru_id', $guru->id)
             ->whereYear('tanggal', $tahun)->whereMonth('tanggal', $bulan)->get()->keyBy(fn ($k) => $k->tanggal->format('Y-m-d'));
 
+        $tanggalLaporan = $request->filled('tanggal') ? \Illuminate\Support\Carbon::parse($request->tanggal) : now();
+        $kehadiranHariIni = null;
+        $rekapGuru = null;
+        $izinPending = collect();
+        $izinSaya = collect();
+        
+        if($isAdminOrKepsek){
+            $kehadiranHariIni = KehadiranGuru::where('tanggal', $tanggalLaporan -> toDateString())->get()->keyBy('guru_id');
+            $kehadiranBulanAll = KehadiranGuru::whereYear('tanggal', $tahun)->whereMonth('tanggal', $bulan)->get()->groupBy('guru_id');
+            $rekapGuru = $daftarGuru->map(function($g) use ($kehadiranBulanAll){
+                $data = $kehadiranBulanAll->get($g->id, collect());
+                $totalHari = $data->count();
+                return (object) [
+                    'guru' => $g,
+                    'hadir' => $data->where('status', 'Hadir')->count(),
+                    'izin' => $data->where('status', 'izin')->count(),
+                    'alpa' => $data->where('status', 'Alpa')->count(),
+                    'persen' => $totalHari > 0 ? round($data->where('status', 'Hadir')->count() / $totalHari * 100) : 0,
+                ];
+            });
+            $izinPending = IzinGuru::with('guru')->where('status_approval', 'menunggu')->latest()->get();
+        } else {
+            $izinSaya = IzinGuru::where('guru_id', $guru->id)->latest()->get();
+        }
+
         return view('internal.portal-guru.kehadiran', [
             'guru'             => $guru,
             'daftarGuru'       => $daftarGuru,
@@ -185,16 +208,22 @@ class PortalGuruController extends Controller
                 'sakit' => $kehadiranBulan->where('status', 'Sakit')->count(),
                 'alpa'  => $kehadiranBulan->where('status', 'Alpa')->count(),
             ],
+            // Variable Laporan & Izin
+            'bisaApprove' => $isAdminOrKepsek,
+            'tanggal' => $tanggalLaporan,
+            'kehadiranHariIni' => $kehadiranHariIni,
+            'rekapGuru' => $rekapGuru,
+            'izinPending' => $izinPending,
+            'izinSaya' => $izinSaya,
         ]);
     }
 
     /**
-     * TAB "Laporan & Izin" — kalau Admin/Kepala Sekolah: monitoring semua guru +
-     * approve/tolak izin. Kalau Guru Biasa/Sarpras: cuma lihat riwayat izin sendiri.
+     * TAB "Laporan & Izin"
      */
     public function laporanIzin(Request $request)
     {
-        $user = auth()->user();
+        /** $user = auth()->user();
         $bisaApprove = in_array($user->role->nama_role, ['Admin', 'Kepala Sekolah']);
         $tanggal = $request->filled('tanggal') ? Carbon::parse($request->tanggal) : now();
 
@@ -238,6 +267,9 @@ class PortalGuruController extends Controller
             'bisaApprove' => false,
             'izinSaya'    => IzinGuru::where('guru_id', $guru->id)->latest()->get(),
         ]);
+        */
+
+        return redirect()->route('portal.guru.kehadiran');
     }
 
     /**

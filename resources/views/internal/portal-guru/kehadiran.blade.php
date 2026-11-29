@@ -1,51 +1,60 @@
 @extends('layouts.internal')
 
-@section('title', 'Kehadiran Saya')
+@section('title', 'Kehadiran & Laporan Izin Guru')
 
 @section('content')
-@include('internal.portal-guru._tabs')
+<div class="flex flex-col w-full gap-6">
 
-@if(session('success'))
-  <div class="card" style="background:#e8f8f0;border:1px solid #a3d9b8;color:#1a7a4a;padding:14px 18px;font-size:13px;border-radius:10px;margin-bottom:14px">{{ session('success') }}</div>
-@endif
-@if(isset($errors) && $errors->any())
-  <div class="card" style="background:#fde8e8;border:1px solid #f0b8b8;color:#8a1a1a;padding:14px 18px;font-size:13px;border-radius:10px;margin-bottom:14px">{{ $errors->first() }}</div>
-@endif
+  @include('internal.portal-guru._tabs')
 
-@php
-  $currCarbon = \Carbon\Carbon::createFromDate($tahun, $bulan, 1);
-  $prevCarbon = $currCarbon->copy()->subMonth();
-  $nextCarbon = $currCarbon->copy()->addMonth();
-  $tahunSekarang = now()->year;
-  $tglHariIniStr = now()->format('Y-m-d');
-  $tglAwalBulan = $currCarbon->copy()->startOfMonth();
-  $offset = $tglAwalBulan->dayOfWeekIso - 1; // Senin = 0
-  $jumlahHari = $currCarbon->daysInMonth;
-  $warnaStatus = [
-      'Hadir' => '#e8f8f0',
-      'Izin'  => '#fef3e2',
-      'Sakit' => '#e6f1fb',
-      'Alpa'  => '#fde8e8',
-  ];
-@endphp
+  @if(session('success'))
+    <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-semibold flex items-center gap-3">
+      <span class="material-symbols-outlined text-emerald-600">check_circle</span>
+      <div>{{ session('success') }}</div>
+    </div>
+  @endif
+  @if(isset($errors) && $errors->any())
+    <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-sm font-semibold flex items-center gap-3">
+      <span class="material-symbols-outlined text-rose-600">error</span>
+      <div>{{ $errors->first() }}</div>
+    </div>
+  @endif
 
-<div class="page-header" style="margin-bottom:16px">
-  <div class="ph-row" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+  @php
+    $currCarbon = \Carbon\Carbon::createFromDate($tahun, $bulan, 1);
+    $prevCarbon = $currCarbon->copy()->subMonth();
+    $nextCarbon = $currCarbon->copy()->addMonth();
+    $tahunSekarang = now()->year;
+    $tglHariIniStr = now()->format('Y-m-d');
+    $tglAwalBulan = $currCarbon->copy()->startOfMonth();
+    $offset = $tglAwalBulan->dayOfWeekIso - 1; // Senin = 0
+    $jumlahHari = $currCarbon->daysInMonth;
+    $warnaStatus = [
+        'Hadir' => '#e8f8f0',
+        'Izin'  => '#fef3e2',
+        'Sakit' => '#e6f1fb',
+        'Alpa'  => '#fde8e8',
+    ];
+  @endphp
+
+  <!-- Header & Pemilihan Guru (Bagi Admin/Kepsek) -->
+  <div class="p-6 rounded-3xl bg-white border border-[#b9ddf5]/70 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
     <div>
-      <h1 style="display:flex;align-items:center;gap:8px">
-        <span>📅</span> Kehadiran Guru & Kalender Rekap
+      <h1 class="text-xl sm:text-2xl font-extrabold text-slate-800 flex items-center gap-2">
+        <span class="material-symbols-outlined text-[#0288d1]">calendar_month</span>
+        Kehadiran Guru & Kalender Rekap
       </h1>
-      <p style="margin:2px 0 0">
+      <p class="text-xs sm:text-sm text-slate-500 mt-1">
         {{ $guru->nama_lengkap }} ({{ $guru->jabatan }}) &bull; Rekap bulan <strong>{{ $currCarbon->translatedFormat('F Y') }}</strong> (Aktif 2000 &mdash; {{ $tahunSekarang }})
       </p>
     </div>
 
     @if($isAdminOrKepsek && $daftarGuru->count() > 1)
-      <form method="GET" action="{{ route('portal.guru.kehadiran') }}" style="display:flex;align-items:center;gap:8px">
+      <form method="GET" action="{{ route('portal.guru.kehadiran') }}" class="flex items-center gap-2 shrink-0">
         <input type="hidden" name="bulan" value="{{ $bulan }}">
         <input type="hidden" name="tahun" value="{{ $tahun }}">
-        <label style="font-size:12px;font-weight:700;color:var(--text-muted)">Pilih Guru:</label>
-        <select name="guru_id" onchange="this.form.submit()" style="border:1px solid var(--border);border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600;background:#fff">
+        <label class="text-xs font-bold text-slate-600 whitespace-nowrap">Pilih Guru:</label>
+        <select name="guru_id" onchange="this.form.submit()" class="text-xs font-semibold px-3 py-2 rounded-xl border border-slate-200 bg-white">
           @foreach($daftarGuru as $g)
             <option value="{{ $g->id }}" {{ $guru->id == $g->id ? 'selected' : '' }}>{{ $g->nama_lengkap }}</option>
           @endforeach
@@ -53,344 +62,459 @@
       </form>
     @endif
   </div>
-</div>
 
-<div style="display:grid;grid-template-columns:1.05fr 1.35fr;gap:18px;align-items:start">
-  
-  {{-- ==================== KOLOM KIRI: PRESENSI HARI INI & FORM EDIT TANGGAL ==================== --}}
-  <div style="display:flex;flex-direction:column;gap:16px">
+  <!-- ==================== BAGIAN ATAS: GRID KONTROL & KALENDER KOMPAK ==================== -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
     
-    {{-- KOTAK GPS PRESENSI MANDIRI (HARI INI) --}}
-    <div class="card" style="border-radius:12px">
-      @if($absenHariIni)
-        <div style="text-align:center;padding:12px">
-          <div style="font-size:30px;margin-bottom:6px">✅</div>
-          <div style="font-weight:800;font-size:14px;color:var(--text-main)">Tercatat Hadir Hari Ini</div>
-          <small style="color:var(--text-muted)">
-            Status: <strong>{{ $absenHariIni->status }}</strong> &bull; Jam: {{ $absenHariIni->jam_masuk ? \Carbon\Carbon::parse($absenHariIni->jam_masuk)->format('H:i') : '-' }} &bull; {{ $absenHariIni->jarak_meter !== null ? $absenHariIni->jarak_meter.'m dari sekolah' : 'GPS valid' }}
-          </small>
-        </div>
-      @else
-        <div style="text-align:center;padding:10px">
-          <button id="btnAbsen" onclick="mulaiAbsen()" 
-                  style="background:var(--primary-deep);color:#fff;border:none;border-radius:8px;padding:11px 24px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:0 2px 6px rgba(2,136,209,0.3)">
-            <span>📍</span> Presensi Sekarang (GPS Hari Ini)
-          </button>
-          <div id="statusAbsen" style="margin-top:8px;font-size:12px"></div>
-        </div>
-      @endif
-    </div>
-
-    {{-- KOTAK EDIT / LAPOR KEHADIRAN BERDASARKAN TANGGAL DIPILIH DI KALENDER --}}
-    <div class="card" style="border-radius:12px">
-      <div style="background:#f0f7ff;border:1px solid #cce3ff;border-radius:10px;padding:12px 14px;margin-bottom:16px">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
-          <span style="font-size:11px;font-weight:800;color:#0b4d8c;text-transform:uppercase;letter-spacing:0.5px">📅 Tanggal Kalender Dipilih</span>
-          <span id="badgeStatusTerpilih" class="pill" style="font-size:11px;background:#f1f1f1;color:var(--text-muted)">
-            {{ $absenHariIni ? $absenHariIni->status : 'Belum Ada Presensi' }}
-          </span>
-        </div>
-        <div id="lblTanggalTerpilihText" style="font-size:15px;font-weight:800;color:var(--text-main);margin-bottom:4px">
-          {{ now()->translatedFormat('l, d F Y') }}
-        </div>
-        <div id="infoStatusTerpilih" style="font-size:11px;color:var(--text-muted)">
-          @if($absenHariIni)
-            <strong>Tercatat:</strong> {{ $absenHariIni->status }} ({{ $absenHariIni->jam_masuk ? \Carbon\Carbon::parse($absenHariIni->jam_masuk)->format('H:i') : '-' }}). Klik tanggal lain di kalender (tahun 2000 s/d sekarang) untuk melihat atau mengedit.
-          @else
-            Belum ada catatan presensi pada tanggal ini. Klik tanggal mana pun di kalender sebelah kanan untuk memilih & mengedit.
-          @endif
-        </div>
+    <!-- KOLOM KIRI (5 Kolom): Presensi GPS & Form Tanggal Terpilih -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+      
+      <!-- Presensi Mandiri GPS Hari Ini -->
+      <div class="p-6 rounded-3xl bg-white border border-[#b9ddf5]/70 shadow-xs">
+        @if($absenHariIni)
+          <div class="text-center p-3 flex flex-col items-center gap-1.5">
+            <div class="w-10 h-10 rounded-full bg-emerald-500 text-white flex items-center justify-center">
+              <span class="material-symbols-outlined text-xl">done</span>
+            </div>
+            <div class="font-extrabold text-sm text-slate-800">Tercatat Hadir Hari Ini</div>
+            <div class="text-xs text-slate-500">
+              Jam: <strong>{{ $absenHariIni->jam_masuk ? \Carbon\Carbon::parse($absenHariIni->jam_masuk)->format('H:i') : '-' }} WIB</strong> &bull; {{ $absenHariIni->jarak_meter !== null ? $absenHariIni->jarak_meter.'m dari sekolah' : 'GPS valid' }}
+            </div>
+          </div>
+        @else
+          <div class="text-center">
+            <button id="btnAbsen" onclick="mulaiAbsen()" 
+                    class="w-full py-3 px-4 rounded-2xl bg-[#16a34a] hover:bg-[#2e7d32] active:scale-[0.98] text-white font-bold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer">
+              <span class="material-symbols-outlined text-lg">location_on</span>
+              <span>Presensi Sekarang (GPS Hari Ini)</span>
+            </button>
+            <div id="statusAbsen" class="mt-2 text-xs font-semibold"></div>
+          </div>
+        @endif
       </div>
 
-      {{-- JIKA ADMIN / KEPALA SEKOLAH: FORM KONTROL PRESENSI CEPAT (SET STATUS MANUAL) --}}
-      @if($isAdminOrKepsek)
-        <div style="border-bottom:1px dashed #d0d7de;padding-bottom:16px;margin-bottom:16px">
-          <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px">
-            <span style="font-size:14px">⚡</span>
-            <h4 style="margin:0;font-size:13px;font-weight:800;color:var(--primary-deep)">Edit Status Langsung (Akses Admin)</h4>
+      <!-- Detail Tanggal Kalender Dipilih & Form Izin / Edit -->
+      <div class="p-6 rounded-3xl bg-white border border-[#b9ddf5]/70 shadow-xs">
+        <div class="p-3.5 rounded-2xl bg-sky-50/70 border border-sky-100 mb-4">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-[10px] font-bold text-[#0288d1] uppercase tracking-wider">Tanggal Kalender Dipilih</span>
+            <span id="badgeStatusTerpilih" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white text-slate-600 border border-slate-200">
+              {{ $absenHariIni ? $absenHariIni->status : 'Belum Ada Presensi' }}
+            </span>
           </div>
-          <p style="font-size:11px;color:var(--text-muted);margin:0 0 10px">
-            Ubah status kehadiran guru ini untuk tanggal terpilih secara langsung (tersimpan di rekap).
-          </p>
+          <div id="lblTanggalTerpilihText" class="text-sm font-extrabold text-slate-800">
+            {{ now()->translatedFormat('l, d F Y') }}
+          </div>
+          <div id="infoStatusTerpilih" class="text-[11px] text-slate-500 mt-1">
+            Klik tanggal di kalender kanan untuk memilih & mengedit.
+          </div>
+        </div>
 
-          <form method="POST" action="{{ route('portal.presensi-guru.manual') }}" style="display:flex;flex-direction:column;gap:10px">
+        {{-- Form Edit Status Langsung (Akses Admin / Kepsek) --}}
+        @if($isAdminOrKepsek)
+          <div class="pb-4 mb-4 border-b border-dashed border-slate-200">
+            <div class="text-xs font-bold text-[#0288d1] mb-2 flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-sm">bolt</span>
+              <span>Edit Status Langsung (Akses Admin)</span>
+            </div>
+            <form method="POST" action="{{ route('portal.presensi-guru.manual') }}" class="space-y-2.5">
+              @csrf
+              <input type="hidden" name="guru_id" value="{{ $guru->id }}">
+              <input type="hidden" name="tanggal" id="inputTglAdmin" value="{{ now()->format('Y-m-d') }}">
+
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Status</label>
+                  <select name="status" id="selAdminStatus" class="w-full text-xs font-bold px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white">
+                    <option value="Hadir">Hadir</option>
+                    <option value="Izin">Izin</option>
+                    <option value="Sakit">Sakit</option>
+                    <option value="Alpa">Alpa</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Catatan</label>
+                  <input type="text" name="keterangan" id="inputAdminKet" placeholder="Catatan..." class="w-full text-xs px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white">
+                </div>
+              </div>
+              <button type="submit" class="w-full py-2 rounded-xl bg-[#0288d1] hover:bg-[#0077b6] text-white font-bold text-xs shadow-xs transition-colors">
+                Simpan Perubahan Presensi (Admin)
+              </button>
+            </form>
+          </div>
+        @endif
+
+        {{-- Form Permohonan Izin --}}
+        <div>
+          <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2.5">Form Izin / Lapor Ketidakhadiran</h4>
+          <form method="POST" action="{{ route('portal.izin-guru.store') }}" enctype="multipart/form-data" class="space-y-2.5">
             @csrf
-            <input type="hidden" name="guru_id" value="{{ $guru->id }}">
-            <input type="hidden" name="tanggal" id="inputTglAdmin" value="{{ now()->format('Y-m-d') }}">
-
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <input type="hidden" name="dari_kehadiran" value="1">
+            <div class="grid grid-cols-2 gap-2">
               <div>
-                <label style="font-size:11px;font-weight:700;display:block;margin-bottom:4px">Status Kehadiran</label>
-                <select name="status" id="selAdminStatus" style="width:100%;border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:12px;font-weight:600">
-                  <option value="Hadir">Hadir</option>
-                  <option value="Izin">Izin</option>
-                  <option value="Sakit">Sakit</option>
-                  <option value="Alpa">Alpa</option>
-                </select>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Mulai *</label>
+                <input type="date" name="tgl_mulai" id="inputTglMulai" value="{{ now()->format('Y-m-d') }}" min="2000-01-01" max="{{ now()->format('Y-m-d') }}" required onchange="syncTanggalManual(this.value)" class="w-full text-xs font-bold px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white">
               </div>
               <div>
-                <label style="font-size:11px;font-weight:700;display:block;margin-bottom:4px">Keterangan (Opsional)</label>
-                <input type="text" name="keterangan" id="inputAdminKet" placeholder="Catatan admin..."
-                       style="width:100%;border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:12px">
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Selesai *</label>
+                <input type="date" name="tgl_selesai" id="inputTglSelesai" value="{{ now()->format('Y-m-d') }}" min="2000-01-01" max="{{ now()->format('Y-m-d') }}" required class="w-full text-xs font-bold px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white">
               </div>
             </div>
-
-            <button type="submit" style="background:#0288d1;color:#fff;border:none;border-radius:8px;padding:9px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px">
-              <span>💾</span> Simpan Perubahan Presensi (Admin)
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Alasan *</label>
+              <select name="jenis_izin" id="inputJenisIzin" required class="w-full text-xs font-bold px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white">
+                <option value="Sakit">Sakit</option>
+                <option value="Izin Pribadi">Izin Pribadi</option>
+                <option value="Cuti">Cuti</option>
+                <option value="Dinas Luar">Dinas Luar</option>
+                <option value="Lainnya">Lainnya</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Keterangan *</label>
+              <textarea name="alasan" id="inputAlasan" rows="2" required placeholder="Tuliskan alasan lengkap..." class="w-full text-xs px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white"></textarea>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Lampiran (Opsional)</label>
+              <input type="file" name="file_pendukung" id="fileIzinHariIni" accept=".pdf,.jpg,.jpeg,.png" class="w-full text-xs text-slate-500 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-sky-50 file:text-[#0288d1]">
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs shadow-xs transition-colors">
+              Kirim Permohonan / Laporan
             </button>
           </form>
         </div>
-      @endif
 
-      {{-- FORM PERMOHONAN / PENGURUSAN IZIN (GURU & ADMIN BISA AKSES) --}}
-      <div>
-        <div class="card-header" style="padding:0 0 10px;margin-bottom:12px;border-bottom:1px solid var(--border)">
-          <h3 style="font-size:14px;font-weight:800;margin:0">🚫 Form Izin / Lapor Ketidakhadiran</h3>
+      </div>
+
+    </div>
+
+    <!-- KOLOM KANAN (7 Kolom): KALENDER TERKONTROL (TIDAK RAKSASA) -->
+    <div class="lg:col-span-7 p-6 rounded-3xl bg-white border border-[#b9ddf5]/70 shadow-xs">
+      
+      <!-- Navigasi Bulan & Tahun -->
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-3 gap-2 flex-wrap">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-800 flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[#0288d1] text-lg">event</span>
+            <span>{{ $currCarbon->translatedFormat('F Y') }}</span>
+          </h3>
+          <p class="text-[11px] text-slate-400">Klik tanggal untuk memilih & mengedit di sebelah kiri.</p>
         </div>
 
-        <form method="POST" action="{{ route('portal.izin-guru.store') }}" enctype="multipart/form-data">
-          @csrf
-          <input type="hidden" name="dari_kehadiran" value="1">
-          
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
-            <div>
-              <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px">Tanggal Mulai *</label>
-              <input type="date" name="tgl_mulai" id="inputTglMulai" value="{{ now()->format('Y-m-d') }}" 
-                     min="2000-01-01" max="{{ now()->format('Y-m-d') }}" required 
-                     onchange="syncTanggalManual(this.value)"
-                     style="width:100%;border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:12px;font-weight:600">
-            </div>
-            <div>
-              <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px">Tanggal Selesai *</label>
-              <input type="date" name="tgl_selesai" id="inputTglSelesai" value="{{ now()->format('Y-m-d') }}" 
-                     min="2000-01-01" max="{{ now()->format('Y-m-d') }}" required
-                     style="width:100%;border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:12px;font-weight:600">
-            </div>
-          </div>
+        <form method="GET" action="{{ route('portal.guru.kehadiran') }}" id="formFilterBulanTahun" class="flex items-center gap-1.5">
+          @if($isAdminOrKepsek && $guru)
+            <input type="hidden" name="guru_id" value="{{ $guru->id }}">
+          @endif
 
-          <div style="margin-bottom:12px">
-            <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px">Jenis Alasan *</label>
-            <select name="jenis_izin" id="inputJenisIzin" required style="width:100%;border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:12px">
-              <option value="Sakit">Sakit</option>
-              <option value="Izin Pribadi">Izin Pribadi</option>
-              <option value="Cuti">Cuti</option>
-              <option value="Dinas Luar">Dinas Luar</option>
-              <option value="Lainnya">Lainnya</option>
-            </select>
-          </div>
+          @if($prevCarbon->year >= 2000)
+            <a href="{{ route('portal.guru.kehadiran', array_merge(request()->query(), ['bulan' => $prevCarbon->month, 'tahun' => $prevCarbon->year])) }}" 
+               class="w-7 h-7 rounded-lg border border-slate-200 bg-white flex items-center justify-center text-xs font-bold text-slate-600 hover:bg-slate-50">◀</a>
+          @else
+            <span class="w-7 h-7 rounded-lg border border-slate-100 bg-slate-50 flex items-center justify-center text-xs text-slate-300">◀</span>
+          @endif
 
-          <div style="margin-bottom:12px">
-            <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px">Keterangan / Alasan Lengkap *</label>
-            <textarea name="alasan" id="inputAlasan" rows="2" required placeholder="Tuliskan alasan / keterangan lengkap..." 
-                      style="width:100%;border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-family:inherit;font-size:12px"></textarea>
-          </div>
+          <select name="bulan" onchange="document.getElementById('formFilterBulanTahun').submit()" class="text-xs font-bold px-2 py-1 rounded-xl border border-slate-200 bg-white">
+            @foreach(['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'] as $idx => $namaBln)
+              <option value="{{ $idx + 1 }}" {{ $bulan == ($idx + 1) ? 'selected' : '' }}>{{ $namaBln }}</option>
+            @endforeach
+          </select>
 
-          <label for="fileIzinHariIni" style="display:block;border:2px dashed var(--border);border-radius:8px;padding:12px;text-align:center;cursor:pointer;margin-bottom:14px;background:#fafbfc">
-            <div style="font-size:12px;font-weight:600">📎 Upload Surat / Bukti (Opsional)</div>
-            <small style="color:var(--text-muted)">PDF, JPG, PNG &mdash; Maks. 3MB</small>
-          </label>
-          <input type="file" name="file_pendukung" id="fileIzinHariIni" accept=".pdf,.jpg,.jpeg,.png" style="display:none">
+          <select name="tahun" onchange="document.getElementById('formFilterBulanTahun').submit()" class="text-xs font-bold px-2 py-1 rounded-xl border border-slate-200 bg-white">
+            @for($th = $tahunSekarang; $th >= 2000; $th--)
+              <option value="{{ $th }}" {{ $tahun == $th ? 'selected' : '' }}>{{ $th }}</option>
+            @endfor
+          </select>
 
-          <button type="submit" style="width:100%;background:#27ae60;color:#fff;border:none;border-radius:8px;padding:10px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px">
-            <span>✅</span> Kirim Permohonan / Laporan
-          </button>
+          @if($nextCarbon->startOfMonth()->lte(now()->endOfMonth()))
+            <a href="{{ route('portal.guru.kehadiran', array_merge(request()->query(), ['bulan' => $nextCarbon->month, 'tahun' => $nextCarbon->year])) }}" 
+               class="w-7 h-7 rounded-lg border border-slate-200 bg-white flex items-center justify-center text-xs font-bold text-slate-600 hover:bg-slate-50">▶</a>
+          @else
+            <span class="w-7 h-7 rounded-lg border border-slate-100 bg-slate-50 flex items-center justify-center text-xs text-slate-300">▶</span>
+          @endif
         </form>
+      </div>
+
+      <!-- Chip Angka Rekap -->
+      <div class="grid grid-cols-4 gap-2 mb-3">
+        <div class="p-2 rounded-xl bg-emerald-50 text-center border border-emerald-100">
+          <div class="text-base font-extrabold text-emerald-700 leading-tight">{{ $rekap['hadir'] }}</div>
+          <div class="text-[10px] font-bold text-emerald-600">Hadir</div>
+        </div>
+        <div class="p-2 rounded-xl bg-amber-50 text-center border border-amber-100">
+          <div class="text-base font-extrabold text-amber-700 leading-tight">{{ $rekap['izin'] }}</div>
+          <div class="text-[10px] font-bold text-amber-600">Izin</div>
+        </div>
+        <div class="p-2 rounded-xl bg-sky-50 text-center border border-sky-100">
+          <div class="text-base font-extrabold text-[#0288d1] leading-tight">{{ $rekap['sakit'] }}</div>
+          <div class="text-[10px] font-bold text-sky-600">Sakit</div>
+        </div>
+        <div class="p-2 rounded-xl bg-rose-50 text-center border border-rose-100">
+          <div class="text-base font-extrabold text-rose-700 leading-tight">{{ $rekap['alpa'] }}</div>
+          <div class="text-[10px] font-bold text-rose-600">Alpha</div>
+        </div>
+      </div>
+
+      <!-- KONTROL UKURAN KALENDER (Dibatasi max-w-lg agar tidak melar) -->
+      <div class="max-w-md mx-auto">
+        <!-- Header Hari -->
+        <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-slate-400 mb-1 uppercase">
+          <div>Sen</div><div>Sel</div><div>Rab</div><div>Kam</div><div>Jum</div><div class="text-rose-400">Sab</div><div class="text-rose-500">Min</div>
+        </div>
+
+        <!-- Sel Hari Kalender (Tinggi Dipatok h-9 sampai h-10 agar proporsional) -->
+        <div class="grid grid-cols-7 gap-1" id="gridKalender">
+          @for($i = 0; $i < $offset; $i++)
+            <div class="h-9 rounded-xl bg-slate-50/40"></div>
+          @endfor
+
+          @for($tgl = 1; $tgl <= $jumlahHari; $tgl++)
+            @php
+              $tglStr = sprintf('%04d-%02d-%02d', $tahun, $bulan, $tgl);
+              $data = $kehadiranBulan->get($tglStr);
+              $isToday = $tglStr === $tglHariIniStr;
+              $st = $data ? $data->status : '';
+              $ket = $data ? ($data->keterangan ?? '') : '';
+              $jam = ($data && $data->jam_masuk) ? \Carbon\Carbon::parse($data->jam_masuk)->format('H:i') : '';
+            @endphp
+
+            <div class="cal-day-cell h-9 sm:h-10 rounded-xl flex flex-col items-center justify-center font-bold text-xs relative cursor-pointer select-none transition-all border
+              {{ $isToday ? 'border-[#0288d1] bg-sky-50 text-[#0288d1] font-black' : 'border-slate-100' }}
+              {{ $st === 'Hadir' ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : '' }}
+              {{ $st === 'Izin' ? 'bg-amber-50 text-amber-800 border-amber-200' : '' }}
+              {{ $st === 'Sakit' ? 'bg-sky-50 text-sky-800 border-sky-200' : '' }}
+              {{ $st === 'Alpa' ? 'bg-rose-50 text-rose-800 border-rose-200' : '' }}
+              {{ !$st && !$isToday ? 'bg-slate-50/80 text-slate-700' : '' }}"
+              id="cal-day-{{ $tglStr }}" 
+              data-tgl="{{ $tglStr }}"
+              data-status="{{ $st }}"
+              data-keterangan="{{ $ket }}"
+              data-jam="{{ $jam }}"
+              onclick="pilihTanggal('{{ $tglStr }}', '{{ $st }}', '{{ addslashes($ket) }}', '{{ $jam }}')"
+              title="{{ $tglStr }}: {{ $st ?: 'Belum ada presensi' }}">
+              
+              <span class="leading-none text-[11px] sm:text-xs">{{ $tgl }}</span>
+              @if($st)
+                <span class="w-1.5 h-1.5 rounded-full mt-0.5
+                  {{ $st === 'Hadir' ? 'bg-emerald-500' : '' }}
+                  {{ $st === 'Izin' ? 'bg-amber-500' : '' }}
+                  {{ $st === 'Sakit' ? 'bg-sky-500' : '' }}
+                  {{ $st === 'Alpa' ? 'bg-rose-500' : '' }}"></span>
+              @endif
+            </div>
+          @endfor
+        </div>
+
+        <!-- Legenda -->
+        <div class="flex items-center justify-between text-[10px] font-semibold text-slate-500 mt-3 pt-2 border-t border-slate-100 flex-wrap gap-2">
+          <div class="flex items-center gap-3">
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Hadir</span>
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-500"></span> Izin</span>
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-sky-500"></span> Sakit</span>
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-500"></span> Alpa</span>
+          </div>
+          <span class="text-slate-400 italic">Klik kotak tanggal untuk memilih</span>
+        </div>
       </div>
 
     </div>
 
   </div>
 
-  {{-- ==================== KOLOM KANAN: KALENDER BULANAN INTERAKTIF (2000 - SEKARANG) ==================== --}}
-  <div class="card" style="border-radius:12px">
+  <!-- ==================== BAGIAN BAWAH: LAPORAN & IZIN (SATU LAMAN) ==================== -->
+  <div id="laporan-izin" class="p-6 sm:p-7 rounded-3xl bg-white border border-[#b9ddf5]/70 shadow-xs">
     
-    {{-- HEADER NAVIGASI KALENDER & FILTER BULAN/TAHUN --}}
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border)">
-      <div>
-        <h3 style="margin:0 0 2px;font-size:15px;font-weight:800;color:var(--text-main);display:flex;align-items:center;gap:6px">
-          <span>📅</span> {{ $currCarbon->translatedFormat('F Y') }}
-        </h3>
-        <p style="margin:0;font-size:11px;color:var(--text-muted)">
-          Pilih bulan & tahun (2000 &mdash; {{ $tahunSekarang }}), klik tanggal untuk mengedit.
-        </p>
-      </div>
-
-      {{-- FORM PEMILIH BULAN & TAHUN (2000 - SEKARANG) --}}
-      <form method="GET" action="{{ route('portal.guru.kehadiran') }}" id="formFilterBulanTahun" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-        @if($isAdminOrKepsek && $guru)
-          <input type="hidden" name="guru_id" value="{{ $guru->id }}">
-        @endif
-
-        {{-- TOMBOL BULAN SEBELUMNYA --}}
-        @if($prevCarbon->year >= 2000)
-          <a href="{{ route('portal.guru.kehadiran', array_merge(request()->query(), ['bulan' => $prevCarbon->month, 'tahun' => $prevCarbon->year])) }}" 
-             style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:6px;border:1px solid var(--border);background:#fff;color:var(--text-main);text-decoration:none;font-size:11px;font-weight:bold"
-             title="Bulan Sebelumnya ({{ $prevCarbon->translatedFormat('F Y') }})">◀</a>
-        @else
-          <span style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:6px;border:1px solid #eee;background:#fafafa;color:#ccc;font-size:11px">◀</span>
-        @endif
-
-        {{-- DROPDOWN BULAN --}}
-        <select name="bulan" onchange="document.getElementById('formFilterBulanTahun').submit()" 
-                style="border:1px solid var(--border);border-radius:6px;padding:5px 8px;font-size:12px;font-weight:700;background:#fff;cursor:pointer">
-          @foreach(['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'] as $idx => $namaBln)
-            <option value="{{ $idx + 1 }}" {{ $bulan == ($idx + 1) ? 'selected' : '' }}>{{ $namaBln }}</option>
-          @endforeach
-        </select>
-
-        {{-- DROPDOWN TAHUN (2000 S/D SEKARANG) --}}
-        <select name="tahun" onchange="document.getElementById('formFilterBulanTahun').submit()" 
-                style="border:1px solid var(--border);border-radius:6px;padding:5px 8px;font-size:12px;font-weight:700;background:#fff;cursor:pointer">
-          @for($th = $tahunSekarang; $th >= 2000; $th--)
-            <option value="{{ $th }}" {{ $tahun == $th ? 'selected' : '' }}>{{ $th }}</option>
-          @endfor
-        </select>
-
-        {{-- TOMBOL BULAN BERIKUTNYA --}}
-        @if($nextCarbon->startOfMonth()->lte(now()->endOfMonth()))
-          <a href="{{ route('portal.guru.kehadiran', array_merge(request()->query(), ['bulan' => $nextCarbon->month, 'tahun' => $nextCarbon->year])) }}" 
-             style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:6px;border:1px solid var(--border);background:#fff;color:var(--text-main);text-decoration:none;font-size:11px;font-weight:bold"
-             title="Bulan Berikutnya ({{ $nextCarbon->translatedFormat('F Y') }})">▶</a>
-        @else
-          <span style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:6px;border:1px solid #eee;background:#fafafa;color:#ccc;font-size:11px">▶</span>
-        @endif
-
-        {{-- TOMBOL CEPAT KEMBALI KE BULAN INI --}}
-        @if($bulan != now()->month || $tahun != $tahunSekarang)
-          <a href="{{ route('portal.guru.kehadiran', $isAdminOrKepsek && $guru ? ['guru_id' => $guru->id] : []) }}" 
-             style="font-size:11px;font-weight:700;padding:5px 9px;background:#eef6fc;color:var(--primary-deep);border-radius:6px;text-decoration:none;border:1px solid #b9ddf5">
-            ↺ Bulan Ini
-          </a>
-        @endif
-      </form>
-    </div>
-
-    {{-- REKAP KARTU ANGKA --}}
-    <div style="display:flex;gap:8px;margin-bottom:14px">
-      <div style="flex:1;background:#e8f8f0;border:1px solid #c6f6d5;border-radius:8px;padding:8px;text-align:center">
-        <div style="font-size:18px;font-weight:800;color:#1a7a4a">{{ $rekap['hadir'] }}</div>
-        <small style="font-size:11px;font-weight:600;color:#1a7a4a">Hadir</small>
-      </div>
-      <div style="flex:1;background:#fef3e2;border:1px solid #feebc8;border-radius:8px;padding:8px;text-align:center">
-        <div style="font-size:18px;font-weight:800;color:#8a5a00">{{ $rekap['izin'] }}</div>
-        <small style="font-size:11px;font-weight:600;color:#8a5a00">Izin</small>
-      </div>
-      <div style="flex:1;background:#e6f1fb;border:1px solid #bee3f8;border-radius:8px;padding:8px;text-align:center">
-        <div style="font-size:18px;font-weight:800;color:#1a5276">{{ $rekap['sakit'] }}</div>
-        <small style="font-size:11px;font-weight:600;color:#1a5276">Sakit</small>
-      </div>
-      <div style="flex:1;background:#fde8e8;border:1px solid #fed7d7;border-radius:8px;padding:8px;text-align:center">
-        <div style="font-size:18px;font-weight:800;color:#8a1a1a">{{ $rekap['alpa'] }}</div>
-        <small style="font-size:11px;font-weight:600;color:#8a1a1a">Alpa</small>
-      </div>
-    </div>
-
-    {{-- GRID KALENDER MINGGUAN (7 KOLOM) --}}
-    <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;font-size:11px;text-align:center;font-weight:700;color:var(--text-muted);margin-bottom:8px">
-      @foreach(['Sen','Sel','Rab','Kam','Jum','Sab','Min'] as $hari)
-        <div style="padding:4px 0">{{ $hari }}</div>
-      @endforeach
-    </div>
-
-    <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px" id="gridKalender">
-      {{-- SLOT KOSONG AWAL BULAN --}}
-      @for($i = 0; $i < $offset; $i++)
-        <div style="aspect-ratio:1;background:#fafbfc;border:1px dashed #edf2f7;border-radius:8px"></div>
-      @endfor
-
-      {{-- CELL TANGGAL KALENDER --}}
-      @for($tgl = 1; $tgl <= $jumlahHari; $tgl++)
-        @php
-          $tglStr = sprintf('%04d-%02d-%02d', $tahun, $bulan, $tgl);
-          $data = $kehadiranBulan->get($tglStr);
-          $isToday = $tglStr === $tglHariIniStr;
-          $st = $data ? $data->status : '';
-          $ket = $data ? ($data->keterangan ?? '') : '';
-          $jam = ($data && $data->jam_masuk) ? \Carbon\Carbon::parse($data->jam_masuk)->format('H:i') : '';
-          $badgeColor = [
-              'Hadir' => ['bg' => '#1a7a4a', 'lbl' => '✓ Hadir'],
-              'Izin'  => ['bg' => '#8a5a00', 'lbl' => '⚠️ Izin'],
-              'Sakit' => ['bg' => '#1a5276', 'lbl' => '🏥 Sakit'],
-              'Alpa'  => ['bg' => '#8a1a1a', 'lbl' => '✕ Alpa'],
-          ];
-        @endphp
-
-        <div class="cal-day-cell" id="cal-day-{{ $tglStr }}" 
-             data-tgl="{{ $tglStr }}"
-             data-status="{{ $st }}"
-             data-keterangan="{{ $ket }}"
-             data-jam="{{ $jam }}"
-             onclick="pilihTanggal('{{ $tglStr }}', '{{ $st }}', '{{ addslashes($ket) }}', '{{ $jam }}')"
-             title="{{ $tglStr }}: {{ $st ?: 'Belum ada presensi' }}{{ $jam ? ' (' . $jam . ')' : '' }}{{ $ket ? ' - ' . $ket : '' }} (Klik untuk edit/pilih)"
-             style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;position:relative;transition:all 0.15s ease;user-select:none;
-                    background:{{ $data ? $warnaStatus[$data->status] ?? '#f5f5f5' : '#fcfcfc' }};
-                    color:{{ $data ? '#1a202c' : 'var(--text-muted)' }};
-                    border:{{ $isToday ? '2px solid var(--primary-deep)' : '1px solid #e2e8f0' }}">
-          
-          <span style="font-size:{{ $isToday ? '13px' : '12px' }};font-weight:{{ $isToday ? '800' : '700' }};color:{{ $isToday ? 'var(--primary-deep)' : 'inherit' }}">
-            {{ $tgl }}
-          </span>
-
-          @if($st)
-            <span style="font-size:8px;font-weight:800;margin-top:2px;padding:1px 3px;border-radius:3px;background:{{ $badgeColor[$st]['bg'] ?? '#555' }};color:#fff;line-height:1">
-              {{ $st === 'Hadir' ? '✓' : substr($st, 0, 1) }}
-            </span>
-          @elseif($isToday)
-            <span style="font-size:8px;font-weight:700;color:var(--primary-deep);margin-top:2px">Hari Ini</span>
-          @endif
+    @if($bisaApprove)
+      {{-- TAMPILAN ADMIN & KEPSEK: MONITORING REKAP & APPROVAL IZIN --}}
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-3 mb-6">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-800 flex items-center gap-2">
+            <span class="material-symbols-outlined text-[#0288d1]">monitoring</span>
+            Monitoring Kehadiran & Persetujuan Izin Guru
+          </h2>
+          <p class="text-xs text-slate-500">Kelola persetujuan izin masuk dan pantau rekap kehadiran seluruh pengajar</p>
         </div>
-      @endfor
-    </div>
-
-    {{-- KETERANGAN WARNA / LEGENDA --}}
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:10px;border-top:1px solid #edf2f7;font-size:11px;color:var(--text-muted);flex-wrap:wrap;gap:8px">
-      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-        <span style="display:inline-flex;align-items:center;gap:4px">
-          <span style="width:10px;height:10px;background:#e8f8f0;border:1px solid #a3d9b8;border-radius:3px"></span> Hadir
-        </span>
-        <span style="display:inline-flex;align-items:center;gap:4px">
-          <span style="width:10px;height:10px;background:#fef3e2;border:1px solid #fbd38d;border-radius:3px"></span> Izin
-        </span>
-        <span style="display:inline-flex;align-items:center;gap:4px">
-          <span style="width:10px;height:10px;background:#e6f1fb;border:1px solid #bee3f8;border-radius:3px"></span> Sakit
-        </span>
-        <span style="display:inline-flex;align-items:center;gap:4px">
-          <span style="width:10px;height:10px;background:#fde8e8;border:1px solid #feb2b2;border-radius:3px"></span> Alpa
+        <span class="px-3 py-1 rounded-full bg-sky-50 text-[#0288d1] text-xs font-bold border border-sky-100 shrink-0">
+          Akses: Admin & Kepala Sekolah
         </span>
       </div>
-      <span style="font-style:italic">💡 Klik tanggal di atas untuk mengedit / lapor kehadiran</span>
-    </div>
+
+      <!-- 1. Permohonan Izin Menunggu Persetujuan -->
+      <div class="mb-8">
+        <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-3 flex items-center gap-2">
+          <span class="material-symbols-outlined text-amber-500 text-lg">mark_email_unread</span>
+          <span>Surat Izin Menunggu Persetujuan ({{ $izinPending->count() }})</span>
+        </h3>
+
+        <div class="space-y-3">
+          @forelse($izinPending as $i)
+            <div class="p-4 rounded-2xl bg-amber-50/40 border border-amber-200/80 flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <div class="font-extrabold text-sm text-slate-800">{{ $i->guru->nama_lengkap }}</div>
+                <div class="text-xs text-slate-500 mt-0.5">
+                  {{ $i->guru->jabatan }} &bull; <strong>{{ $i->jenis_izin }}</strong> ({{ $i->tgl_mulai->translatedFormat('d M Y') }} s/d {{ $i->tgl_selesai->translatedFormat('d M Y') }})
+                </div>
+                <div class="text-xs text-slate-600 italic mt-1 bg-white/80 p-2 rounded-xl border border-amber-100">
+                  "{{ $i->alasan }}"
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 shrink-0">
+                @if($i->file_pendukung)
+                  <a href="{{ route('portal.izin-guru.download', $i->id) }}" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50">
+                    📎 Berkas
+                  </a>
+                @endif
+                <form method="POST" action="{{ route('portal.izin-guru.setujui', $i->id) }}" class="inline">
+                  @csrf @method('PATCH')
+                  <button type="submit" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors shadow-xs">
+                    Setujui
+                  </button>
+                </form>
+                <button type="button" onclick="document.getElementById('tolak{{ $i->id }}').classList.toggle('hidden')" class="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition-colors shadow-xs">
+                  Tolak
+                </button>
+              </div>
+            </div>
+
+            <div id="tolak{{ $i->id }}" class="hidden p-4 rounded-2xl bg-rose-50 border border-rose-200">
+              <form method="POST" action="{{ route('portal.izin-guru.tolak', $i->id) }}" class="flex flex-col gap-2">
+                @csrf @method('PATCH')
+                <input type="text" name="catatan_approval" placeholder="Tuliskan alasan penolakan..." required class="text-xs px-3 py-2 rounded-xl border border-rose-200 bg-white">
+                <div class="flex justify-end gap-2">
+                  <button type="button" onclick="document.getElementById('tolak{{ $i->id }}').classList.add('hidden')" class="px-3 py-1 text-xs text-slate-500 font-bold">Batal</button>
+                  <button type="submit" class="px-3 py-1 bg-rose-600 text-white rounded-lg text-xs font-bold">Kirim Penolakan</button>
+                </div>
+              </form>
+            </div>
+          @empty
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 text-center text-xs text-slate-400 font-semibold">
+              Tidak ada permohonan izin yang menunggu persetujuan saat ini.
+            </div>
+          @endforelse
+        </div>
+      </div>
+
+      <!-- 2. Tabel Presensi Seluruh Guru Hari Ini -->
+      <div>
+        <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-3 flex items-center gap-2">
+          <span class="material-symbols-outlined text-[#0288d1] text-lg">fact_check</span>
+          <span>Status Presensi Guru Hari Ini ({{ now()->translatedFormat('d F Y') }})</span>
+        </h3>
+
+        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200">
+              <tr>
+                <th class="p-3">Nama Guru</th>
+                <th class="p-3">Jabatan</th>
+                <th class="p-3">Jam Masuk</th>
+                <th class="p-3">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              @forelse($daftarGuru as $g)
+                @php $k = $kehadiranHariIni ? $kehadiranHariIni->get($g->id) : null; @endphp
+                <tr class="hover:bg-slate-50/50">
+                  <td class="p-3 font-bold text-slate-800">{{ $g->nama_lengkap }}</td>
+                  <td class="p-3 text-slate-500">{{ $g->jabatan }}</td>
+                  <td class="p-3 font-mono text-slate-600">{{ $k && $k->jam_masuk ? \Carbon\Carbon::parse($k->jam_masuk)->format('H:i') . ' WIB' : '-' }}</td>
+                  <td class="p-3">
+                    @if($k)
+                      <span class="inline-flex px-2.5 py-0.5 rounded-full font-bold text-[11px]
+                        {{ $k->status === 'Hadir' ? 'bg-emerald-100 text-emerald-800' : '' }}
+                        {{ $k->status === 'Izin' ? 'bg-amber-100 text-amber-800' : '' }}
+                        {{ $k->status === 'Sakit' ? 'bg-sky-100 text-sky-800' : '' }}
+                        {{ $k->status === 'Alpa' ? 'bg-rose-100 text-rose-800' : '' }}">
+                        {{ $k->status }}
+                      </span>
+                    @else
+                      <span class="inline-flex px-2.5 py-0.5 rounded-full font-semibold text-[11px] bg-slate-100 text-slate-400">
+                        Belum Presensi
+                      </span>
+                    @endif
+                  </td>
+                </tr>
+              @empty
+                <tr><td colspan="4" class="p-4 text-center text-slate-400">Belum ada data guru.</td></tr>
+              @endforelse
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    @else
+      {{-- TAMPILAN GURU BIASA: RIWAYAT PENGAJUAN IZIN SAYA --}}
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100 mb-5">
+        <div>
+          <h2 class="text-base font-extrabold text-slate-800 flex items-center gap-2">
+            <span class="material-symbols-outlined text-[#0288d1]">history</span>
+            Riwayat Pengajuan Izin Saya
+          </h2>
+          <p class="text-xs text-slate-500">Status riwayat dan persetujuan surat izin/cuti Anda</p>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto rounded-2xl border border-slate-200">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200">
+            <tr>
+              <th class="p-3">Tanggal Izin</th>
+              <th class="p-3">Jenis</th>
+              <th class="p-3">Alasan</th>
+              <th class="p-3">Status</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            @forelse($izinSaya as $iz)
+              <tr class="hover:bg-slate-50/50">
+                <td class="p-3 font-semibold">{{ $iz->tgl_mulai->translatedFormat('d M Y') }} s/d {{ $iz->tgl_selesai->translatedFormat('d M Y') }}</td>
+                <td class="p-3 font-bold text-slate-700">{{ $iz->jenis_izin }}</td>
+                <td class="p-3 text-slate-500">{{ \Illuminate\Support\Str::limit($iz->alasan, 50) }}</td>
+                <td class="p-3">
+                  <span class="inline-flex px-2.5 py-0.5 rounded-full font-bold text-[11px]
+                    {{ $iz->status_approval === 'disetujui' ? 'bg-emerald-100 text-emerald-800' : '' }}
+                    {{ $iz->status_approval === 'menunggu' ? 'bg-amber-100 text-amber-800' : '' }}
+                    {{ $iz->status_approval === 'ditolak' ? 'bg-rose-100 text-rose-800' : '' }}">
+                    {{ ucfirst($iz->status_approval) }}
+                  </span>
+                </td>
+              </tr>
+            @empty
+              <tr><td colspan="4" class="p-4 text-center text-slate-400">Anda belum pernah mengajukan izin.</td></tr>
+            @endforelse
+          </tbody>
+        </table>
+      </div>
+    @endif
 
   </div>
 
 </div>
 
+<!-- STYLE CELL SELECTION -->
 <style>
 .cal-day-cell:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  transform: translateY(-1px);
   border-color: #0288d1 !important;
 }
 .cal-day-cell.selected {
-  outline: 3px solid #0288d1 !important;
-  box-shadow: 0 0 10px rgba(2,136,209,0.35) !important;
+  outline: 2px solid #0288d1 !important;
+  background-color: #e0f2fe !important;
 }
 </style>
 
+<!-- SCRIPT KALENDER & GPS INTERAKTIF MILIKMU -->
 <script>
 function pilihTanggal(tglStr, status, keterangan, jam) {
-    // Reset active border on all cells
     document.querySelectorAll('.cal-day-cell').forEach(el => {
         el.classList.remove('selected');
     });
 
-    // Highlight selected cell
     const cell = document.getElementById('cal-day-' + tglStr);
     if (cell) {
         cell.classList.add('selected');
     }
 
-    // Sync input dates on forms
     const inTglMulai = document.getElementById('inputTglMulai');
     if (inTglMulai) inTglMulai.value = tglStr;
     const inTglSelesai = document.getElementById('inputTglSelesai');
@@ -398,76 +522,48 @@ function pilihTanggal(tglStr, status, keterangan, jam) {
     const inTglAdmin = document.getElementById('inputTglAdmin');
     if (inTglAdmin) inTglAdmin.value = tglStr;
 
-    // Format human-readable date
-    const parts = tglStr.split('-');
-    const dt = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
-    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-    const dateFormatted = dt.toLocaleDateString('id-ID', options);
-    
-    document.getElementById('lblTanggalTerpilihText').innerText = dateFormatted;
+    const lblTgl = document.getElementById('lblTanggalTerpilihText');
+    if (lblTgl) {
+        const parts = tglStr.split('-');
+        const d = new Date(parts[0], parts[1] - 1, parts[2]);
+        const opsi = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        lblTgl.innerText = d.toLocaleDateString('id-ID', opsi);
+    }
 
     const badge = document.getElementById('badgeStatusTerpilih');
     const info = document.getElementById('infoStatusTerpilih');
+    const selAdmin = document.getElementById('selAdminStatus');
+    const inputKet = document.getElementById('inputAdminKet');
 
     if (status) {
-        badge.innerText = status + (jam ? ' (' + jam + ')' : '');
-        const colors = {
-            'Hadir': { bg: '#e8f8f0', c: '#1a7a4a' },
-            'Izin':  { bg: '#fef3e2', c: '#8a5a00' },
-            'Sakit': { bg: '#e6f1fb', c: '#1a5276' },
-            'Alpa':  { bg: '#fde8e8', c: '#8a1a1a' }
-        };
-        const stCol = colors[status] || { bg: '#f1f1f1', c: '#333' };
-        badge.style.background = stCol.bg;
-        badge.style.color = stCol.c;
-        info.innerHTML = `<strong>Tercatat:</strong> ${status}${jam ? ' pukul ' + jam : ''}${keterangan ? ' &bull; ' + keterangan : ''}. Anda dapat mengedit / memperbarui status tanggal ini.`;
-        
-        // Sync status select if admin form is visible
-        const selAdminStatus = document.getElementById('selAdminStatus');
-        if (selAdminStatus) {
-            selAdminStatus.value = status;
+        if (badge) {
+            badge.innerText = status;
+            badge.style.background = status === 'Hadir' ? '#d1fae5' : (status === 'Alpa' ? '#ffe4e6' : '#fef3c7');
+            badge.style.color = status === 'Hadir' ? '#065f46' : (status === 'Alpa' ? '#9f1239' : '#92400e');
         }
-        const inAdminKet = document.getElementById('inputAdminKet');
-        if (inAdminKet && keterangan) {
-            inAdminKet.value = keterangan;
+        if (info) {
+            info.innerHTML = '<strong>Tercatat:</strong> ' + status + (jam ? ' (' + jam + ')' : '') + (keterangan ? ' &bull; ' + keterangan : '');
         }
-
-        // Sync izin select if it matches
-        const inputJenisIzin = document.getElementById('inputJenisIzin');
-        if (inputJenisIzin && (status === 'Sakit' || status === 'Izin')) {
-            inputJenisIzin.value = status === 'Sakit' ? 'Sakit' : 'Izin Pribadi';
-        }
+        if (selAdmin) selAdmin.value = status;
+        if (inputKet) inputKet.value = keterangan || '';
     } else {
-        badge.innerText = 'Belum Ada Presensi';
-        badge.style.background = '#f1f1f1';
-        badge.style.color = 'var(--text-muted)';
-        info.innerText = 'Belum ada catatan presensi pada tanggal ini. Isi form di bawah untuk mencatat atau melaporkan kehadiran.';
+        if (badge) {
+            badge.innerText = 'Belum Ada Presensi';
+            badge.style.background = '#f1f5f9';
+            badge.style.color = '#64748b';
+        }
+        if (info) {
+            info.innerText = 'Belum ada catatan presensi pada tanggal ini.';
+        }
+        if (selAdmin) selAdmin.value = 'Hadir';
+        if (inputKet) inputKet.value = '';
     }
 }
 
-function syncTanggalManual(tglStr) {
-    if (!tglStr) return;
-    const cell = document.getElementById('cal-day-' + tglStr);
-    if (cell) {
-        const st = cell.getAttribute('data-status') || '';
-        const ket = cell.getAttribute('data-keterangan') || '';
-        const jam = cell.getAttribute('data-jam') || '';
-        pilihTanggal(tglStr, st, ket, jam);
-    } else {
-        // Date is in a different month
-        const parts = tglStr.split('-');
-        const inTglSelesai = document.getElementById('inputTglSelesai');
-        if (inTglSelesai) inTglSelesai.value = tglStr;
-        const inTglAdmin = document.getElementById('inputTglAdmin');
-        if (inTglAdmin) inTglAdmin.value = tglStr;
-
-        const dt = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
-        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-        document.getElementById('lblTanggalTerpilihText').innerText = dt.toLocaleDateString('id-ID', options);
-        document.getElementById('badgeStatusTerpilih').innerText = 'Tanggal di luar bulan aktif';
-        document.getElementById('badgeStatusTerpilih').style.background = '#fef3e2';
-        document.getElementById('badgeStatusTerpilih').style.color = '#8a5a00';
-        document.getElementById('infoStatusTerpilih').innerHTML = `Tanggal ini berada di luar kalender bulan aktif. <a href="?bulan=${parseInt(parts[1])}&tahun=${parts[0]}" style="color:var(--primary-deep);font-weight:700;text-decoration:underline">Buka kalender ${parts[1]}/${parts[0]}</a>`;
+function syncTanggalManual(val) {
+    const inTglSelesai = document.getElementById('inputTglSelesai');
+    if (inTglSelesai && inTglSelesai.value < val) {
+        inTglSelesai.value = val;
     }
 }
 
@@ -475,37 +571,32 @@ function mulaiAbsen() {
     const btn = document.getElementById('btnAbsen');
     const status = document.getElementById('statusAbsen');
     btn.disabled = true;
-    status.innerHTML = '📡 Mengambil lokasi GPS...';
+    status.innerHTML = '<span class="text-[#0288d1]">📡 Mengambil titik koordinat GPS...</span>';
 
     navigator.geolocation.getCurrentPosition(function (pos) {
         fetch('{{ route("portal.presensi-guru.absen") }}', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': '{{ csrf_token() }}', 'Accept': 'application/json' },
+            headers: { 
+                'Content-Type': 'application/json', 
+                'X-CSRF-TOKEN': '{{ csrf_token() }}', 
+                'Accept': 'application/json' 
+            },
             body: JSON.stringify({ latitude: pos.coords.latitude, longitude: pos.coords.longitude }),
         })
         .then(r => r.json().then(data => ({ ok: r.ok, data })))
         .then(({ ok, data }) => {
             if (ok && data.sukses) {
-                status.innerHTML = '<span style="color:#1a7a4a">✅ ' + data.pesan + '</span>';
-                setTimeout(() => location.reload(), 1000);
+                status.innerHTML = '<span class="text-emerald-600 font-bold">✅ ' + data.pesan + ' (' + data.jarak + 'm)</span>';
+                setTimeout(() => location.reload(), 1200);
             } else {
-                status.innerHTML = '<span style="color:var(--danger)">❌ ' + data.pesan + '</span>';
+                status.innerHTML = '<span class="text-rose-600 font-bold">❌ ' + data.pesan + '</span>';
                 btn.disabled = false;
             }
         });
     }, function () {
-        status.innerHTML = '<span style="color:var(--danger)">Gagal ambil lokasi. Aktifkan GPS/izin lokasi browser.</span>';
+        status.innerHTML = '<span class="text-rose-600 font-bold">Gagal mengambil lokasi. Pastikan izin lokasi browser aktif.</span>';
         btn.disabled = false;
     }, { enableHighAccuracy: true, timeout: 10000 });
 }
-
-// Initial selection of today on page load
-document.addEventListener('DOMContentLoaded', function () {
-    const todayStr = '{{ $tglHariIniStr }}';
-    const cellToday = document.getElementById('cal-day-' + todayStr);
-    if (cellToday) {
-        cellToday.classList.add('selected');
-    }
-});
 </script>
 @endsection
