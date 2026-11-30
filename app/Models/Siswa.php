@@ -21,15 +21,7 @@ class Siswa extends Model
 
     public function getIsPenerimaGamisAttribute(): bool
     {
-        if ($this->is_gamis) {
-            return true;
-        }
-
-        if ($this->relationLoaded('mbr') && $this->mbr->isNotEmpty()) {
-            return true;
-        }
-
-        return false;
+        return (bool) $this->is_gamis;
     }
 
     public function kelas()
@@ -45,11 +37,6 @@ class Siswa extends Model
     public function presensi()
     {
         return $this->hasMany(Presensi::class);
-    }
-
-    public function mbr()
-    {
-        return $this->hasMany(Mbr::class);
     }
 
     public function prestasi()

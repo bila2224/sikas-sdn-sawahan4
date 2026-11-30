@@ -10,7 +10,6 @@ use App\Http\Controllers\Internal\KategoriSarprasController;
 use App\Http\Controllers\Internal\KelasController;
 use App\Http\Controllers\Internal\PeminjamanSarprasController;
 use App\Http\Controllers\Internal\KenaikanKelasController;
-use App\Http\Controllers\Internal\MbrController;
 use App\Http\Controllers\Internal\ModulAjarController;
 use App\Http\Controllers\Internal\PengaturanSekolahController;
 use App\Http\Controllers\Internal\PortalGuruController;
@@ -239,21 +238,6 @@ Route::middleware('auth')->prefix('portal')->name('portal.')->group(function () 
         Route::match(['GET', 'POST'], '/konfirmasi', [KenaikanKelasController::class, 'konfirmasi'])->name('konfirmasi');
         Route::post('/proses', [KenaikanKelasController::class, 'proses'])->name('proses');
         Route::get('/selesai', [KenaikanKelasController::class, 'selesai'])->name('selesai');
-    });
-
-    /*
-    |----------------------------------------------------------------
-    | DATA MBR & ATRIBUT SEKOLAH
-    |----------------------------------------------------------------
-    */
-    Route::middleware('role:Admin,Guru Biasa')->prefix('mbr')->name('mbr.')->group(function () {
-        Route::get('/', [MbrController::class, 'index'])->name('index');
-        Route::get('/export', [MbrController::class, 'export'])->name('export');
-        Route::get('/tambah', [MbrController::class, 'create'])->name('create');
-        Route::post('/', [MbrController::class, 'store'])->name('store');
-        Route::get('/{mbr}/edit', [MbrController::class, 'edit'])->name('edit');
-        Route::put('/{mbr}', [MbrController::class, 'update'])->name('update');
-        Route::delete('/{mbr}', [MbrController::class, 'destroy'])->name('destroy');
     });
 
     /*

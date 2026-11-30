@@ -204,8 +204,8 @@ class KenaikanKelasController extends Controller
                     ]);
                     $ringkasan['tinggal']++;
                 } elseif ($kelasAsal->tingkat >= 6) {
-                    // Lulus -> otomatis jadi alumni, langsung tampil di portal eksternal
-                    $siswa->update(['status' => 'lulus', 'kelas_id' => null]);
+                    // Lulus -> otomatis jadi alumni, tetap simpan kelas kelulusannya agar tercatat di Data Siswa
+                    $siswa->update(['status' => 'lulus', 'kelas_id' => $kelasAsal->id]);
 
                     Alumni::firstOrCreate(
                         ['siswa_id' => $siswa->id],

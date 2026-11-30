@@ -221,12 +221,14 @@
                             <td style="text-align: center; vertical-align: middle; padding-left: 10px;">
                                 <h2>PEMERINTAH KOTA SURABAYA</h2>
                                 <h2>DINAS PENDIDIKAN</h2>
-                                <h1>SEKOLAH DASAR NEGERI SAWAHAN 4</h1>
-                                <p>Jl. Kedung Anyar VII/58, Kec. Sawahan, Kota Surabaya, Jawa Timur 60252 — Telp. 031-5470382</p>
-                                <p>NPSN: 20532345 — Website: sdnsawahan4sby.sch.id — Email: sdnsawahan4@gmail.com</p>
+                                <h1>SEKOLAH DASAR NEGERI SAWAHAN IV/343</h1>
+                                <p>JL. Kedung Anyar VII / 58 Telp. ( 031 ) 547 0382 SURABAYA 60251</p>
+                                <p>Email: sdn_sawahan4@yahoo.co.id &bull; Website: sdnsawahan4sby.sch.id</p>
                             </td>
                         </tr>
                     </table>
+                    <div style="height: 2px; background: #000; margin-top: 4px;"></div>
+                    <div style="height: 1px; background: #000; margin-top: 1px;"></div>
                 @endif
             </div>
         @endif

@@ -91,7 +91,7 @@
 
     // Active status for navigation groups
     $aktifCms = request()->routeIs('portal.cms.beranda.*', 'portal.cms.profil.*', 'portal.cms.guru.*', 'portal.cms.berita.*', 'portal.cms.alumni.*');
-    $aktifAkademik = request()->routeIs('portal.siswa.*', 'portal.presensi.*', 'portal.kenaikan-kelas.*', 'portal.ijazah.*', 'portal.mbr.*', 'portal.prestasi.*');
+    $aktifAkademik = request()->routeIs('portal.siswa.*', 'portal.presensi.*', 'portal.kenaikan-kelas.*', 'portal.ijazah.*', 'portal.prestasi.*');
     $aktifGuru = request()->routeIs('portal.guru.*', 'portal.dokumen-guru.*', 'portal.izin-guru.*');
     $aktifSarpras = request()->routeIs('portal.sarpras.*', 'portal.kategori-sarpras.*', 'portal.peminjaman-sarpras.*');
     $aktifPengaturan = request()->routeIs('portal.kelas.*', 'portal.tahun-ajaran.*', 'portal.pengaturan-sekolah.*');
@@ -225,10 +225,6 @@
             <a href="{{ route('portal.ijazah.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium {{ request()->routeIs('portal.ijazah.*') ? 'bg-primary text-white font-bold' : 'text-on-surface-variant hover:text-primary hover:bg-sky-50' }}">
               <span class="material-symbols-outlined text-base">workspace_premium</span>
               <span>Ijazah Digital</span>
-            </a>
-            <a href="{{ route('portal.mbr.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium {{ request()->routeIs('portal.mbr.*') ? 'bg-primary text-white font-bold' : 'text-on-surface-variant hover:text-primary hover:bg-sky-50' }}">
-              <span class="material-symbols-outlined text-base">card_giftcard</span>
-              <span>Data GAMIS</span>
             </a>
             <a href="{{ route('portal.prestasi.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium {{ request()->routeIs('portal.prestasi.*') ? 'bg-primary text-white font-bold' : 'text-on-surface-variant hover:text-primary hover:bg-sky-50' }}">
               <span class="material-symbols-outlined text-base">military_tech</span>

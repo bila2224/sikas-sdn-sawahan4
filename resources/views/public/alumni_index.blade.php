@@ -174,7 +174,7 @@
               </div>
               <div class="min-w-0 flex-1">
                 <h3 class="font-extrabold text-sm text-on-surface group-hover:text-primary transition-colors truncate">
-                  {{ $siswa->nama_lengkap ?? '-' }}
+                  {{ preg_replace('/\s*\([1-6][A-Za-z]\)$/', '', $siswa->nama_lengkap ?? '-') }}
                 </h3>
                 <p class="text-[11px] text-slate-500 font-mono mt-0.5 truncate">
                   NIS: {{ $siswa->nis ?? '-' }} • NISN: {{ $siswa->nisn ?? '-' }}
@@ -244,7 +244,7 @@
                 </div>
               @endif
             </div>
-            <h3 class="font-extrabold text-lg text-white leading-tight">{{ $siswa->nama_lengkap ?? '-' }}</h3>
+            <h3 class="font-extrabold text-lg text-white leading-tight">{{ preg_replace('/\s*\([1-6][A-Za-z]\)$/', '', $siswa->nama_lengkap ?? '-') }}</h3>
             <p class="text-xs text-white/80 mt-1">NISN: {{ $siswa->nisn ?? '-' }} • Lulusan Th. {{ $a->angkatan }}</p>
           </div>
 

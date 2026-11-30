@@ -2914,3 +2914,76 @@ LINE 1: select * from \"tahun_ajaran\" where \"aktif\" = $1 limit 1
 #10 {main}
 >>>>>>> 9239363adfe16a8eeae464fe9639e33e192a9a52
 "} 
+[2026-11-30 23:18:46] local.ERROR: Writing to C:/Users/ASUS/AppData/Roaming/PsySH/psysh_history is not allowed. {"exception":"[object] (ErrorException(code: 0): Writing to C:/Users/ASUS/AppData/Roaming/PsySH/psysh_history is not allowed. at E:/PA KU/sikas-sdn-sawahan4/vendor/psy/psysh/src/ConfigPaths.php:480)
+[stacktrace]
+#0 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/HandleExceptions.php(258): Illuminate/Foundation/Bootstrap/HandleExceptions->handleError(1024, 'Writing to C:/U...', 'E://PA KU//sikas-...', 480)
+#1 [internal function]: Illuminate/Foundation/Bootstrap/HandleExceptions->Illuminate/Foundation/Bootstrap/{closure}(1024, 'Writing to C:/U...', 'E://PA KU//sikas-...', 480)
+#2 E:/PA KU/sikas-sdn-sawahan4/vendor/psy/psysh/src/ConfigPaths.php(480): trigger_error('Writing to C:/U...', 1024)
+#3 E:/PA KU/sikas-sdn-sawahan4/vendor/psy/psysh/src/Configuration.php(1068): Psy/ConfigPaths::touchFileWithMkdir('C:/Users/ASUS/A...')
+#4 E:/PA KU/sikas-sdn-sawahan4/vendor/psy/psysh/src/Configuration.php(1106): Psy/Configuration->setHistoryFile('C:/Users/ASUS/A...')
+#5 E:/PA KU/sikas-sdn-sawahan4/vendor/psy/psysh/src/Configuration.php(1285): Psy/Configuration->getHistoryFile()
+#6 E:/PA KU/sikas-sdn-sawahan4/vendor/psy/psysh/src/Shell.php(192): Psy/Configuration->getReadline()
+#7 E:/PA KU/sikas-sdn-sawahan4/vendor/psy/psysh/src/Shell.php(2213): Psy/Shell->boot()
+#8 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/tinker/src/Console/TinkerCommand.php(77): Psy/Shell->execute('App//Models//Kont...')
+#9 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Laravel/Tinker/Console/TinkerCommand->handle()
+#10 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate/Container/BoundMethod::Illuminate/Container/{closure}()
+#11 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(95): Illuminate/Container/Util::unwrapIfClosure(Object(Closure))
+#12 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate/Container/BoundMethod::callBoundMethod(Object(Illuminate/Foundation/Application), Array, Object(Closure))
+#13 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Container/Container.php(696): Illuminate/Container/BoundMethod::call(Object(Illuminate/Foundation/Application), Array, Array, NULL)
+#14 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Console/Command.php(213): Illuminate/Container/Container->call(Array)
+#15 E:/PA KU/sikas-sdn-sawahan4/vendor/symfony/console/Command/Command.php(341): Illuminate/Console/Command->execute(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#16 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Console/Command.php(182): Symfony/Component/Console/Command/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#17 E:/PA KU/sikas-sdn-sawahan4/vendor/symfony/console/Application.php(1117): Illuminate/Console/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#18 E:/PA KU/sikas-sdn-sawahan4/vendor/symfony/console/Application.php(356): Symfony/Component/Console/Application->doRunCommand(Object(Laravel/Tinker/Console/TinkerCommand), Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#19 E:/PA KU/sikas-sdn-sawahan4/vendor/symfony/console/Application.php(195): Symfony/Component/Console/Application->doRun(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#20 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(198): Symfony/Component/Console/Application->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#21 E:/PA KU/sikas-sdn-sawahan4/artisan(19): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#22 E:/PA KU/sikas-sdn-sawahan4/artisan(20): {closure}()
+#23 {main}
+"} 
+[2026-11-30 23:30:31] local.ERROR: Object of class Closure could not be converted to string (View: E:\PA KU\sikas-sdn-sawahan4\resources\views\internal\surat\buat.blade.php) {"userId":1,"exception":"[object] (Illuminate\\View\\ViewException(code: 0): Object of class Closure could not be converted to string (View: E:\\PA KU\\sikas-sdn-sawahan4\\resources\\views\\internal\\surat\\buat.blade.php) at E:/PA KU/sikas-sdn-sawahan4/storage/framework/views/45fcb5f72524fa0dc81fa73bb859bef6.php:932)
+[stacktrace]
+#0 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/View/Engines/PhpEngine.php(60): Illuminate/View/Engines/CompilerEngine->handleViewException(Object(Error), 0)
+#1 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/View/Engines/CompilerEngine.php(75): Illuminate/View/Engines/PhpEngine->evaluatePath('E://PA KU//sikas-...', Array)
+#2 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/View/View.php(209): Illuminate/View/Engines/CompilerEngine->get('E://PA KU//sikas-...', Array)
+#3 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/View/View.php(192): Illuminate/View/View->getContents()
+#4 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/View/View.php(161): Illuminate/View/View->renderContents()
+#5 C:/Users/ASUS/.gemini/antigravity/brain/3d79327c-a621-4502-b4d6-98c6c686551e/scratch/test_render.php(30): Illuminate/View/View->render()
+#6 {main}
+
+[previous exception] [object] (Error(code: 0): Object of class Closure could not be converted to string at E:/PA KU/sikas-sdn-sawahan4/storage/framework/views/45fcb5f72524fa0dc81fa73bb859bef6.php:932)
+[stacktrace]
+#0 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Filesystem/Filesystem.php(123): require()
+#1 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Filesystem/Filesystem.php(124): Illuminate/Filesystem/Filesystem::Illuminate/Filesystem/{closure}()
+#2 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/View/Engines/PhpEngine.php(58): Illuminate/Filesystem/Filesystem->getRequire('E://PA KU//sikas-...', Array)
+#3 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/View/Engines/CompilerEngine.php(75): Illuminate/View/Engines/PhpEngine->evaluatePath('E://PA KU//sikas-...', Array)
+#4 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/View/View.php(209): Illuminate/View/Engines/CompilerEngine->get('E://PA KU//sikas-...', Array)
+#5 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/View/View.php(192): Illuminate/View/View->getContents()
+#6 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/View/View.php(161): Illuminate/View/View->renderContents()
+#7 C:/Users/ASUS/.gemini/antigravity/brain/3d79327c-a621-4502-b4d6-98c6c686551e/scratch/test_render.php(30): Illuminate/View/View->render()
+#8 {main}
+"} 
+[2026-11-30 23:30:57] local.ERROR: Undefined variable $errors (View: E:\PA KU\sikas-sdn-sawahan4\resources\views\internal\surat-template\form.blade.php) {"userId":1,"exception":"[object] (Illuminate\\View\\ViewException(code: 0): Undefined variable $errors (View: E:\\PA KU\\sikas-sdn-sawahan4\\resources\\views\\internal\\surat-template\\form.blade.php) at E:/PA KU/sikas-sdn-sawahan4/storage/framework/views/8daced80de24010c8854703d5dc2a8c8.php:52)
+[stacktrace]
+#0 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/View/Engines/PhpEngine.php(60): Illuminate/View/Engines/CompilerEngine->handleViewException(Object(ErrorException), 0)
+#1 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/View/Engines/CompilerEngine.php(75): Illuminate/View/Engines/PhpEngine->evaluatePath('E://PA KU//sikas-...', Array)
+#2 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/View/View.php(209): Illuminate/View/Engines/CompilerEngine->get('E://PA KU//sikas-...', Array)
+#3 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/View/View.php(192): Illuminate/View/View->getContents()
+#4 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/View/View.php(161): Illuminate/View/View->renderContents()
+#5 C:/Users/ASUS/.gemini/antigravity/brain/3d79327c-a621-4502-b4d6-98c6c686551e/scratch/test_render.php(36): Illuminate/View/View->render()
+#6 {main}
+
+[previous exception] [object] (ErrorException(code: 0): Undefined variable $errors at E:/PA KU/sikas-sdn-sawahan4/storage/framework/views/8daced80de24010c8854703d5dc2a8c8.php:52)
+[stacktrace]
+#0 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/HandleExceptions.php(258): Illuminate/Foundation/Bootstrap/HandleExceptions->handleError(2, 'Undefined varia...', 'E://PA KU//sikas-...', 52)
+#1 E:/PA KU/sikas-sdn-sawahan4/storage/framework/views/8daced80de24010c8854703d5dc2a8c8.php(52): Illuminate/Foundation/Bootstrap/HandleExceptions->Illuminate/Foundation/Bootstrap/{closure}(2, 'Undefined varia...', 'E://PA KU//sikas-...', 52)
+#2 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Filesystem/Filesystem.php(123): require('E://PA KU//sikas-...')
+#3 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Filesystem/Filesystem.php(124): Illuminate/Filesystem/Filesystem::Illuminate/Filesystem/{closure}()
+#4 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/View/Engines/PhpEngine.php(58): Illuminate/Filesystem/Filesystem->getRequire('E://PA KU//sikas-...', Array)
+#5 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/View/Engines/CompilerEngine.php(75): Illuminate/View/Engines/PhpEngine->evaluatePath('E://PA KU//sikas-...', Array)
+#6 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/View/View.php(209): Illuminate/View/Engines/CompilerEngine->get('E://PA KU//sikas-...', Array)
+#7 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/View/View.php(192): Illuminate/View/View->getContents()
+#8 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/View/View.php(161): Illuminate/View/View->renderContents()
+#9 C:/Users/ASUS/.gemini/antigravity/brain/3d79327c-a621-4502-b4d6-98c6c686551e/scratch/test_render.php(36): Illuminate/View/View->render()
+#10 {main}
+"} 

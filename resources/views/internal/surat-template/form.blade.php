@@ -47,7 +47,7 @@
         <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama Template *</label>
         <input type="text" form="formTemplate" name="judul" id="judulTemplate" 
                value="{{ old('judul', $template->judul ?? '') }}" required 
-               placeholder="cth: Berita Acara Rapat / Surat Biasa"
+               placeholder="cth: Surat Keterangan Siswa Aktif"
                class="w-full rounded-lg border-slate-200 text-xs px-3 py-2 text-slate-800 focus:ring-primary focus:border-primary shadow-2xs">
         @error('judul') <p class="text-[11px] text-rose-600 mt-1 font-semibold">{{ $message }}</p> @enderror
       </div>
@@ -57,7 +57,7 @@
         <label class="block text-xs font-bold text-slate-700 mb-1.5">Kategori Surat *</label>
         <input type="text" form="formTemplate" name="kategori" list="listKategori" 
                value="{{ old('kategori', $template->kategori ?? '') }}" required 
-               placeholder="cth: Surat Dinas / Berita Acara"
+               placeholder="cth: Surat Keterangan / Surat Permohonan"
                class="w-full rounded-lg border-slate-200 text-xs px-3 py-2 text-slate-800 focus:ring-primary focus:border-primary shadow-2xs">
         <datalist id="listKategori">
           @foreach($daftarKategori as $kat)
@@ -246,17 +246,18 @@
                   <td style="text-align: center; vertical-align: middle; padding-left: 8px;">
                     <div style="font-size: 13pt; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; line-height: 1.2;">PEMERINTAH KOTA SURABAYA</div>
                     <div style="font-size: 13pt; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; line-height: 1.2;">DINAS PENDIDIKAN</div>
-                    <div style="font-size: 15pt; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; line-height: 1.3; color: #0288d1;">SEKOLAH DASAR NEGERI SAWAHAN 4</div>
+                    <div style="font-size: 15pt; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; line-height: 1.3; color: #0288d1;">SEKOLAH DASAR NEGERI SAWAHAN IV/343</div>
                     <div style="font-size: 9.5pt; font-family: 'Arial', sans-serif; margin-top: 3px; line-height: 1.3; color: #333;">
-                      Jl. Kedung Anyar VII/58, Kec. Sawahan, Kota Surabaya, Jawa Timur 60252 &bull; Telp. 031-5470382
+                      JL. Kedung Anyar VII / 58 Telp. ( 031 ) 547 0382 SURABAYA 60251
                     </div>
                     <div style="font-size: 9.5pt; font-family: 'Arial', sans-serif; line-height: 1.3; color: #333;">
-                      NPSN: 20532345 &bull; Website: sdnsawahan4sby.sch.id &bull; Email: sdnsawahan4@gmail.com
+                      Email: sdn_sawahan4@yahoo.co.id &bull; Website: sdnsawahan4sby.sch.id
                     </div>
                   </td>
                 </tr>
               </table>
-              <div style="height: 1px; background: #000; margin-top: 2px;"></div>
+              <div style="height: 2px; background: #000; margin-top: 4px;"></div>
+              <div style="height: 1px; background: #000; margin-top: 1px;"></div>
             @endif
           </div>
         </div>
@@ -434,17 +435,18 @@ const defaultKopTemplateHtml = `<table style="width: 100%; border-collapse: coll
     <td style="text-align: center; vertical-align: middle; padding-left: 8px;">
       <div style="font-size: 13pt; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; line-height: 1.2;">PEMERINTAH KOTA SURABAYA</div>
       <div style="font-size: 13pt; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; line-height: 1.2;">DINAS PENDIDIKAN</div>
-      <div style="font-size: 15pt; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; line-height: 1.3; color: #0288d1;">SEKOLAH DASAR NEGERI SAWAHAN 4</div>
+      <div style="font-size: 15pt; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; line-height: 1.3; color: #0288d1;">SEKOLAH DASAR NEGERI SAWAHAN IV/343</div>
       <div style="font-size: 9.5pt; font-family: 'Arial', sans-serif; margin-top: 3px; line-height: 1.3; color: #333;">
-        Jl. Kedung Anyar VII/58, Kec. Sawahan, Kota Surabaya, Jawa Timur 60252 &bull; Telp. 031-5470382
+        JL. Kedung Anyar VII / 58 Telp. ( 031 ) 547 0382 SURABAYA 60251
       </div>
       <div style="font-size: 9.5pt; font-family: 'Arial', sans-serif; line-height: 1.3; color: #333;">
-        NPSN: 20532345 &bull; Website: sdnsawahan4sby.sch.id &bull; Email: sdnsawahan4@gmail.com
+        Email: sdn_sawahan4@yahoo.co.id &bull; Website: sdnsawahan4sby.sch.id
       </div>
     </td>
   </tr>
 </table>
-<div style="height: 1px; background: #000; margin-top: 2px;"></div>`;
+<div style="height: 2px; background: #000; margin-top: 4px;"></div>
+<div style="height: 1px; background: #000; margin-top: 1px;"></div>`;
 
 function resetKopTemplateDefault() {
   if (confirm('Kembalikan format kop surat ke standar resmi SDN Sawahan 4?')) {

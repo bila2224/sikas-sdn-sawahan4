@@ -13,7 +13,7 @@ class SiswaController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Siswa::with('kelas', 'waliMurid', 'mbr');
+        $query = Siswa::with('kelas', 'waliMurid');
 
         if ($request->filled('q')) {
             $query->where(function ($q) use ($request) {
@@ -48,14 +48,10 @@ class SiswaController extends Controller
 
         if ($request->filled('gamis')) {
             if ($request->gamis === 'ya') {
-                $query->where(function ($q) {
-                    $q->where('is_gamis', true)->orWhereHas('mbr');
-                });
+                $query->where('is_gamis', true);
             } elseif ($request->gamis === 'tidak') {
-                $query->where(function ($q) {
-                    $q->where(function ($sub) {
-                        $sub->where('is_gamis', false)->orWhereNull('is_gamis');
-                    })->whereDoesntHave('mbr');
+                $query->where(function ($sub) {
+                    $sub->where('is_gamis', false)->orWhereNull('is_gamis');
                 });
             }
         }
@@ -78,9 +74,7 @@ class SiswaController extends Controller
             ->whereHas('tahunAjaran', fn ($t) => $t->where('status', 'aktif'))
             ->count();
         $totalGamis = Siswa::whereIn('status', ['aktif', 'mutasi_masuk'])
-            ->where(function ($q) {
-                $q->where('is_gamis', true)->orWhereHas('mbr');
-            })
+            ->where('is_gamis', true)
             ->count();
 
         $tahunAjaranAktif = \App\Models\TahunAjaran::where('status', 'aktif')->first();
@@ -179,7 +173,6 @@ class SiswaController extends Controller
         $siswa = Siswa::create($data);
 
         $this->simpanWaliUtama($request, $siswa);
-        $this->sinkronisasiGamis($siswa);
 
         return redirect()->route('portal.siswa.index')->with('success', 'Data siswa berhasil ditambahkan.');
     }
@@ -215,7 +208,6 @@ class SiswaController extends Controller
         $siswa->update($data);
 
         $this->simpanWaliUtama($request, $siswa);
-        $this->sinkronisasiGamis($siswa);
 
         return redirect()->route('portal.siswa.index')->with('success', 'Data siswa berhasil diperbarui.');
     }
@@ -264,34 +256,6 @@ class SiswaController extends Controller
         }
     }
 
-    /**
-     * Sinkronisasi data penerima GAMIS ke tabel bantuan GAMIS (mbr) di tahun ajaran aktif.
-     */
-    private function sinkronisasiGamis(Siswa $siswa): void
-    {
-        $tahunAjaranAktif = \App\Models\TahunAjaran::where('status', 'aktif')->first();
-        if (! $tahunAjaranAktif) {
-            return;
-        }
-
-        if ($siswa->is_gamis) {
-            \App\Models\Mbr::firstOrCreate(
-                [
-                    'siswa_id'        => $siswa->id,
-                    'tahun_ajaran_id' => $tahunAjaranAktif->id,
-                ],
-                [
-                    'jenis_bantuan'     => 'GAMIS',
-                    'status_penyaluran' => 'menunggu',
-                ]
-            );
-        } else {
-            \App\Models\Mbr::where('siswa_id', $siswa->id)
-                ->where('tahun_ajaran_id', $tahunAjaranAktif->id)
-                ->delete();
-        }
-    }
-
     public function destroy(Siswa $siswa)
     {
         if ($siswa->foto) {
@@ -307,7 +271,7 @@ class SiswaController extends Controller
      */
     public function export(Request $request)
     {
-        $query = Siswa::with('kelas', 'waliMurid', 'mbr');
+        $query = Siswa::with('kelas', 'waliMurid');
 
         if ($request->filled('q')) {
             $query->where('nama_lengkap', 'like', '%' . $request->q . '%');
@@ -324,14 +288,10 @@ class SiswaController extends Controller
         }
         if ($request->filled('gamis')) {
             if ($request->gamis === 'ya') {
-                $query->where(function ($q) {
-                    $q->where('is_gamis', true)->orWhereHas('mbr');
-                });
+                $query->where('is_gamis', true);
             } elseif ($request->gamis === 'tidak') {
-                $query->where(function ($q) {
-                    $q->where(function ($sub) {
-                        $sub->where('is_gamis', false)->orWhereNull('is_gamis');
-                    })->whereDoesntHave('mbr');
+                $query->where(function ($sub) {
+                    $sub->where('is_gamis', false)->orWhereNull('is_gamis');
                 });
             }
         }
@@ -748,8 +708,6 @@ class SiswaController extends Controller
                     $payloadSiswa['nisn'] = $nisn;
                     $siswa = Siswa::create($payloadSiswa);
                 }
-
-                $this->sinkronisasiGamis($siswa);
 
                 // Data Wali Murid
                 $namaWali = $getVal(['nama_wali_murid', 'nama_wali', 'wali']);

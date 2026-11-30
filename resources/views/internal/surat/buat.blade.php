@@ -62,7 +62,7 @@
       
       <!-- Row 1: Tanggal Naskah -->
       <div>
-        <label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal Naskah / Berita Acara *</label>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal Naskah / Surat *</label>
         <input type="date" id="inputTglNaskah" 
                min="2000-01-01" max="{{ now()->format('Y-m-d') }}"
                value="{{ old('tgl_surat', isset($surat) && $surat->tgl_surat ? $surat->tgl_surat->format('Y-m-d') : date('Y-m-d')) }}" 
@@ -108,7 +108,17 @@
             <option value="">-- Pilih dari Database Siswa / Guru --</option>
             <optgroup label="Siswa SDN Sawahan 4">
               @foreach($daftarSiswa as $s)
-                <option value="{{ $s->nama_lengkap }}|Siswa Kelas {{ $s->kelas ? $s->kelas->tingkat . $s->kelas->rombel : '-' }}">
+                <option value="{{ $s->nama_lengkap }}|Siswa Kelas {{ $s->kelas ? $s->kelas->tingkat . $s->kelas->rombel : '-' }}"
+                        data-tipe="siswa"
+                        data-id="{{ $s->id }}"
+                        data-nama="{{ $s->nama_lengkap }}"
+                        data-nis="{{ $s->nis }}"
+                        data-nisn="{{ $s->nisn }}"
+                        data-kelas="{{ $s->kelas ? $s->kelas->tingkat . $s->kelas->rombel : '-' }}"
+                        data-tempat-lahir="{{ $s->tempat_lahir ?? '' }}"
+                        data-tanggal-lahir="{{ $s->tanggal_lahir ? $s->tanggal_lahir->translatedFormat('d F Y') : '' }}"
+                        data-ortu="{{ $s->waliMurid->first()?->nama_wali ?? '' }}"
+                        data-alamat="{{ $s->alamat ?? '' }}">
                   {{ $s->nama_lengkap }} (Kelas {{ $s->kelas ? $s->kelas->tingkat . $s->kelas->rombel : '-' }} - NIS {{ $s->nis }})
                 </option>
               @endforeach
@@ -362,17 +372,18 @@
                       <td style="text-align: center; vertical-align: middle; padding-left: 8px;">
                         <div style="font-size: 13pt; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; line-height: 1.2;">PEMERINTAH KOTA SURABAYA</div>
                         <div style="font-size: 13pt; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; line-height: 1.2;">DINAS PENDIDIKAN</div>
-                        <div style="font-size: 15pt; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; line-height: 1.3; color: #0288d1;">SEKOLAH DASAR NEGERI SAWAHAN 4</div>
+                        <div style="font-size: 15pt; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; line-height: 1.3; color: #0288d1;">SEKOLAH DASAR NEGERI SAWAHAN IV/343</div>
                         <div style="font-size: 9.5pt; font-family: 'Arial', sans-serif; margin-top: 3px; line-height: 1.3; color: #333;">
-                          Jl. Kedung Anyar VII/58, Kec. Sawahan, Kota Surabaya, Jawa Timur 60252 &bull; Telp. 031-5470382
+                          JL. Kedung Anyar VII / 58 Telp. ( 031 ) 547 0382 SURABAYA 60251
                         </div>
                         <div style="font-size: 9.5pt; font-family: 'Arial', sans-serif; line-height: 1.3; color: #333;">
-                          NPSN: 20532345 &bull; Website: sdnsawahan4sby.sch.id &bull; Email: sdnsawahan4@gmail.com
+                          Email: sdn_sawahan4@yahoo.co.id &bull; Website: sdnsawahan4sby.sch.id
                         </div>
                       </td>
                     </tr>
                   </table>
-                  <div style="height: 1px; background: #000; margin-top: 2px;"></div>
+                  <div style="height: 2px; background: #000; margin-top: 4px;"></div>
+                  <div style="height: 1px; background: #000; margin-top: 1px;"></div>
                 @endif
               </div>
             </div>
@@ -675,6 +686,7 @@
     @method('PUT')
   @endif
   <input type="hidden" name="template_id" value="{{ $template->id ?? '' }}">
+  <input type="hidden" name="siswa_id" id="submitSiswaId">
   <input type="hidden" name="no_surat" id="submitNoSurat">
   <input type="hidden" name="tgl_surat" id="submitTglSurat">
   <input type="hidden" name="perihal" id="submitPerihal">
@@ -906,6 +918,36 @@ function handleSelectPihakKedua(select) {
     const parts = select.value.split('|');
     document.getElementById('inputNamaPihakKedua').value = parts[0] || '';
     document.getElementById('inputJabatanPihakKedua').value = parts[1] || '';
+
+    const selectedOpt = select.options[select.selectedIndex];
+    if (selectedOpt && selectedOpt.dataset.tipe === 'siswa') {
+      const siswaId = selectedOpt.dataset.id || '';
+      const inputSiswaId = document.getElementById('submitSiswaId');
+      if (inputSiswaId) inputSiswaId.value = siswaId;
+
+      // Auto-substitusi token siswa di editableDocContent jika masih berbentuk token
+      const doc = document.getElementById('editableDocContent');
+      if (doc) {
+        let content = doc.innerHTML;
+        const replacements = {
+          '@{{nama_siswa}}': selectedOpt.dataset.nama || '',
+          '@{{nis}}': selectedOpt.dataset.nis || '',
+          '@{{nisn}}': selectedOpt.dataset.nisn || '',
+          '@{{kelas}}': selectedOpt.dataset.kelas || '',
+          '@{{tempat_lahir}}': selectedOpt.dataset.tempatLahir || '',
+          '@{{tanggal_lahir}}': selectedOpt.dataset.tanggalLahir || '',
+          '@{{nama_ortu}}': selectedOpt.dataset.ortu || '',
+          '@{{alamat}}': selectedOpt.dataset.alamat || '',
+        };
+        for (const [key, val] of Object.entries(replacements)) {
+          if (val) {
+            content = content.split(key).join(val);
+          }
+        }
+        doc.innerHTML = content;
+        updateWordCount();
+      }
+    }
   }
 }
 
@@ -1105,17 +1147,18 @@ const defaultKopSuratHtml = `<table style="width: 100%; border-collapse: collaps
     <td style="text-align: center; vertical-align: middle; padding-left: 8px;">
       <div style="font-size: 13pt; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; line-height: 1.2;">PEMERINTAH KOTA SURABAYA</div>
       <div style="font-size: 13pt; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; line-height: 1.2;">DINAS PENDIDIKAN</div>
-      <div style="font-size: 15pt; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; line-height: 1.3; color: #0288d1;">SEKOLAH DASAR NEGERI SAWAHAN 4</div>
+      <div style="font-size: 15pt; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; line-height: 1.3; color: #0288d1;">SEKOLAH DASAR NEGERI SAWAHAN IV/343</div>
       <div style="font-size: 9.5pt; font-family: 'Arial', sans-serif; margin-top: 3px; line-height: 1.3; color: #333;">
-        Jl. Kedung Anyar VII/58, Kec. Sawahan, Kota Surabaya, Jawa Timur 60252 &bull; Telp. 031-5470382
+        JL. Kedung Anyar VII / 58 Telp. ( 031 ) 547 0382 SURABAYA 60251
       </div>
       <div style="font-size: 9.5pt; font-family: 'Arial', sans-serif; line-height: 1.3; color: #333;">
-        NPSN: 20532345 &bull; Website: sdnsawahan4sby.sch.id &bull; Email: sdnsawahan4@gmail.com
+        Email: sdn_sawahan4@yahoo.co.id &bull; Website: sdnsawahan4sby.sch.id
       </div>
     </td>
   </tr>
 </table>
-<div style="height: 1px; background: #000; margin-top: 2px;"></div>`;
+<div style="height: 2px; background: #000; margin-top: 4px;"></div>
+<div style="height: 1px; background: #000; margin-top: 1px;"></div>`;
 
 function resetKopSuratDefault() {
   if (confirm('Kembalikan format kop surat ke standar resmi SDN Sawahan 4?')) {

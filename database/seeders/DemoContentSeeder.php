@@ -35,6 +35,7 @@ class DemoContentSeeder extends Seeder
         ];
 
         $tahunAjaran = \App\Models\TahunAjaran::where('status', 'aktif')->first();
+        $kelas6Default = \App\Models\Kelas::where('tingkat', 6)->first();
 
         foreach ($dataAlumni as $d) {
             $siswa = Siswa::updateOrCreate(
@@ -44,7 +45,7 @@ class DemoContentSeeder extends Seeder
                     'nama_lengkap' => $d['nama'],
                     'jenis_kelamin'=> $d['jk'],
                     'status'       => 'lulus',
-                    'kelas_id'     => null,
+                    'kelas_id'     => $kelas6Default?->id,
                 ]
             );
 

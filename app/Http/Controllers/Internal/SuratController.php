@@ -134,10 +134,24 @@ class SuratController extends Controller
     /**
      * TAHAP 1 — pilih template surat yang akan dipakai (Tampilan Pembuatan Naskah).
      */
-    public function pilihTemplate()
+    public function pilihTemplate(Request $request)
     {
+        $query = Konten::where('jenis', 'surat_template');
+
+        if ($request->filled('kategori')) {
+            $query->where('kategori', $request->kategori);
+        }
+
+        $semuaTemplate = Konten::where('jenis', 'surat_template')->get();
+        $daftarKategori = $semuaTemplate->pluck('kategori')->filter()->unique()->sort()->values();
+        $jumlahPerKategori = $semuaTemplate->groupBy('kategori')->map->count();
+
         return view('internal.surat.pilih-template', [
-            'templates' => Konten::where('jenis', 'surat_template')->orderBy('judul')->get(),
+            'templates'         => $query->orderBy('kategori')->orderBy('judul')->get(),
+            'daftarKategori'    => $daftarKategori,
+            'jumlahPerKategori' => $jumlahPerKategori,
+            'totalSemua'        => $semuaTemplate->count(),
+            'kategoriDipilih'   => $request->kategori,
         ]);
     }
 
@@ -196,7 +210,29 @@ class SuratController extends Controller
         $kepalaSekolah = Guru::where('jabatan', 'like', '%Kepala Sekolah%')->first();
         $tahunAjaranAktif = TahunAjaran::where('status', 'aktif')->first();
         $daftarGuru = Guru::where('aktif', true)->orderBy('nama_lengkap')->get();
-        $daftarSiswa = Siswa::with('kelas')->orderBy('nama_lengkap')->get();
+        $daftarSiswa = Siswa::with(['kelas', 'waliMurid'])->orderBy('nama_lengkap')->get();
+        $noSuratUsulan = $surat ? $surat->no_surat : $this->generateNomorSurat();
+
+        if (! $surat && $template->isi) {
+            $tglSekarang = \Carbon\Carbon::now()->translatedFormat('d F Y');
+            $namaKepsek = $kepalaSekolah->nama_lengkap ?? 'Dian Nurtjahjaning Pantjawati, M.Pd';
+            $nipKepsek = $kepalaSekolah->nip ?? '196704021987032005';
+            $tahunAjaran = $tahunAjaranAktif->tahun ?? (date('Y') . '/' . (date('Y') + 1));
+
+            $template->isi = str_replace([
+                '{{nomor_surat}}',
+                '{{tanggal_surat}}',
+                '{{nama_kepsek}}',
+                '{{nip_kepsek}}',
+                '{{tahun_ajaran}}',
+            ], [
+                $noSuratUsulan,
+                $tglSekarang,
+                $namaKepsek,
+                $nipKepsek,
+                $tahunAjaran,
+            ], $template->isi);
+        }
 
         return view('internal.surat.buat', [
             'template'         => $template,
@@ -205,7 +241,7 @@ class SuratController extends Controller
             'daftarGuru'       => $daftarGuru,
             'kepalaSekolah'    => $kepalaSekolah,
             'tahunAjaranAktif' => $tahunAjaranAktif,
-            'noSuratUsulan'    => $surat ? $surat->no_surat : $this->generateNomorSurat(),
+            'noSuratUsulan'    => $noSuratUsulan,
             'fieldCustom'      => $this->ekstrakTokenCustom($template->isi ?? ''),
         ]);
     }

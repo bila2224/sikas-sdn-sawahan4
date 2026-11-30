@@ -344,7 +344,7 @@ class SiswaSeeder extends Seeder
                         'nis' => $nis,
                         'nisn' => $nisn,
                         'nik' => '357801' . sprintf('%02d', 10 + $i) . sprintf('%02d', 19 - $t) . '00' . substr($nis, -2),
-                        'nama' => $nama . ' (' . $kodeKelas . ')',
+                        'nama' => $nama,
                         'jk' => $jk,
                         'agama' => 'Islam',
                         'tempat_lahir' => 'Surabaya',
