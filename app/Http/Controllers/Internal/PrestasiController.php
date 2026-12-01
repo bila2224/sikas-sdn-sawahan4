@@ -64,7 +64,8 @@ class PrestasiController extends Controller
     public function store(Request $request)
     {
         $data = $this->validated($request);
-        $data['foto_bukti'] = $this->simpanFoto($request);
+        unset($data['foto_piala'], $data['foto_sertifikat']);
+        $data = array_merge($data, $this->simpanFoto($request));
 
         Prestasi::create($data);
 
@@ -86,14 +87,8 @@ class PrestasiController extends Controller
     public function update(Request $request, Prestasi $prestasi)
     {
         $data = $this->validated($request, wajibFoto: false);
-
-        if ($request->hasFile('foto_bukti')) {
-            $fotoBaru = $this->simpanFoto($request);
-            foreach ($prestasi->foto_bukti ?? [] as $lama) {
-                Storage::disk('public')->delete($lama);
-            }
-            $data['foto_bukti'] = $fotoBaru;
-        }
+        unset($data['foto_piala'], $data['foto_sertifikat']);
+        $data = array_merge($data, $this->simpanFoto($request, $prestasi));
 
         $prestasi->update($data);
 
@@ -102,8 +97,10 @@ class PrestasiController extends Controller
 
     public function destroy(Prestasi $prestasi)
     {
-        foreach ($prestasi->foto_bukti ?? [] as $foto) {
-            Storage::disk('public')->delete($foto);
+        foreach (['foto_piala', 'foto_sertifikat'] as $field) {
+            if ($prestasi->{$field}) {
+                Storage::disk('public')->delete($prestasi->{$field});
+            }
         }
         $prestasi->delete();
 
@@ -122,8 +119,8 @@ class PrestasiController extends Controller
         return response()->streamDownload(function () {
             $out = fopen('php://output', 'w');
             fwrite($out, "\xEF\xBB\xBF");
-            fputcsv($out, ['nis', 'nama_prestasi', 'jenis', 'tingkat', 'penyelenggara', 'peringkat', 'tanggal (YYYY-MM-DD)', 'nama_pembimbing', 'keterangan'], ';');
-            fputcsv($out, ['2024001', 'Olimpiade Matematika', 'Akademik', 'Kecamatan', 'Dinas Pendidikan', 'Juara 1', '2025-04-20', 'Ibu Sari Rahayu, S.Pd', 'Contoh baris data'], ';');
+            fputcsv($out, ['nis', 'nama_prestasi', 'jenis', 'tingkat', 'penyelenggara', 'peringkat', 'tanggal (YYYY-MM-DD)', 'keterangan'], ';');
+            fputcsv($out, ['2024001', 'Olimpiade Matematika', 'Akademik', 'Kecamatan', 'Dinas Pendidikan', 'Juara 1', '2025-04-20', 'Contoh baris data'], ';');
             fclose($out);
         }, 'template-import-prestasi.csv', ['Content-Type' => 'text/csv; charset=UTF-8']);
     }
@@ -182,7 +179,6 @@ class PrestasiController extends Controller
                 'tanggal'         => ! empty($data['tanggal (YYYY-MM-DD)'] ?? $data['tanggal'] ?? null)
                                         ? ($data['tanggal (YYYY-MM-DD)'] ?? $data['tanggal']) : null,
                 'tahun_ajaran_id' => $tahunAjaranAktif->id,
-                'nama_pembimbing' => $data['nama_pembimbing'] ?? null,
                 'keterangan'      => $data['keterangan'] ?? null,
             ]);
 
@@ -202,7 +198,7 @@ class PrestasiController extends Controller
 
     public function export(Request $request)
     {
-        $kolomDipilih = $request->input('kolom', ['nama_siswa', 'nama_lomba', 'tingkat', 'tahun', 'kelas', 'jenis', 'peringkat', 'pembimbing']);
+        $kolomDipilih = $request->input('kolom', ['nama_siswa', 'nama_lomba', 'tingkat', 'tahun', 'kelas', 'jenis', 'peringkat']);
 
         $query = Prestasi::with('siswa', 'kelas');
         if ($request->filled('jenis')) $query->where('jenis', $request->jenis);
@@ -213,7 +209,7 @@ class PrestasiController extends Controller
 
         $labelKolom = [
             'nama_siswa' => 'Nama Siswa', 'nama_lomba' => 'Nama Lomba', 'tingkat' => 'Tingkat', 'tahun' => 'Tahun',
-            'keterangan' => 'Keterangan', 'kelas' => 'Kelas', 'jenis' => 'Jenis Prestasi', 'peringkat' => 'Peringkat', 'pembimbing' => 'Pembimbing',
+            'keterangan' => 'Keterangan', 'kelas' => 'Kelas', 'jenis' => 'Jenis Prestasi', 'peringkat' => 'Peringkat',
         ];
 
         return response()->streamDownload(function () use ($prestasi, $kolomDipilih, $labelKolom) {
@@ -233,7 +229,6 @@ class PrestasiController extends Controller
                         'kelas'       => $p->kelas ? Prestasi::keRomawi($p->kelas->tingkat) : '-',
                         'jenis'       => $p->jenis,
                         'peringkat'   => $p->peringkat,
-                        'pembimbing'  => $p->nama_pembimbing,
                         default       => '',
                     };
                 }
@@ -255,22 +250,28 @@ class PrestasiController extends Controller
             'peringkat'       => 'required|in:' . implode(',', self::PERINGKAT),
             'tanggal'         => 'nullable|date',
             'tahun_ajaran_id' => 'required|exists:tahun_ajaran,id',
-            'nama_pembimbing' => 'nullable|string|max:150',
             'keterangan'      => 'nullable|string',
-            'foto_bukti'      => ($wajibFoto ? 'required' : 'nullable') . '|array|min:1|max:5',
-            'foto_bukti.*'    => 'image|max:3072',
+            'foto_piala'      => ($wajibFoto ? 'required_without:foto_sertifikat|nullable|' : 'nullable|') . 'image|mimes:jpeg,jpg,png|max:3072',
+            'foto_sertifikat' => ($wajibFoto ? 'required_without:foto_piala|nullable|' : 'nullable|') . 'image|mimes:jpeg,jpg,png|max:3072',
+        ], [
+            'foto_piala.required_without'      => 'Minimal upload salah satu foto (Foto Murid + Piala atau Foto Sertifikat).',
+            'foto_sertifikat.required_without' => 'Minimal upload salah satu foto (Foto Murid + Piala atau Foto Sertifikat).',
         ]);
     }
 
-    private function simpanFoto(Request $request): array
+    private function simpanFoto(Request $request, ?Prestasi $prestasi = null): array
     {
-        if (! $request->hasFile('foto_bukti')) {
-            return [];
+        $paths = [];
+
+        foreach (['foto_piala', 'foto_sertifikat'] as $field) {
+            if ($request->hasFile($field)) {
+                if ($prestasi && $prestasi->{$field}) {
+                    Storage::disk('public')->delete($prestasi->{$field});
+                }
+                $paths[$field] = $request->file($field)->store('prestasi', 'public');
+            }
         }
 
-        return array_map(
-            fn ($file) => $file->store('prestasi', 'public'),
-            $request->file('foto_bukti')
-        );
+        return $paths;
     }
 }

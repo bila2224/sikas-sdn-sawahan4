@@ -263,7 +263,7 @@
 
       <div>
         <label class="block text-xs font-semibold text-slate-600 mb-1">Nomor Surat *</label>
-        <input type="text" name="no_surat" id="noSuratUpload" required placeholder="cth: 001/421.2/SDN.SW4-VI/X/2026"
+        <input type="text" name="no_surat" id="noSuratUpload" required placeholder="cth: 400.3.11.1/001/436.7.1.2.11.385/{{ date('Y') }}"
                class="w-full rounded-xl border-slate-200 text-xs px-3 py-2 text-slate-800 font-mono focus:ring-primary shadow-2xs">
       </div>
 
@@ -314,9 +314,7 @@ function isiNomorOtomatis() {
   const kat = document.getElementById('kategoriUpload').value;
   const input = document.getElementById('noSuratUpload');
   if (kat && !input.value) {
-    const bulan = new Date().getMonth() + 1;
-    const romawi = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'][bulan - 1];
-    input.value = '001/421.2/SDN.SW4-VI/' + romawi + '/' + new Date().getFullYear();
+    input.value = @json($noSuratUsulan);
   }
 }
 </script>

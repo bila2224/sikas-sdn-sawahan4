@@ -106,7 +106,7 @@
                     </div>
                     <h1 class="font-bold text-2xl text-on-surface tracking-tight">Portal SIKAS & Guru</h1>
                     <p class="text-sm text-on-surface-variant mt-1 max-w-md">
-                        Sistem Informasi Kas & Administrasi SDN Sawahan IV/343 Surabaya
+                        Sistem Informasi Akademik & Administrasi SDN Sawahan IV/343 Surabaya
                     </p>
                     <div class="mt-3 flex flex-wrap items-center justify-center gap-2">
                         <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low text-primary font-bold text-xs border border-border-ice-subtle">
