@@ -31,7 +31,7 @@
 
     <div style="display:flex;gap:10px">
       <button type="submit" style="background:var(--primary);color:#fff;border:none;border-radius:8px;padding:10px 24px;font-size:13px;font-weight:700;cursor:pointer">Simpan</button>
-      <a href="{{ route('portal.tahun-ajaran.index') }}" style="background:#eee;color:var(--text-main);border-radius:8px;padding:10px 24px;font-size:13px;font-weight:700;text-decoration:none">Batal</a>
+      <a href="{{ route('portal.kelas.index', ['tab' => 'tahun-ajaran']) }}" style="background:#eee;color:var(--text-main);border-radius:8px;padding:10px 24px;font-size:13px;font-weight:700;text-decoration:none">Batal</a>
     </div>
   </form>
 </div>

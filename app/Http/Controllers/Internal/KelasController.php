@@ -7,23 +7,30 @@ use App\Models\Guru;
 use App\Models\Kelas;
 use App\Models\TahunAjaran;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class KelasController extends Controller
 {
     public function index(Request $request)
     {
-        $tahunAjaranList = TahunAjaran::orderByDesc('nama')->get();
-        $tahunAjaranAktif = TahunAjaran::where('status', 'aktif')->first();
+        $tab = $request->query('tab') === 'tahun-ajaran' ? 'tahun-ajaran' : 'kelas';
+        $tahunAjaranList = TahunAjaran::withCount('kelas')->orderByDesc('nama')->orderByDesc('semester')->get();
+        $tahunAjaranAktif = $tahunAjaranList->firstWhere('status', 'aktif');
         $taId = $request->integer('tahun_ajaran_id') ?: ($tahunAjaranAktif->id ?? null);
 
-        $query = Kelas::with('waliKelas', 'tahunAjaran')
-                    ->withCount('siswa')
-                    ->when($taId, fn($q) => $q->where('tahun_ajaran_id', $taId))
-                    ->when($request->filled('tingkat'), fn($q) => $q->where('tingkat', $request->tingkat))
-                    ->orderBy('tingkat')->orderBy('rombel');
+        $kelas = collect();
+        if ($tab === 'kelas') {
+            $kelas = Kelas::with('waliKelas', 'tahunAjaran')
+                        ->withCount('siswa')
+                        ->when($taId, fn($q) => $q->where('tahun_ajaran_id', $taId))
+                        ->when($request->filled('tingkat'), fn($q) => $q->where('tingkat', $request->tingkat))
+                        ->orderBy('tingkat')->orderBy('rombel')
+                        ->get();
+        }
 
         return view('internal.kelas.index', [
-            'kelas'            => $query->get(),
+            'tab'              => $tab,
+            'kelas'            => $kelas,
             'tahunAjaranList'  => $tahunAjaranList,
             'tahunAjaranAktif' => $tahunAjaranAktif,
             'taId'             => $taId,
@@ -76,11 +83,26 @@ class KelasController extends Controller
 
     private function validated(Request $request, ?int $ignoreId = null): array
     {
+        $request->merge([
+            'rombel' => strtoupper(trim((string) $request->input('rombel', ''))),
+        ]);
+
         return $request->validate([
             'tingkat'         => 'required|integer|min:1|max:6',
-            'rombel'          => 'required|string|max:5',
+            'rombel'          => [
+                'required',
+                'string',
+                'max:5',
+                Rule::unique('kelas', 'rombel')
+                    ->where(fn ($q) => $q
+                        ->where('tingkat', $request->input('tingkat'))
+                        ->where('tahun_ajaran_id', $request->input('tahun_ajaran_id')))
+                    ->ignore($ignoreId),
+            ],
             'wali_kelas_id'   => 'nullable|exists:guru,id',
             'tahun_ajaran_id' => 'required|exists:tahun_ajaran,id',
+        ], [
+            'rombel.unique' => 'Kombinasi tingkat, rombel, dan tahun ajaran ini sudah ada.',
         ]);
     }
 }
