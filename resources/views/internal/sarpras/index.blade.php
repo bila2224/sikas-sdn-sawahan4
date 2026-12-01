@@ -47,7 +47,11 @@
 <div class="card">
   <div class="card-header">
     <h3>📋 Daftar Inventaris Barang</h3>
-    <a class="card-link" href="{{ route('portal.sarpras.create') }}">+ Tambah Barang</a>
+    <button type="button" onclick="document.getElementById('modalTambahBarang').classList.remove('hidden')" 
+        class="inline-flex items-center gap-1.5 bg-[#0288d1] hover:bg-[#0277bd] active:scale-95 text-white font-bold text-xs px-4 py-2 rounded-xl shadow-md shadow-[#0288d1]/30 transition-all cursor-pointer">
+  <span class="text-base font-extrabold">+</span>
+  <span>Tambah Barang</span>
+  </button>
   </div>
 
   <form method="GET" action="{{ route('portal.sarpras.index') }}" style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">
@@ -99,4 +103,116 @@
 
   <div style="margin-top:16px">{{ $sarpras->links() }}</div>
 </div>
+
+<!-- MODAL POP-UP TAMBAH BARANG -->
+<div id="modalTambahBarang" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;">
+  <div style="background:#fff;border-radius:16px;max-width:540px;width:100%;max-height:90vh;overflow-y:auto;padding:24px;box-shadow:0 10px 25px rgba(0,0,0,0.2);">
+    
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+      <h3 style="margin:0;font-size:16px;font-weight:700">Tambah Barang Baru</h3>
+      <button type="button" onclick="document.getElementById('modalTambahBarang').classList.add('hidden')" 
+              style="background:none;border:none;font-size:20px;cursor:pointer;color:#888">&times;</button>
+    </div>
+
+    <form method="POST" action="{{ route('portal.sarpras.store') }}" enctype="multipart/form-data">
+      @csrf
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+        <!-- Input Kategori Gabungan (Dropdown + Input Bebas via Datalist) -->
+        <!-- Input Kategori Pintar -->
+      <div>
+        <label style="font-size:11px;font-weight:600;display:block;margin-bottom:4px">Kategori *</label>
+
+        <select id="pilihKategori" name="kategori_id" onchange="toggleKategoriBaru(this.value)" required
+                style="width:100%;border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:12px;background:#fff;cursor:pointer">
+          <option value="">- Pilih Kategori -</option>
+          @foreach($daftarKategori as $k)
+            <option value="{{ $k->id }}">{{ $k->nama_kategori }}</option>
+          @endforeach
+          <option value="baru" style="font-weight:bold;color:#0288d1;">➕ Ketik Kategori Baru...</option>
+        </select>
+
+        <!-- Input ini otomatis muncul HANYA jika user memilih opsi "Ketik Kategori Baru" -->
+        <div id="kolomKategoriBaru" style="display:none;margin-top:6px">
+          <input type="text" id="inputKategoriBaru" name="kategori_baru" placeholder="Tulis nama kategori baru..."
+                 style="width:100%;border:1px solid #0288d1;border-radius:8px;padding:7px 10px;font-size:12px;background:#f0f9ff">
+          <small style="font-size:10px;color:#0288d1">Kategori baru akan otomatis dibuat.</small>
+        </div>
+      </div>
+
+      <script>
+        function toggleKategoriBaru(val) {
+          const box = document.getElementById('kolomKategoriBaru');
+          const input = document.getElementById('inputKategoriBaru');
+          if (val === 'baru') {
+            box.style.display = 'block';
+            input.required = true;
+            input.focus();
+          } else {
+            box.style.display = 'none';
+            input.required = false;
+            input.value = '';
+          }
+        }
+      </script>
+
+        <div>
+          <label style="font-size:11px;font-weight:600;display:block;margin-bottom:4px">Nama Barang *</label>
+          <input type="text" name="nama_barang" placeholder="Contoh: Proyektor" required
+                 style="width:100%;border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:12px">
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px">
+        <div>
+          <label style="font-size:11px;font-weight:600;display:block;margin-bottom:4px">Merk</label>
+          <input type="text" name="merk" placeholder="Contoh: Epson"
+                 style="width:100%;border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:12px">
+        </div>
+        <div>
+          <label style="font-size:11px;font-weight:600;display:block;margin-bottom:4px">Kondisi *</label>
+          <select name="kondisi" required style="width:100%;border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:12px">
+            <option value="Bagus" selected>Bagus</option>
+            <option value="Rusak">Rusak</option>
+            <option value="Hilang">Hilang</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:11px;font-weight:600;display:block;margin-bottom:4px">Jumlah Unit *</label>
+          <input type="number" name="jumlah_unit" value="1" min="1" required
+                 style="width:100%;border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:12px">
+        </div>
+      </div>
+
+      <div style="margin-bottom:12px">
+        <label style="font-size:11px;font-weight:600;display:block;margin-bottom:4px">Tanggal Pengadaan</label>
+        <input type="date" name="tgl_pengadaan" max="{{ now()->format('Y-m-d') }}"
+               style="width:100%;border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:12px">
+      </div>
+
+      <div style="margin-bottom:12px">
+        <label style="font-size:11px;font-weight:600;display:block;margin-bottom:4px">Spesifikasi (Opsional)</label>
+        <textarea name="spesifikasi" rows="2" placeholder="Catatan/spesifikasi barang..."
+                  style="width:100%;border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:12px"></textarea>
+      </div>
+
+      <div style="margin-bottom:16px">
+        <label style="font-size:11px;font-weight:600;display:block;margin-bottom:4px">Foto Barang</label>
+        <input type="file" name="foto" accept="image/*"
+               style="width:100%;border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:11px">
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;gap:8px">
+        <button type="button" onclick="document.getElementById('modalTambahBarang').classList.add('hidden')" 
+                style="background:#f1f5f9;color:#475569;border:none;border-radius:8px;padding:8px 16px;font-size:12px;font-weight:600;cursor:pointer">Batal</button>
+        <button type="submit" 
+                style="background:var(--primary);color:#fff;border:none;border-radius:8px;padding:8px 20px;font-size:12px;font-weight:700;cursor:pointer">Simpan Barang</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<style>
+  #modalTambahBarang.hidden { display: none !important; }
+</style>
 @endsection

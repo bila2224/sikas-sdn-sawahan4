@@ -46,11 +46,32 @@ class SarprasController extends Controller
 
     public function store(Request $request)
     {
-        $data = $this->validated($request);
-        $data['foto_path'] = $this->simpanFoto($request);
-
+        if ($request->kategori_id === 'baru') {
+            $request->validate(['kategori_baru' => 'required|string|max:100']);
+            $kategori = \App\Models\KategoriSarpras::firstOrCreate([
+                'nama_kategori' => trim($request->kategori_baru)
+            ]);
+            $kategoriId = $kategori->id;
+        } else {
+            $request->validate(['kategori_id' => 'required|exists:kategori_sarpras,id']);
+            $kategoriId = $request->kategori_id;
+        }
+    
+        $data = $request->validate([
+            'nama_barang'   => 'required|string|max:150',
+            'merk'          => 'nullable|string|max:100',
+            'kondisi'       => 'required|in:Bagus,Rusak,Hilang',
+            'spesifikasi'   => 'nullable|string',
+            'tgl_pengadaan' => 'nullable|date',
+            'jumlah_unit'   => 'required|integer|min:1',
+            'foto'          => 'nullable|image|max:2048',
+        ]);
+    
+        $data['kategori_id'] = $kategoriId;
+        $data['foto_path']   = $this->simpanFoto($request);
+    
         Sarpras::create($data);
-
+    
         return redirect()->route('portal.sarpras.index')->with('success', 'Barang berhasil ditambahkan.');
     }
 
@@ -221,7 +242,7 @@ class SarprasController extends Controller
     private function validated(Request $request): array
     {
         return $request->validate([
-            'kategori_id'   => 'required|exists:kategori_sarpras,id',
+            'kategori_input'=> 'required|string|max:100', // Menerima pilihan existing atau ketikan baru
             'nama_barang'   => 'required|string|max:150',
             'merk'          => 'nullable|string|max:100',
             'kondisi'       => 'required|in:Bagus,Rusak,Hilang',

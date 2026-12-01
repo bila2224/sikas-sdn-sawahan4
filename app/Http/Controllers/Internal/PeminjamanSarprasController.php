@@ -18,8 +18,9 @@ class PeminjamanSarprasController extends Controller
         }
 
         return view('internal.peminjaman-sarpras.index', [
-            'peminjaman'  => $query->latest('tgl_pinjam')->paginate(15)->withQueryString(),
-            'daftarBarang'=> Sarpras::orderBy('nama_barang')->get(),
+            'peminjaman'     => $query->latest('tgl_pinjam')->paginate(15)->withQueryString(),
+            'daftarBarang'   => Sarpras::with('kategori')->where('kondisi', '!=', 'Hilang')->orderBy('nama_barang')->get(),
+            'daftarKategori' => \App\Models\KategoriSarpras::orderBy('nama_kategori')->get(),
         ]);
     }
 
