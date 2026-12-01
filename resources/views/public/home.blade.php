@@ -816,16 +816,6 @@
       </div>
     @endif
 
-    @if(isset($alumniTerbaru) && $alumniTerbaru->isNotEmpty())
-      <div class="mt-10 text-center">
-        <a href="{{ route('alumni.index') }}" 
-           class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-white border border-border-ice-subtle hover:border-primary text-primary font-extrabold text-xs shadow-xs hover:shadow transition-all group">
-          <span>Lihat Seluruh Direktori Alumni &amp; Tracer Kelulusan</span>
-          <span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
-        </a>
-      </div>
-    @endif
-
   </div>
 </section>
 
