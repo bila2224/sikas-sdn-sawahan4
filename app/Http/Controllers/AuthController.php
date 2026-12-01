@@ -9,14 +9,8 @@ use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
-    /**
-     * Batas percobaan login gagal sebelum akun dijeda sementara.
-     */
     private const MAX_PERCOBAAN = 5;
 
-    /**
-     * Lama penjedaan akun (menit) setelah melebihi batas percobaan.
-     */
     private const LAMA_PENJEDAAN_MENIT = 15;
 
     public function showLoginForm()
@@ -28,16 +22,6 @@ class AuthController extends Controller
         return view('auth.login');
     }
 
-    /**
-     * Alur autentikasi:
-     * 1. Pengguna memasukkan NIP dan password.
-     * 2. Cari akun guru berdasarkan NIP, ambil akun user yang terhubung.
-     * 3. Jika akun sedang dijeda (locked_until masih di masa depan), tolak.
-     * 4. Verifikasi password dengan bcrypt (Hash::check).
-     * 5. Jika gagal, tambah hitungan percobaan; jika mencapai batas, jedakan akun.
-     * 6. Jika berhasil, reset hitungan percobaan, catat waktu login, lalu arahkan
-     *    sesuai peran (Admin, Guru, Kepala Sekolah) ke portal internal.
-     */
     public function login(Request $request)
     {
         $credentials = $request->validate([
@@ -114,6 +98,7 @@ class AuthController extends Controller
             'Admin'          => route('portal.dashboard'),
             'Kepala Sekolah' => route('portal.dashboard'),
             'Guru Biasa', 'Guru Sarpras' => route('portal.dashboard'),
+            'Security'       => route('portal.guru.dashboard'),
             default          => route('portal.dashboard'),
         };
     }

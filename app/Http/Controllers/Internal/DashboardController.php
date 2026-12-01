@@ -13,6 +13,10 @@ class DashboardController extends Controller
 {
     public function index()
     {
+        if (auth()->user()->hasRole('Security')) {
+            return redirect()->route('portal.guru.index');
+        }
+        
         return view('internal.dashboard', [
             'totalSiswa'   => Siswa::whereIn('status', ['aktif', 'mutasi_masuk'])->count(),
             'totalGuru'    => Guru::where('aktif', true)->count(),
