@@ -418,25 +418,34 @@ class SuratController extends Controller
         // Render Kop Surat Dinamis jika diaktifkan
         $kopBagian = '';
         if ($tampilkanKop) {
+            $logoKiriUrl = url('/images/kop-logo-surabaya.png');
+            $logoKananUrl = url('/images/kop-logo-sekolah.png');
+
             if (! empty(trim($kopHtml))) {
-                $kopBagian = '<div class="kop-area" style="border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 20px;">' . $kopHtml . '</div>';
+                $kopProcessed = str_replace('src="/images/', 'src="' . url('/images') . '/', $kopHtml);
+                $kopBagian = '<div class="kop-area" style="margin-bottom: 20px;">' . $kopProcessed . '</div>';
             } else {
                 $kopBagian = <<<KOP
-                <div class="kop-area" style="border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 20px;">
+                <div class="kop-area" style="margin-bottom: 20px;">
                     <table style="width: 100%; border-collapse: collapse;">
                         <tr>
-                            <td style="width: 80px; text-align: center; vertical-align: middle;">
-                                <img src="https://upload.wikimedia.org/wikipedia/commons/9/9c/Logo_Tut_Wuri_Handayani.png" width="70" alt="Logo" style="display:block; margin: 0 auto;">
+                            <td style="width: 85px; text-align: center; vertical-align: middle;">
+                                <img src="{$logoKiriUrl}" height="78" alt="Logo Surabaya" style="height: 78px; width: auto; display:block; margin: 0 auto;">
                             </td>
-                            <td style="text-align: center; vertical-align: middle; padding-left: 10px;">
+                            <td style="text-align: center; vertical-align: middle; padding: 0 8px;">
                                 <div style="font-size: 13pt; font-weight: bold; text-transform: uppercase;">PEMERINTAH KOTA SURABAYA</div>
                                 <div style="font-size: 13pt; font-weight: bold; text-transform: uppercase;">DINAS PENDIDIKAN</div>
-                                <div style="font-size: 15pt; font-weight: bold; text-transform: uppercase; color: #0288d1;">SEKOLAH DASAR NEGERI SAWAHAN 4</div>
-                                <div style="font-size: 9.5pt; font-family: Arial, sans-serif; margin-top: 3px;">Jl. Kedung Anyar VII/58, Kec. Sawahan, Kota Surabaya, Jawa Timur 60252 — Telp. 031-5470382</div>
-                                <div style="font-size: 9.5pt; font-family: Arial, sans-serif;">NPSN: 20532345 — Website: sdnsawahan4sby.sch.id — Email: sdnsawahan4@gmail.com</div>
+                                <div style="font-size: 15pt; font-weight: bold; text-transform: uppercase; color: #0288d1;">SEKOLAH DASAR NEGERI SAWAHAN IV/343</div>
+                                <div style="font-size: 9.5pt; font-family: Arial, sans-serif; margin-top: 3px;">JL. Kedung Anyar VII / 58 Telp. ( 031 ) 547 0382 SURABAYA 60251</div>
+                                <div style="font-size: 9.5pt; font-family: Arial, sans-serif;">Email: sdn_sawahan4@yahoo.co.id &bull; Website: sdnsawahan4sby.sch.id</div>
+                            </td>
+                            <td style="width: 85px; text-align: center; vertical-align: middle;">
+                                <img src="{$logoKananUrl}" height="78" alt="Logo SDN Sawahan IV/343" style="height: 78px; width: auto; display:block; margin: 0 auto;">
                             </td>
                         </tr>
                     </table>
+                    <div style="height: 2px; background: #000; margin-top: 6px;"></div>
+                    <div style="height: 1px; background: #000; margin-top: 2px;"></div>
                 </div>
 KOP;
             }

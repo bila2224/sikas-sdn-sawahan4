@@ -330,63 +330,16 @@
           </div>
 
           <div>
-            <!-- KOP RESMI SEKOLAH (EDITABLE WYSIWYG) -->
+            <!-- KOP RESMI SEKOLAH (EDITABLE WYSIWYG + KONTROL POSISI/UKURAN LOGO) -->
             @php
               $kopDisimpan = $surat->isi_data['kop_html'] ?? ($template->kop_html ?? null);
             @endphp
-            <div id="kopSuratArea" class="border-b-[3px] border-b-black pb-3 mb-6 relative group transition-all" style="{{ !($surat->isi_data['tampilkan_kop'] ?? true) ? 'display: none;' : '' }}">
-              
-              <!-- Floating Edit Helper Bar (Hidden in Print) -->
-              <div class="no-print absolute -top-8 left-0 right-0 flex items-center justify-between opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity bg-slate-800 text-white text-[11px] px-3 py-1 rounded-md shadow-md z-10 select-none">
-                <div class="flex items-center gap-1.5 font-semibold text-slate-200">
-                  <span class="material-symbols-outlined text-sm text-sky-400">edit_note</span>
-                  <span>Kop Surat (Editable &mdash; klik teks untuk mengedit langsung)</span>
-                </div>
-                <div class="flex items-center gap-2">
-                  <button type="button" onclick="document.getElementById('inGantiLogoKop').click()" class="hover:text-sky-300 flex items-center gap-1 cursor-pointer">
-                    <span class="material-symbols-outlined text-xs">image</span> Ganti Logo
-                  </button>
-                  <span class="text-slate-500">|</span>
-                  <button type="button" onclick="resetKopSuratDefault()" class="hover:text-amber-300 flex items-center gap-1 cursor-pointer">
-                    <span class="material-symbols-outlined text-xs">restart_alt</span> Reset Default
-                  </button>
-                </div>
-              </div>
-              <input type="file" id="inGantiLogoKop" accept="image/*" class="hidden" onchange="gantiLogoKop(this)">
-
-              <!-- Content of Kop Surat (Directly Editable) -->
-              <div id="kopSuratContent" contenteditable="true" spellcheck="false" 
-                   class="outline-none focus:ring-1 focus:ring-sky-400/50 rounded transition-all">
-                @if(!empty(trim($kopDisimpan)))
-                  {!! $kopDisimpan !!}
-                @else
-                  <table style="width: 100%; border-collapse: collapse;">
-                    <tr>
-                      <td style="width: 90px; text-align: center; vertical-align: middle;">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/9/9c/Logo_Tut_Wuri_Handayani.png" 
-                             alt="Logo SDN Sawahan 4" 
-                             id="imgLogoKop"
-                             style="width: 75px; height: auto; display: block; margin: 0 auto;"
-                             onerror="this.style.display='none'">
-                      </td>
-                      <td style="text-align: center; vertical-align: middle; padding-left: 8px;">
-                        <div style="font-size: 13pt; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; line-height: 1.2;">PEMERINTAH KOTA SURABAYA</div>
-                        <div style="font-size: 13pt; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; line-height: 1.2;">DINAS PENDIDIKAN</div>
-                        <div style="font-size: 15pt; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; line-height: 1.3; color: #0288d1;">SEKOLAH DASAR NEGERI SAWAHAN IV/343</div>
-                        <div style="font-size: 9.5pt; font-family: 'Arial', sans-serif; margin-top: 3px; line-height: 1.3; color: #333;">
-                          JL. Kedung Anyar VII / 58 Telp. ( 031 ) 547 0382 SURABAYA 60251
-                        </div>
-                        <div style="font-size: 9.5pt; font-family: 'Arial', sans-serif; line-height: 1.3; color: #333;">
-                          Email: sdn_sawahan4@yahoo.co.id &bull; Website: sdnsawahan4sby.sch.id
-                        </div>
-                      </td>
-                    </tr>
-                  </table>
-                  <div style="height: 2px; background: #000; margin-top: 4px;"></div>
-                  <div style="height: 1px; background: #000; margin-top: 1px;"></div>
-                @endif
-              </div>
-            </div>
+            @include('internal.surat.partials.kop-editor', [
+              'areaId'    => 'kopSuratArea',
+              'contentId' => 'kopSuratContent',
+              'kopHtml'   => $kopDisimpan,
+              'visible'   => $surat->isi_data['tampilkan_kop'] ?? true,
+            ])
 
             <!-- AREA NASKAH WYSIWYG LANGSUNG -->
             <div id="editableDocContent" 
@@ -1047,7 +1000,9 @@ function submitSimpanNaskah(status) {
   document.getElementById('submitLampiran').value = document.getElementById('inputLampiran').value;
   document.getElementById('submitUkuranKertas').value = activePaperSize;
   const kopContent = document.getElementById('kopSuratContent');
-  document.getElementById('submitKopHtml').value = kopContent ? kopContent.innerHTML : '';
+  document.getElementById('submitKopHtml').value = window.kopEditor_kopSuratContent
+    ? window.kopEditor_kopSuratContent.getCleanHtml()
+    : (kopContent ? kopContent.innerHTML : '');
   const toggleKop = document.getElementById('checkToggleKopSurat');
   document.getElementById('submitTampilkanKop').value = toggleKop && toggleKop.checked ? '1' : '0';
   document.getElementById('submitIsiHtml').value = document.getElementById('editableDocContent').innerHTML;
@@ -1115,60 +1070,6 @@ function toggleTampilkanKop(show) {
   }
 }
 
-function gantiLogoKop(input) {
-  const file = input.files[0];
-  if (!file) return;
-  if (file.size > 2 * 1024 * 1024) {
-    alert('Ukuran file logo maksimal 2MB.');
-    input.value = '';
-    return;
-  }
-  const reader = new FileReader();
-  reader.onload = function(e) {
-    const kopImg = document.querySelector('#kopSuratContent img');
-    if (kopImg) {
-      kopImg.src = e.target.result;
-      kopImg.style.display = 'block';
-    }
-  };
-  reader.readAsDataURL(file);
-  input.value = '';
-}
-
-const defaultKopSuratHtml = `<table style="width: 100%; border-collapse: collapse;">
-  <tr>
-    <td style="width: 90px; text-align: center; vertical-align: middle;">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/9/9c/Logo_Tut_Wuri_Handayani.png" 
-           alt="Logo SDN Sawahan 4" 
-           id="imgLogoKop"
-           style="width: 75px; height: auto; display: block; margin: 0 auto;"
-           onerror="this.style.display='none'">
-    </td>
-    <td style="text-align: center; vertical-align: middle; padding-left: 8px;">
-      <div style="font-size: 13pt; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; line-height: 1.2;">PEMERINTAH KOTA SURABAYA</div>
-      <div style="font-size: 13pt; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; line-height: 1.2;">DINAS PENDIDIKAN</div>
-      <div style="font-size: 15pt; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; line-height: 1.3; color: #0288d1;">SEKOLAH DASAR NEGERI SAWAHAN IV/343</div>
-      <div style="font-size: 9.5pt; font-family: 'Arial', sans-serif; margin-top: 3px; line-height: 1.3; color: #333;">
-        JL. Kedung Anyar VII / 58 Telp. ( 031 ) 547 0382 SURABAYA 60251
-      </div>
-      <div style="font-size: 9.5pt; font-family: 'Arial', sans-serif; line-height: 1.3; color: #333;">
-        Email: sdn_sawahan4@yahoo.co.id &bull; Website: sdnsawahan4sby.sch.id
-      </div>
-    </td>
-  </tr>
-</table>
-<div style="height: 2px; background: #000; margin-top: 4px;"></div>
-<div style="height: 1px; background: #000; margin-top: 1px;"></div>`;
-
-function resetKopSuratDefault() {
-  if (confirm('Kembalikan format kop surat ke standar resmi SDN Sawahan 4?')) {
-    const kopContent = document.getElementById('kopSuratContent');
-    if (kopContent) {
-      kopContent.innerHTML = defaultKopSuratHtml;
-    }
-  }
-}
-
 function handlePreviewPdf() {
   const content = document.getElementById('virtualSheetA4').innerHTML;
   const printSize = paperConfigs[activePaperSize]?.printSize || 'A4';
@@ -1183,9 +1084,11 @@ function handlePreviewPdf() {
         body { font-family: 'Times New Roman', serif; font-size: 12pt; line-height: 1.6; color: #000; margin: 0; padding: 20px; }
         table { width: 100%; border-collapse: collapse; }
         .no-print { display: none !important; }
+        .kop-img-selected { outline: none !important; }
         @media print {
           body { padding: 0; }
           .no-print { display: none !important; }
+          .kop-img-selected { outline: none !important; }
         }
       </style>
     </head>

@@ -151,7 +151,12 @@ class SuratTemplateController extends Controller
     {
         abort_unless($suratTemplate->jenis === 'surat_template', 404);
 
-        $html = '<html><head><meta charset="utf-8"></head><body style="font-family:Calibri,Arial,sans-serif;font-size:12pt">'
+        $kop = ! empty(trim($suratTemplate->kop_html ?? '')) ? $suratTemplate->kop_html : $this->defaultKopHtml();
+        $kop = str_replace('src="/images/', 'src="' . url('/images') . '/', $kop);
+
+        $html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">'
+              . '<head><meta charset="utf-8"></head><body style="font-family:Calibri,Arial,sans-serif;font-size:12pt;margin:2cm;">'
+              . '<div style="margin-bottom:20px;">' . $kop . '</div>'
               . $suratTemplate->isi . '</body></html>';
 
         $namaFile = str_replace(['/', '\\'], '-', $suratTemplate->judul) . '.doc';
@@ -160,6 +165,47 @@ class SuratTemplateController extends Controller
             'Content-Type'        => 'application/vnd.ms-word; charset=UTF-8',
             'Content-Disposition' => 'attachment; filename="' . $namaFile . '"',
         ]);
+    }
+
+    /**
+     * Format Kop Surat Resmi SDN Sawahan IV/343 Surabaya
+     */
+    private function defaultKopHtml(): string
+    {
+        $logoKiriUrl = url('/images/kop-logo-surabaya.png');
+        $logoKananUrl = url('/images/kop-logo-sekolah.png');
+
+        return <<<KOP
+<table style="width: 100%; border-collapse: collapse;">
+  <tr>
+    <td style="width: 85px; text-align: center; vertical-align: middle;">
+      <img src="{$logoKiriUrl}" 
+           alt="Logo Pemerintah Kota Surabaya" 
+           height="78"
+           style="height: 78px; width: auto; display: block; margin: 0 auto;">
+    </td>
+    <td style="text-align: center; vertical-align: middle; padding: 0 8px;">
+      <div style="font-size: 13pt; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; line-height: 1.2;">PEMERINTAH KOTA SURABAYA</div>
+      <div style="font-size: 13pt; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; line-height: 1.2;">DINAS PENDIDIKAN</div>
+      <div style="font-size: 15pt; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; line-height: 1.3; color: #0288d1;">SEKOLAH DASAR NEGERI SAWAHAN IV/343</div>
+      <div style="font-size: 9.5pt; font-family: 'Arial', sans-serif; margin-top: 3px; line-height: 1.3; color: #333;">
+        JL. Kedung Anyar VII / 58 Telp. ( 031 ) 547 0382 SURABAYA 60251
+      </div>
+      <div style="font-size: 9.5pt; font-family: 'Arial', sans-serif; line-height: 1.3; color: #333;">
+        Email: sdn_sawahan4@yahoo.co.id &bull; Website: sdnsawahan4sby.sch.id
+      </div>
+    </td>
+    <td style="width: 85px; text-align: center; vertical-align: middle;">
+      <img src="{$logoKananUrl}" 
+           alt="Logo SDN Sawahan IV/343" 
+           height="78"
+           style="height: 78px; width: auto; display: block; margin: 0 auto;">
+    </td>
+  </tr>
+</table>
+<div style="height: 2px; background: #000; margin-top: 6px;"></div>
+<div style="height: 1px; background: #000; margin-top: 2px;"></div>
+KOP;
     }
 
     /**

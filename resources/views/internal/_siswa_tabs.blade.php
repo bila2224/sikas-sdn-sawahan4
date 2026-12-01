@@ -23,10 +23,4 @@
     <span class="material-symbols-outlined text-lg">school</span>
     <span>Kenaikan Kelas</span>
   </a>
-  <a href="{{ route('portal.siswa.riwayat-kelas') }}"
-     style="flex:1;min-width:130px;text-align:center;padding:10px 14px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;
-            {{ request()->routeIs('portal.siswa.riwayat-kelas') ? 'background:var(--primary);color:#fff' : 'color:var(--text-main);background:#f8fbff' }}">
-    <span class="material-symbols-outlined text-lg">history_edu</span>
-    <span>Riwayat Kelas</span>
-  </a>
 </div>

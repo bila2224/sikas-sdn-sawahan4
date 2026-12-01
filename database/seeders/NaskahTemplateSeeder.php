@@ -18,6 +18,37 @@ class NaskahTemplateSeeder extends Seeder
         // agar sesuai 100% dengan dokumen resmi SDN Sawahan IV/343
         Konten::where('jenis', 'surat_template')->delete();
 
+        // Format Kop Surat Resmi Standar SDN Sawahan IV/343 (Kop surat Sawahan 4 2026.docx)
+        $kopSuratHtml = <<<'KOP'
+<table style="width: 100%; border-collapse: collapse;">
+  <tr>
+    <td style="width: 85px; text-align: center; vertical-align: middle;">
+      <img src="/images/kop-logo-surabaya.png?v=2" 
+           alt="Logo Pemerintah Kota Surabaya" 
+           style="height: 78px; width: auto; object-fit: contain; display: inline-block;">
+    </td>
+    <td style="text-align: center; vertical-align: middle; padding: 0 8px;">
+      <div style="font-size: 13pt; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; line-height: 1.2;">PEMERINTAH KOTA SURABAYA</div>
+      <div style="font-size: 13pt; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; line-height: 1.2;">DINAS PENDIDIKAN</div>
+      <div style="font-size: 15pt; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; line-height: 1.3; color: #0288d1;">SEKOLAH DASAR NEGERI SAWAHAN IV/343</div>
+      <div style="font-size: 9.5pt; font-family: 'Arial', sans-serif; margin-top: 3px; line-height: 1.3; color: #333;">
+        JL. Kedung Anyar VII / 58 Telp. ( 031 ) 547 0382 SURABAYA 60251
+      </div>
+      <div style="font-size: 9.5pt; font-family: 'Arial', sans-serif; line-height: 1.3; color: #333;">
+        Email: sdn_sawahan4@yahoo.co.id &bull; Website: sdnsawahan4sby.sch.id
+      </div>
+    </td>
+    <td style="width: 85px; text-align: center; vertical-align: middle;">
+      <img src="/images/kop-logo-sekolah.png?v=2" 
+           alt="Logo SDN Sawahan IV/343" 
+           style="height: 78px; width: auto; object-fit: contain; display: inline-block;">
+    </td>
+  </tr>
+</table>
+<div class="kop-divider" style="height: 2px; background: #000; margin-top: 6px;"></div>
+<div class="kop-divider" style="height: 1px; background: #000; margin-top: 2px;"></div>
+KOP;
+
         $templates = [
             // =========================================================================
             // KATEGORI 1: SURAT KETERANGAN (7 Template)
@@ -178,11 +209,9 @@ HTML
                 'kategori'      => 'Surat Keterangan',
                 'ukuran_kertas' => 'F4',
                 'isi'           => <<<'HTML'
-<table style="width: 100%; margin-bottom: 12px; font-size: 10pt; border-collapse: collapse;">
-    <tr><td style="width: 180px;">Nomor Statistik Sekolah (NSS)</td><td style="width: 15px;">:</td><td><strong>101056001343</strong></td></tr>
-    <tr><td>Nama Sekolah</td><td>:</td><td><strong>SDN Sawahan IV/343</strong></td></tr>
-    <tr><td>Alamat</td><td>:</td><td>Jl. Kedung Anyar VII / 58 Surabaya</td></tr>
-</table>
+<div style="margin-bottom: 12px; font-size: 10pt;">
+    <strong>Nomor Statistik Sekolah (NSS) : 101056001343</strong>
+</div>
 
 <div style="text-align: center; margin: 18px 0;">
     <h3 style="margin: 0; font-size: 13pt; font-weight: 700; text-decoration: underline; text-transform: uppercase; letter-spacing: 1px;">SURAT KETERANGAN PINDAH SEKOLAH</h3>
@@ -763,6 +792,7 @@ HTML
                 'jenis'         => 'surat_template',
                 'kategori'      => $t['kategori'],
                 'ukuran_kertas' => $t['ukuran_kertas'] ?? 'A4',
+                'kop_html'      => $kopSuratHtml,
                 'isi'           => $t['isi'],
                 'published'     => true,
                 'dibuat_oleh'   => $adminId,

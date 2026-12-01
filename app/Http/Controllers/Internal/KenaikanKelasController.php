@@ -189,6 +189,10 @@ class KenaikanKelasController extends Controller
                 if (! $siswa || ! $siswa->kelas) continue;
 
                 $kelasAsal = $siswa->kelas;
+                // Abaikan jika siswa sudah tidak berada di tahun ajaran asal (mis. double-submit)
+                if ((int) $kelasAsal->tahun_ajaran_id !== (int) $tahunAjaranAsalId) {
+                    continue;
+                }
 
                 if ($keputusan === 'tinggal') {
                     $kelasTujuan = $this->cariAtauBuatKelas($kelasAsal->tingkat, $kelasAsal->rombel, $tahunAjaranTujuan->id, $kelasAsal->wali_kelas_id);
@@ -197,11 +201,7 @@ class KenaikanKelasController extends Controller
                         'status'   => 'aktif',
                     ]);
 
-                    RiwayatKelas::create([
-                        'siswa_id' => $siswa->id, 'kelas_id' => $kelasAsal->id,
-                        'tahun_ajaran_id' => $tahunAjaranAsalId, 'status_naik' => 'tinggal',
-                        'tgl_proses' => now(), 'diproses_oleh' => auth()->id(),
-                    ]);
+                    $this->catatRiwayatKelas($siswa->id, $kelasAsal->id, $tahunAjaranAsalId, 'tinggal');
                     $ringkasan['tinggal']++;
                 } elseif ($kelasAsal->tingkat >= 6) {
                     // Lulus -> otomatis jadi alumni, tetap simpan kelas kelulusannya agar tercatat di Data Siswa
@@ -215,11 +215,7 @@ class KenaikanKelasController extends Controller
                         ]
                     );
 
-                    RiwayatKelas::create([
-                        'siswa_id' => $siswa->id, 'kelas_id' => $kelasAsal->id,
-                        'tahun_ajaran_id' => $tahunAjaranAsalId, 'status_naik' => 'lulus',
-                        'tgl_proses' => now(), 'diproses_oleh' => auth()->id(),
-                    ]);
+                    $this->catatRiwayatKelas($siswa->id, $kelasAsal->id, $tahunAjaranAsalId, 'lulus');
                     $ringkasan['lulus']++;
                 } else {
                     $kelasTujuan = $this->cariAtauBuatKelas($kelasAsal->tingkat + 1, $kelasAsal->rombel, $tahunAjaranTujuan->id, null);
@@ -228,11 +224,7 @@ class KenaikanKelasController extends Controller
                         'status'   => 'aktif',
                     ]);
 
-                    RiwayatKelas::create([
-                        'siswa_id' => $siswa->id, 'kelas_id' => $kelasAsal->id,
-                        'tahun_ajaran_id' => $tahunAjaranAsalId, 'status_naik' => 'naik',
-                        'tgl_proses' => now(), 'diproses_oleh' => auth()->id(),
-                    ]);
+                    $this->catatRiwayatKelas($siswa->id, $kelasAsal->id, $tahunAjaranAsalId, 'naik');
                     $ringkasan['naik']++;
                 }
             }
@@ -252,6 +244,22 @@ class KenaikanKelasController extends Controller
         }
 
         return view('internal.kenaikan-kelas.selesai', ['ringkasan' => $ringkasan]);
+    }
+
+    private function catatRiwayatKelas(int $siswaId, int $kelasId, int $tahunAjaranId, string $statusNaik): void
+    {
+        RiwayatKelas::updateOrCreate(
+            [
+                'siswa_id'        => $siswaId,
+                'tahun_ajaran_id' => $tahunAjaranId,
+            ],
+            [
+                'kelas_id'      => $kelasId,
+                'status_naik'   => $statusNaik,
+                'tgl_proses'    => now(),
+                'diproses_oleh' => auth()->id(),
+            ]
+        );
     }
 
     private function cariAtauBuatKelas(int $tingkat, string $rombel, int $tahunAjaranId, ?int $waliKelasId): Kelas

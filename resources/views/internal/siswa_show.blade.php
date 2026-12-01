@@ -22,7 +22,21 @@
         <p>NIS {{ $siswa->nis }} · NISN {{ $siswa->nisn }}{{ $siswa->nik ? ' · NIK '.$siswa->nik : '' }}</p>
       </div>
     </div>
-    <a href="{{ route('portal.siswa.edit', $siswa->id) }}" class="ph-tag" style="text-decoration:none">✏️ Edit Data</a>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <a href="{{ route('portal.siswa.index') }}"
+         class="ph-tag"
+         style="text-decoration:none;display:inline-flex;align-items:center;gap:4px">
+        <span class="material-symbols-outlined" style="font-size:16px">arrow_back</span>
+        <span>Kembali ke Daftar Siswa</span>
+      </a>
+      <button type="button"
+              onclick="bukaModalRiwayatKelas({{ \Illuminate\Support\Js::from(\App\Http\Controllers\Internal\SiswaController::riwayatModalData($siswa)) }})"
+              class="ph-tag"
+              style="border:none;cursor:pointer;background:#eef4ff;color:#0b4d8c;font-weight:700">
+        📜 Riwayat Kelas ({{ $siswa->riwayatKelas->count() }})
+      </button>
+      <a href="{{ route('portal.siswa.edit', $siswa->id) }}" class="ph-tag" style="text-decoration:none">✏️ Edit Data</a>
+    </div>
   </div>
 </div>
 
@@ -135,4 +149,6 @@
     </form>
   </div>
 </div>
+
+@include('internal._siswa_riwayat_modal', ['showDetailLink' => false])
 @endsection

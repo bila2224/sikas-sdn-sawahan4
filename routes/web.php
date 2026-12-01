@@ -60,7 +60,6 @@ Route::middleware('auth')->prefix('portal')->name('portal.')->group(function () 
 
     Route::middleware('role:Admin,Guru Biasa')->group(function () {
         Route::get('/siswa', [SiswaController::class, 'index'])->name('siswa.index');
-        Route::get('/siswa/riwayat-kelas', [SiswaController::class, 'riwayatKelas'])->name('siswa.riwayat-kelas');
         Route::get('/siswa/export', [SiswaController::class, 'export'])->name('siswa.export');
         Route::get('/siswa/import/form', [SiswaController::class, 'importForm'])->name('siswa.import.form');
         Route::get('/siswa/import/template', [SiswaController::class, 'importTemplate'])->name('siswa.import.template');

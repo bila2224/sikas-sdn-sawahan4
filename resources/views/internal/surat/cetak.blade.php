@@ -42,8 +42,6 @@
         }
         .kop {
             text-align: center;
-            border-bottom: 3px double #000;
-            padding-bottom: 12px;
             margin-bottom: 24px;
         }
         .kop table {
@@ -213,22 +211,26 @@
                     <table>
                         <tr>
                             <td style="width: 85px; text-align: center; vertical-align: middle;">
-                                <img src="https://upload.wikimedia.org/wikipedia/commons/9/9c/Logo_Tut_Wuri_Handayani.png" 
-                                     alt="Logo SDN Sawahan 4" 
-                                     style="width: 70px; height: auto; display: block; margin: 0 auto;"
-                                     onerror="this.style.display='none'">
+                                <img src="/images/kop-logo-surabaya.png?v=2" 
+                                     alt="Logo Pemerintah Kota Surabaya" 
+                                     style="height: 78px; width: auto; object-fit: contain; display: block; margin: 0 auto;">
                             </td>
-                            <td style="text-align: center; vertical-align: middle; padding-left: 10px;">
+                            <td style="text-align: center; vertical-align: middle; padding: 0 8px;">
                                 <h2>PEMERINTAH KOTA SURABAYA</h2>
                                 <h2>DINAS PENDIDIKAN</h2>
-                                <h1>SEKOLAH DASAR NEGERI SAWAHAN IV/343</h1>
+                                <h1 style="color: #0288d1;">SEKOLAH DASAR NEGERI SAWAHAN IV/343</h1>
                                 <p>JL. Kedung Anyar VII / 58 Telp. ( 031 ) 547 0382 SURABAYA 60251</p>
                                 <p>Email: sdn_sawahan4@yahoo.co.id &bull; Website: sdnsawahan4sby.sch.id</p>
                             </td>
+                            <td style="width: 85px; text-align: center; vertical-align: middle;">
+                                <img src="/images/kop-logo-sekolah.png?v=2" 
+                                     alt="Logo SDN Sawahan IV/343" 
+                                     style="height: 78px; width: auto; object-fit: contain; display: block; margin: 0 auto;">
+                            </td>
                         </tr>
                     </table>
-                    <div style="height: 2px; background: #000; margin-top: 4px;"></div>
-                    <div style="height: 1px; background: #000; margin-top: 1px;"></div>
+                    <div style="height: 2px; background: #000; margin-top: 6px;"></div>
+                    <div style="height: 1px; background: #000; margin-top: 2px;"></div>
                 @endif
             </div>
         @endif

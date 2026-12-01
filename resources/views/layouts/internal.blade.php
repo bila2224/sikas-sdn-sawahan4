@@ -363,20 +363,8 @@
 
       </nav>
 
-      <!-- Sidebar Bottom Info & Logout -->
-      <div class="p-4 border-t border-[#b9ddf5]/60 bg-surface-container-lowest/80 shrink-0 space-y-3">
-        
-        <!-- Status Akuntansi Card -->
-        <div class="p-3 rounded-xl bg-surface-container-low border border-[#b9ddf5]/70 shadow-2xs">
-          <div class="flex items-center gap-2 mb-1">
-            <span class="material-symbols-outlined text-[#0288d1] text-base" style="font-variation-settings: 'FILL' 1;">verified</span>
-            <span class="text-[10px] text-[#0288d1] uppercase font-bold tracking-wider">Status Akuntansi</span>
-          </div>
-          <p class="text-xs text-on-surface-variant leading-snug">
-            Buku Kas Umum Terverifikasi Kepala Sekolah.
-          </p>
-        </div>
-
+      <!-- Sidebar Bottom Logout -->
+      <div class="p-4 border-t border-[#b9ddf5]/60 bg-surface-container-lowest/80 shrink-0">
         <!-- Logout Action -->
         <form method="POST" action="{{ route('logout') }}" onsubmit="return confirm('Apakah Anda yakin ingin keluar dari Portal SIKAS?')">
           @csrf

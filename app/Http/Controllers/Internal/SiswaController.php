@@ -13,7 +13,14 @@ class SiswaController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Siswa::with('kelas', 'waliMurid');
+        $query = Siswa::with([
+            'kelas.waliKelas',
+            'kelas.tahunAjaran',
+            'waliMurid',
+            'riwayatKelas.kelas.waliKelas',
+            'riwayatKelas.tahunAjaran',
+            'riwayatKelas.pemroses',
+        ]);
 
         if ($request->filled('q')) {
             $query->where(function ($q) use ($request) {
@@ -99,32 +106,122 @@ class SiswaController extends Controller
     }
 
     /**
-     * Tab "Riwayat Kelas" — timeline perpindahan kelas tiap siswa dari tahun ke tahun.
+     * Susun payload timeline riwayat kelas untuk pop-up modal pada Daftar Siswa & Detail Siswa.
      */
-    public function riwayatKelas(Request $request)
+    public static function riwayatModalData(Siswa $s): array
     {
-        $query = Siswa::with(['riwayatKelas' => function ($r) {
-            $r->with('kelas.waliKelas', 'tahunAjaran')->orderByDesc('tahun_ajaran_id');
-        }, 'kelas.waliKelas', 'kelas.tahunAjaran']);
+        $warnaStatus = [
+            'aktif'         => ['#e8f8f0', '#1a7a4a'],
+            'mutasi_masuk'  => ['#e6f1fb', '#1a5276'],
+            'mutasi_keluar' => ['#fef3e2', '#8a5a00'],
+            'lulus'         => ['#fde8e8', '#8a1a1a'],
+            'nonaktif'      => ['#f1f1f1', '#6b7280'],
+        ][$s->status] ?? ['#f1f1f1', '#6b7280'];
 
-        if ($request->filled('q')) {
-            $query->where(function ($q) use ($request) {
-                $q->where('nama_lengkap', 'like', '%' . $request->q . '%')
-                  ->orWhere('nis', 'like', '%' . $request->q . '%');
-            });
+        $statusStyles = [
+            'naik'    => ['label' => 'Naik Kelas',    'bg' => '#e8f8f0', 'color' => '#1a7a4a', 'dot' => '#16a34a'],
+            'tinggal' => ['label' => 'Tinggal Kelas', 'bg' => '#fde8e8', 'color' => '#8a1a1a', 'dot' => '#dc2626'],
+            'lulus'   => ['label' => 'Lulus',         'bg' => '#e0f2fe', 'color' => '#0369a1', 'dot' => '#0284c7'],
+            'masuk'   => ['label' => 'Mutasi Masuk',  'bg' => '#eef2ff', 'color' => '#3730a3', 'dot' => '#4f46e5'],
+        ];
+
+        $riwayatSorted = $s->riwayatKelas->sortByDesc(function ($r) {
+            $taNama = $r->tahunAjaran?->nama ?? '';
+            $tgl = $r->tgl_proses?->timestamp ?? 0;
+            return sprintf('%s-%012d-%010d', $taNama, $tgl, $r->id);
+        })->values();
+
+        $timeline = [];
+        $sedangAktif = in_array($s->status, ['aktif', 'mutasi_masuk'], true);
+        $skipRiwayatId = null;
+
+        if ($sedangAktif && $s->kelas) {
+            $tinggalDiKelasAktif = $riwayatSorted->first(fn ($r) =>
+                $r->kelas_id === $s->kelas_id
+                && $r->tahun_ajaran_id === $s->kelas->tahun_ajaran_id
+                && $r->status_naik === 'tinggal'
+            );
+
+            if ($tinggalDiKelasAktif) {
+                $skipRiwayatId = $tinggalDiKelasAktif->id;
+            }
+
+            $taNama = $s->kelas->tahunAjaran?->nama;
+            $timeline[] = [
+                'periode'     => ($taNama ? "{$taNama} — " : '') . 'Sekarang',
+                'kelas'       => 'Kelas ' . $s->kelas->tingkat . $s->kelas->rombel,
+                'wali_kelas'  => $s->kelas->waliKelas?->nama_lengkap ?? '-',
+                'badge'       => $tinggalDiKelasAktif ? 'Aktif · Tinggal Kelas' : 'Aktif',
+                'badge_bg'    => $tinggalDiKelasAktif ? '#fde8e8' : '#e8f8f0',
+                'badge_color' => $tinggalDiKelasAktif ? '#8a1a1a' : '#1a7a4a',
+                'dot_color'   => $tinggalDiKelasAktif ? '#dc2626' : '#0288d1',
+                'meta'        => null,
+            ];
         }
 
-        if ($request->filled('kelas_id')) {
-            $query->where('kelas_id', $request->kelas_id);
+        foreach ($riwayatSorted as $r) {
+            if ($skipRiwayatId && $r->id === $skipRiwayatId) {
+                continue;
+            }
+
+            $style = $statusStyles[$r->status_naik] ?? [
+                'label' => ucfirst(str_replace('_', ' ', (string) $r->status_naik)),
+                'bg'    => '#f1f5f9',
+                'color' => '#475569',
+                'dot'   => '#64748b',
+            ];
+
+            $taLabel = $r->tahunAjaran
+                ? trim($r->tahunAjaran->nama . ($r->tahunAjaran->semester ? ' (' . $r->tahunAjaran->semester . ')' : ''))
+                : '-';
+
+            $metaParts = [];
+            if ($r->tgl_proses) {
+                $metaParts[] = 'Diproses ' . $r->tgl_proses->translatedFormat('d M Y');
+            }
+            if ($r->pemroses?->nama) {
+                $metaParts[] = 'oleh ' . $r->pemroses->nama;
+            }
+
+            $timeline[] = [
+                'periode'     => $taLabel,
+                'kelas'       => $r->kelas ? ('Kelas ' . $r->kelas->tingkat . $r->kelas->rombel) : '-',
+                'wali_kelas'  => $r->kelas?->waliKelas?->nama_lengkap ?? '-',
+                'badge'       => $style['label'],
+                'badge_bg'    => $style['bg'],
+                'badge_color' => $style['color'],
+                'dot_color'   => $style['dot'],
+                'meta'        => $metaParts ? implode(' ', $metaParts) : null,
+            ];
         }
 
-        $tahunAjaranAktif = \App\Models\TahunAjaran::where('status', 'aktif')->first();
+        if (empty($timeline) && $s->kelas) {
+            $taNama = $s->kelas->tahunAjaran?->nama ?? '-';
+            $timeline[] = [
+                'periode'     => $taNama,
+                'kelas'       => 'Kelas ' . $s->kelas->tingkat . $s->kelas->rombel,
+                'wali_kelas'  => $s->kelas->waliKelas?->nama_lengkap ?? '-',
+                'badge'       => self::labelStatus($s->status),
+                'badge_bg'    => $warnaStatus[0],
+                'badge_color' => $warnaStatus[1],
+                'dot_color'   => $warnaStatus[1],
+                'meta'        => null,
+            ];
+        }
 
-        return view('internal.siswa_riwayat_kelas', [
-            'siswa'       => $query->orderBy('nama_lengkap')->paginate(10)->withQueryString(),
-            'daftarKelas' => Kelas::when($tahunAjaranAktif, fn($q) => $q->where('tahun_ajaran_id', $tahunAjaranAktif->id))
-                ->orderBy('tingkat')->orderBy('rombel')->get(),
-        ]);
+        return [
+            'id'             => $s->id,
+            'nama_lengkap'   => $s->nama_lengkap,
+            'nis'            => $s->nis,
+            'nisn'           => $s->nisn,
+            'wali_murid'     => optional($s->waliMurid->first())->nama_wali ?? '-',
+            'kelas_sekarang' => $s->kelas ? ($s->kelas->tingkat . $s->kelas->rombel) : '-',
+            'status_label'   => self::labelStatus($s->status),
+            'status_bg'      => $warnaStatus[0],
+            'status_color'   => $warnaStatus[1],
+            'detail_url'     => route('portal.siswa.show', $s->id),
+            'timeline'       => $timeline,
+        ];
     }
 
     private function rentangKelas(): string
@@ -179,7 +276,14 @@ class SiswaController extends Controller
 
     public function show(Siswa $siswa)
     {
-        $siswa->load('kelas', 'waliMurid');
+        $siswa->load([
+            'kelas.waliKelas',
+            'kelas.tahunAjaran',
+            'waliMurid',
+            'riwayatKelas.kelas.waliKelas',
+            'riwayatKelas.tahunAjaran',
+            'riwayatKelas.pemroses',
+        ]);
 
         return view('internal.siswa_show', compact('siswa'));
     }
