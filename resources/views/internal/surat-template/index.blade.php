@@ -36,8 +36,19 @@
     </div>
   @endif
 
+  @php
+    $categoryIcons = [
+      'Surat Keterangan' => 'description',
+      'Surat Permohonan' => 'contact_mail',
+      'Surat Pernyataan' => 'verified',
+      'Surat Tugas'      => 'assignment_ind',
+      'Surat Pengantar'  => 'forward_to_inbox',
+      'Surat Undangan'   => 'mail',
+    ];
+  @endphp
+
   <!-- Category Filter Cards -->
-  <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+  <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3">
     <a href="{{ route('portal.surat-template.index') }}" 
        class="bg-white rounded-xl p-4 border transition-all text-center block shadow-2xs hover:shadow-xs {{ ! $kategoriDipilih ? 'border-primary ring-2 ring-primary/10' : 'border-slate-200 hover:border-slate-300' }}">
       <div class="w-10 h-10 rounded-lg bg-sky-50 text-primary flex items-center justify-center mx-auto mb-2">
@@ -50,7 +61,7 @@
       <a href="{{ route('portal.surat-template.index', ['kategori' => $kat]) }}" 
          class="bg-white rounded-xl p-4 border transition-all text-center block shadow-2xs hover:shadow-xs {{ $kategoriDipilih == $kat ? 'border-primary ring-2 ring-primary/10' : 'border-slate-200 hover:border-slate-300' }}">
         <div class="w-10 h-10 rounded-lg {{ $kategoriDipilih == $kat ? 'bg-primary text-white' : 'bg-slate-50 text-slate-600' }} flex items-center justify-center mx-auto mb-2 transition-colors">
-          <span class="material-symbols-outlined text-2xl">article</span>
+          <span class="material-symbols-outlined text-2xl">{{ $categoryIcons[$kat] ?? 'article' }}</span>
         </div>
         <div class="text-xs font-bold text-slate-800 truncate" title="{{ $kat }}">{{ $kat }}</div>
         <div class="text-[11px] text-slate-400 mt-0.5">{{ $jumlahPerKategori[$kat] ?? 0 }} template</div>

@@ -677,7 +677,7 @@
                   </div>
                   <div class="min-w-0 flex-1">
                     <h3 class="font-extrabold text-sm text-on-surface group-hover:text-primary transition-colors truncate">
-                      {{ $siswa->nama_lengkap ?? '-' }}
+                      {{ preg_replace('/\s*\([1-6][A-Za-z]\)$/', '', $siswa->nama_lengkap ?? '-') }}
                     </h3>
                     <p class="text-[11px] text-slate-500 font-mono mt-0.5 truncate">
                       NIS: {{ $siswa->nis ?? '-' }} • NISN: {{ $siswa->nisn ?? '-' }}
@@ -746,7 +746,7 @@
                     </div>
                   @endif
                 </div>
-                <h3 class="font-extrabold text-lg text-white leading-tight">{{ $siswa->nama_lengkap ?? '-' }}</h3>
+                <h3 class="font-extrabold text-lg text-white leading-tight">{{ preg_replace('/\s*\([1-6][A-Za-z]\)$/', '', $siswa->nama_lengkap ?? '-') }}</h3>
                 <p class="text-xs text-white/80 mt-1">NISN: {{ $siswa->nisn ?? '-' }} • Lulusan Th. {{ $a->angkatan }}</p>
               </div>
 
@@ -815,32 +815,6 @@
         <p class="text-xs text-slate-500 mt-1">Data lulusan dan persebaran sekolah lanjutan akan muncul setelah proses kelulusan.</p>
       </div>
     @endif
-
-    <!-- Closing Banner: Navigasi Informasi & Kunjungan -->
-    <div class="mt-12 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-primary to-shield-sky-vibrant text-white shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-6">
-      <div class="space-y-1.5 max-w-xl">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-white text-[11px] font-bold uppercase tracking-wider">
-          <span class="material-symbols-outlined text-[15px]">contact_support</span>
-          Layanan Informasi &amp; Kunjungan
-        </span>
-        <h3 class="text-lg sm:text-xl font-extrabold tracking-tight">
-          Ingin Berkonsultasi atau Mengenal Sekolah Lebih Dekat?
-        </h3>
-        <p class="text-xs sm:text-sm text-white/90 leading-relaxed">
-          Pelayanan Tata Usaha &amp; front office kami buka Senin &ndash; Jumat (07.00 &ndash; 15.00 WIB). Rincian kontak resmi, nomor telepon, dan denah lokasi peta sekolah dapat Anda temukan pada area navigasi footer di bawah.
-        </p>
-      </div>
-      <div class="flex flex-wrap items-center gap-3 shrink-0">
-        <a href="{{ route('profil') }}" class="px-5 py-2.5 rounded-xl bg-white text-primary font-bold text-xs shadow-md hover:bg-surface-ice-soft transition-all flex items-center gap-1.5">
-          <span class="material-symbols-outlined text-[16px]">info</span>
-          <span>Profil Lengkap &amp; Dapodik</span>
-        </a>
-        <a href="{{ route('guru.index') }}" class="px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-bold text-xs backdrop-blur-sm transition-all flex items-center gap-1.5">
-          <span class="material-symbols-outlined text-[16px]">groups</span>
-          <span>Direktori Guru</span>
-        </a>
-      </div>
-    </div>
 
   </div>
 </section>

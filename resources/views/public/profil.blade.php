@@ -7,22 +7,26 @@
 <!-- ========================================================
      HERO / TITLE BANNER
 ======================================================== -->
-<section class="relative w-full overflow-hidden bg-gradient-to-b from-surface-ice-light via-surface-container-low to-surface py-12 sm:py-16 border-b border-border-ice-subtle">
-  <div class="absolute -top-32 -right-24 w-96 h-96 rounded-full bg-shield-sky-bright/20 blur-3xl pointer-events-none"></div>
-  <div class="absolute -bottom-24 -left-20 w-80 h-80 rounded-full bg-secondary-container/25 blur-3xl pointer-events-none"></div>
+<section class="relative w-full overflow-hidden bg-slate-950 text-white py-14 sm:py-20 border-b border-border-ice-subtle">
+  <!-- Background Image with Overlay -->
+  <div class="absolute inset-0 z-0">
+    <img src="{{ asset('images/profil-hero.jpg') }}" alt="SDN Sawahan IV Surabaya" class="w-full h-full object-cover brightness-105" style="object-position: center 85%;" />
+    <!-- Gradien ekstra tipis agar foto cerah maksimal dan sisi kiri (guru) tidak gelap -->
+    <div class="absolute inset-0 bg-gradient-to-r from-slate-950/40 via-slate-950/15 to-transparent"></div>
+  </div>
 
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
     <!-- Breadcrumb & Badges -->
     <div class="flex items-center gap-2 flex-wrap mb-4">
-      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-primary font-bold text-xs uppercase border border-border-ice-subtle shadow-xs">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900/80 backdrop-blur-md text-sky-400 font-bold text-xs uppercase border border-sky-500/30 shadow-md">
         <span class="material-symbols-outlined text-[15px]">verified</span>
         Terakreditasi A (Unggul)
       </span>
-      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-adiwiyata-light text-tertiary font-bold text-xs uppercase border border-tertiary-fixed-dim/40 shadow-xs">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900/80 backdrop-blur-md text-emerald-400 font-bold text-xs uppercase border border-emerald-500/30 shadow-md">
         <span class="material-symbols-outlined text-[15px]">school</span>
         NPSN: 20553954
       </span>
-      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-slate-700 font-bold text-xs uppercase border border-border-ice-subtle shadow-xs">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900/80 backdrop-blur-md text-slate-200 font-bold text-xs uppercase border border-white/20 shadow-md">
         <span class="material-symbols-outlined text-[15px]">history_edu</span>
         Berdiri Sejak 1970
       </span>
@@ -30,36 +34,36 @@
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
       <div class="lg:col-span-8 flex flex-col gap-3">
-        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-on-surface tracking-tight leading-tight">
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
           Profil Satuan Pendidikan <br/>
-          <span class="text-primary">SDN Sawahan IV/343 Surabaya</span>
+          <span class="text-sky-300 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">SDN Sawahan IV/343 Surabaya</span>
         </h1>
-        <p class="text-sm sm:text-base text-slate-600 font-normal leading-relaxed max-w-3xl">
+        <p class="text-sm sm:text-base text-white font-medium leading-relaxed max-w-3xl drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
           Lembaga pendidikan dasar negeri unggulan di jantung Kecamatan Sawahan yang berdedikasi membentuk generasi bertakwa, berdaya saing global, berkarakter Profil Pelajar Pancasila, dan berbudaya lingkungan hidup Adiwiyata.
         </p>
       </div>
 
       <!-- Metric Highlights Bento -->
       <div class="lg:col-span-4 grid grid-cols-2 gap-3">
-        <div class="bg-white p-4 rounded-2xl flex flex-col gap-1 shadow-sm border border-border-ice-subtle hover:border-primary transition-all">
-          <span class="material-symbols-outlined text-primary text-3xl">workspace_premium</span>
-          <span class="font-extrabold text-base text-on-surface">Akreditasi A</span>
-          <span class="text-[11px] text-slate-500">BAN S/M Kemendikbud</span>
+        <div class="bg-slate-900/75 hover:bg-slate-900/90 backdrop-blur-md p-4 rounded-2xl flex flex-col gap-1 shadow-lg border border-white/15 hover:border-sky-400 transition-all">
+          <span class="material-symbols-outlined text-sky-400 text-3xl">workspace_premium</span>
+          <span class="font-extrabold text-base text-white">Akreditasi A</span>
+          <span class="text-[11px] text-slate-300">BAN S/M Kemendikbud</span>
         </div>
-        <div class="bg-white p-4 rounded-2xl flex flex-col gap-1 shadow-sm border border-border-ice-subtle hover:border-tertiary transition-all">
-          <span class="material-symbols-outlined text-tertiary text-3xl">eco</span>
-          <span class="font-extrabold text-base text-on-surface">Adiwiyata</span>
-          <span class="text-[11px] text-tertiary font-medium">Budaya Lingkungan</span>
+        <div class="bg-slate-900/75 hover:bg-slate-900/90 backdrop-blur-md p-4 rounded-2xl flex flex-col gap-1 shadow-lg border border-white/15 hover:border-emerald-400 transition-all">
+          <span class="material-symbols-outlined text-emerald-400 text-3xl">eco</span>
+          <span class="font-extrabold text-base text-white">Adiwiyata</span>
+          <span class="text-[11px] text-emerald-300 font-medium">Budaya Lingkungan</span>
         </div>
-        <div class="bg-white p-4 rounded-2xl flex flex-col gap-1 shadow-sm border border-border-ice-subtle hover:border-secondary transition-all">
-          <span class="material-symbols-outlined text-secondary text-3xl">groups</span>
-          <span class="font-extrabold text-base text-on-surface">1970</span>
-          <span class="text-[11px] text-slate-500">Dedikasi 54+ Tahun</span>
+        <div class="bg-slate-900/75 hover:bg-slate-900/90 backdrop-blur-md p-4 rounded-2xl flex flex-col gap-1 shadow-lg border border-white/15 hover:border-amber-400 transition-all">
+          <span class="material-symbols-outlined text-amber-400 text-3xl">groups</span>
+          <span class="font-extrabold text-base text-white">1970</span>
+          <span class="text-[11px] text-slate-300">Dedikasi 54+ Tahun</span>
         </div>
-        <div class="bg-white p-4 rounded-2xl flex flex-col gap-1 shadow-sm border border-border-ice-subtle hover:border-primary transition-all">
-          <span class="material-symbols-outlined text-primary text-3xl">domain</span>
-          <span class="font-extrabold text-base text-on-surface">Negeri</span>
-          <span class="text-[11px] text-slate-500">Pemkot Surabaya</span>
+        <div class="bg-slate-900/75 hover:bg-slate-900/90 backdrop-blur-md p-4 rounded-2xl flex flex-col gap-1 shadow-lg border border-white/15 hover:border-sky-400 transition-all">
+          <span class="material-symbols-outlined text-sky-400 text-3xl">domain</span>
+          <span class="font-extrabold text-base text-white">Negeri</span>
+          <span class="text-[11px] text-slate-300">Pemkot Surabaya</span>
         </div>
       </div>
     </div>
@@ -204,10 +208,6 @@
 <section class="py-16 bg-gradient-to-b from-surface-ice-soft to-white border-t border-border-ice-subtle scroll-mt-24" id="fasilitas">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center max-w-2xl mx-auto mb-12">
-      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-border-ice-subtle text-primary font-bold text-xs uppercase tracking-wider mb-2 shadow-xs">
-        <span class="material-symbols-outlined text-[16px]">domain</span>
-        Sarana &amp; Prasarana
-      </div>
       <h2 class="text-2xl sm:text-3xl font-extrabold text-on-surface tracking-tight">
         Fasilitas Penunjang Pembelajaran Berkelanjutan
       </h2>
@@ -218,7 +218,7 @@
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
       <div class="bg-white rounded-3xl p-5 border border-border-ice-subtle shadow-sm hover:border-primary transition-all flex flex-col gap-3 group">
-        <div class="w-full h-36 rounded-2xl overflow-hidden bg-slate-100 border border-border-ice-subtle/60">
+        <div class="w-full h-40 rounded-2xl overflow-hidden bg-slate-100 border border-border-ice-subtle/60">
           <img src="{{ asset('images/fasilitas/greenhouse.jpg') }}" alt="Green House & Biopori" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"/>
         </div>
         <div class="flex items-center gap-2">
@@ -231,20 +231,7 @@
       </div>
 
       <div class="bg-white rounded-3xl p-5 border border-border-ice-subtle shadow-sm hover:border-primary transition-all flex flex-col gap-3 group">
-        <div class="w-full h-36 rounded-2xl overflow-hidden bg-slate-100 border border-border-ice-subtle/60">
-          <img src="{{ asset('images/fasilitas/lab-komputer.jpg') }}" alt="Laboratorium TIK Digital" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"/>
-        </div>
-        <div class="flex items-center gap-2">
-          <div class="w-8 h-8 rounded-lg bg-sky-50 text-primary flex items-center justify-center font-bold shrink-0">
-            <span class="material-symbols-outlined text-[20px]">computer</span>
-          </div>
-          <h4 class="font-bold text-sm text-on-surface">Laboratorium TIK Digital</h4>
-        </div>
-        <p class="text-xs text-slate-600 leading-relaxed">Dilengkapi perangkat komputer dan internet memadai untuk Asesmen Nasional Berbasis Komputer (ANBK).</p>
-      </div>
-
-      <div class="bg-white rounded-3xl p-5 border border-border-ice-subtle shadow-sm hover:border-primary transition-all flex flex-col gap-3 group">
-        <div class="w-full h-36 rounded-2xl overflow-hidden bg-slate-100 border border-border-ice-subtle/60">
+        <div class="w-full h-40 rounded-2xl overflow-hidden bg-slate-100 border border-border-ice-subtle/60">
           <img src="{{ asset('images/fasilitas/perpustakaan.jpg') }}" alt="Perpustakaan Ramah Anak" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"/>
         </div>
         <div class="flex items-center gap-2">
@@ -257,7 +244,7 @@
       </div>
 
       <div class="bg-white rounded-3xl p-5 border border-border-ice-subtle shadow-sm hover:border-primary transition-all flex flex-col gap-3 group">
-        <div class="w-full h-36 rounded-2xl overflow-hidden bg-slate-100 border border-border-ice-subtle/60">
+        <div class="w-full h-40 rounded-2xl overflow-hidden bg-slate-100 border border-border-ice-subtle/60">
           <img src="{{ asset('images/fasilitas/lapangan.jpg') }}" alt="Lapangan Olahraga & Upacara" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"/>
         </div>
         <div class="flex items-center gap-2">
@@ -267,6 +254,19 @@
           <h4 class="font-bold text-sm text-on-surface">Lapangan Olahraga &amp; Upacara</h4>
         </div>
         <p class="text-xs text-slate-600 leading-relaxed">Area terbuka luas untuk upacara bendera, senam bersama, ekstrakurikuler futsal, dan pentas seni.</p>
+      </div>
+
+      <div class="bg-white rounded-3xl p-5 border border-border-ice-subtle shadow-sm hover:border-primary transition-all flex flex-col gap-3 group">
+        <div class="w-full h-40 rounded-2xl overflow-hidden bg-slate-100 border border-border-ice-subtle/60">
+          <img src="{{ asset('images/fasilitas/kantin-sehat.jpg') }}" alt="Kantin Sehat" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"/>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-rose-50 text-rose-500 flex items-center justify-center font-bold shrink-0">
+            <span class="material-symbols-outlined text-[20px]">restaurant</span>
+          </div>
+          <h4 class="font-bold text-sm text-on-surface">Kantin Sehat</h4>
+        </div>
+        <p class="text-xs text-slate-600 leading-relaxed">Penyediaan aneka makanan dan jajanan bergizi seimbang, higienis, serta ramah anak bebas bahan berbahaya.</p>
       </div>
     </div>
   </div>

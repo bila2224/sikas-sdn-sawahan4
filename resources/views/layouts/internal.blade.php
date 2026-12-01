@@ -92,7 +92,7 @@
 
     // Active status for navigation groups
     $aktifCms = request()->routeIs('portal.cms.beranda.*', 'portal.cms.profil.*', 'portal.cms.guru.*', 'portal.cms.berita.*', 'portal.cms.alumni.*');
-    $aktifAkademik = request()->routeIs('portal.siswa.*', 'portal.presensi.*', 'portal.kenaikan-kelas.*', 'portal.ijazah.*', 'portal.mbr.*', 'portal.prestasi.*');
+    $aktifAkademik = request()->routeIs('portal.siswa.*', 'portal.presensi.*', 'portal.kenaikan-kelas.*', 'portal.ijazah.*', 'portal.prestasi.*');
     $aktifGuru = request()->routeIs('portal.guru.*', 'portal.dokumen-guru.*', 'portal.izin-guru.*');
     $aktifSarpras = request()->routeIs('portal.sarpras.*', 'portal.kategori-sarpras.*', 'portal.peminjaman-sarpras.*');
     $aktifPengaturan = request()->routeIs('portal.kelas.*', 'portal.tahun-ajaran.*', 'portal.pengaturan-sekolah.*');
@@ -226,10 +226,6 @@
             <a href="{{ route('portal.ijazah.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium {{ request()->routeIs('portal.ijazah.*') ? 'bg-primary text-white font-bold' : 'text-on-surface-variant hover:text-primary hover:bg-sky-50' }}">
               <span class="material-symbols-outlined text-base">workspace_premium</span>
               <span>Ijazah Digital</span>
-            </a>
-            <a href="{{ route('portal.mbr.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium {{ request()->routeIs('portal.mbr.*') ? 'bg-primary text-white font-bold' : 'text-on-surface-variant hover:text-primary hover:bg-sky-50' }}">
-              <span class="material-symbols-outlined text-base">card_giftcard</span>
-              <span>Data GAMIS</span>
             </a>
             <a href="{{ route('portal.prestasi.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium {{ request()->routeIs('portal.prestasi.*') ? 'bg-primary text-white font-bold' : 'text-on-surface-variant hover:text-primary hover:bg-sky-50' }}">
               <span class="material-symbols-outlined text-base">military_tech</span>
@@ -368,20 +364,8 @@
 
       </nav>
 
-      <!-- Sidebar Bottom Info & Logout -->
-      <div class="p-4 border-t border-[#b9ddf5]/60 bg-surface-container-lowest/80 shrink-0 space-y-3">
-        
-        <!-- Status Akuntansi Card -->
-        <div class="p-3 rounded-xl bg-surface-container-low border border-[#b9ddf5]/70 shadow-2xs">
-          <div class="flex items-center gap-2 mb-1">
-            <span class="material-symbols-outlined text-[#0288d1] text-base" style="font-variation-settings: 'FILL' 1;">verified</span>
-            <span class="text-[10px] text-[#0288d1] uppercase font-bold tracking-wider">Status Akuntansi</span>
-          </div>
-          <p class="text-xs text-on-surface-variant leading-snug">
-            Buku Kas Umum Terverifikasi Kepala Sekolah.
-          </p>
-        </div>
-
+      <!-- Sidebar Bottom Logout -->
+      <div class="p-4 border-t border-[#b9ddf5]/60 bg-surface-container-lowest/80 shrink-0">
         <!-- Logout Action -->
         <form method="POST" action="{{ route('logout') }}" onsubmit="return confirm('Apakah Anda yakin ingin keluar dari Portal SIKAS?')">
           @csrf

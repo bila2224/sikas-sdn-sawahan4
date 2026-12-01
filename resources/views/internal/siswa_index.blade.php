@@ -163,6 +163,10 @@
           <td>
             <a href="{{ route('portal.siswa.edit', $s->id) }}" title="Edit" style="margin-right:6px;text-decoration:none">✏️</a>
             <a href="{{ route('portal.siswa.show', $s->id) }}" title="Detail" style="margin-right:6px;text-decoration:none">👁️</a>
+            <button type="button"
+                    onclick="bukaModalRiwayatKelas({{ \Illuminate\Support\Js::from(\App\Http\Controllers\Internal\SiswaController::riwayatModalData($s)) }})"
+                    title="Riwayat Kelas"
+                    style="background:none;border:none;cursor:pointer;padding:0;margin-right:6px">🕒</button>
             <form method="POST" action="{{ route('portal.siswa.destroy', $s->id) }}" style="display:inline" onsubmit="return confirm('Hapus data siswa ini?')">
               @csrf @method('DELETE')
               <button type="submit" title="Hapus" style="background:none;border:none;cursor:pointer;padding:0">🗑️</button>
@@ -177,4 +181,6 @@
 
   <div style="margin-top:16px">{{ $siswa->links() }}</div>
 </div>
+
+@include('internal._siswa_riwayat_modal', ['showDetailLink' => true])
 @endsection

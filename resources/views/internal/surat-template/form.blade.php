@@ -47,7 +47,7 @@
         <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama Template *</label>
         <input type="text" form="formTemplate" name="judul" id="judulTemplate" 
                value="{{ old('judul', $template->judul ?? '') }}" required 
-               placeholder="cth: Berita Acara Rapat / Surat Biasa"
+               placeholder="cth: Surat Keterangan Siswa Aktif"
                class="w-full rounded-lg border-slate-200 text-xs px-3 py-2 text-slate-800 focus:ring-primary focus:border-primary shadow-2xs">
         @error('judul') <p class="text-[11px] text-rose-600 mt-1 font-semibold">{{ $message }}</p> @enderror
       </div>
@@ -57,7 +57,7 @@
         <label class="block text-xs font-bold text-slate-700 mb-1.5">Kategori Surat *</label>
         <input type="text" form="formTemplate" name="kategori" list="listKategori" 
                value="{{ old('kategori', $template->kategori ?? '') }}" required 
-               placeholder="cth: Surat Dinas / Berita Acara"
+               placeholder="cth: Surat Keterangan / Surat Permohonan"
                class="w-full rounded-lg border-slate-200 text-xs px-3 py-2 text-slate-800 focus:ring-primary focus:border-primary shadow-2xs">
         <datalist id="listKategori">
           @foreach($daftarKategori as $kat)
@@ -204,62 +204,16 @@
           <span id="badgePaperSizeTemplateText">{{ old('ukuran_kertas', $template->ukuran_kertas ?? 'A4') }} &bull; 210 &times; 297 mm</span>
         </div>
 
-        <!-- KOP RESMI SEKOLAH (EDITABLE WYSIWYG) -->
+        <!-- KOP RESMI SEKOLAH (EDITABLE WYSIWYG + KONTROL POSISI/UKURAN LOGO) -->
         @php
           $kopTemplateDisimpan = old('kop_html', $template->kop_html ?? null);
         @endphp
-        <div id="kopSuratTemplateArea" class="border-b-[3px] border-b-black pb-3 mb-6 relative group transition-all">
-          
-          <!-- Floating Edit Helper Bar (Hidden in Print) -->
-          <div class="no-print absolute -top-8 left-0 right-0 flex items-center justify-between opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity bg-slate-800 text-white text-[11px] px-3 py-1 rounded-md shadow-md z-10 select-none">
-            <div class="flex items-center gap-1.5 font-semibold text-slate-200">
-              <span class="material-symbols-outlined text-sm text-sky-400">edit_note</span>
-              <span>Kop Surat (Editable &mdash; klik teks untuk mengedit langsung)</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <button type="button" onclick="document.getElementById('inGantiLogoKopTemplate').click()" class="hover:text-sky-300 flex items-center gap-1 cursor-pointer">
-                <span class="material-symbols-outlined text-xs">image</span> Ganti Logo
-              </button>
-              <span class="text-slate-500">|</span>
-              <button type="button" onclick="resetKopTemplateDefault()" class="hover:text-amber-300 flex items-center gap-1 cursor-pointer">
-                <span class="material-symbols-outlined text-xs">restart_alt</span> Reset Default
-              </button>
-            </div>
-          </div>
-          <input type="file" id="inGantiLogoKopTemplate" accept="image/*" class="hidden" onchange="gantiLogoKopTemplate(this)">
-
-          <!-- Content of Kop Surat (Directly Editable) -->
-          <div id="kopSuratTemplateContent" contenteditable="true" spellcheck="false" 
-               class="outline-none focus:ring-1 focus:ring-sky-400/50 rounded transition-all">
-            @if(!empty(trim($kopTemplateDisimpan)))
-              {!! $kopTemplateDisimpan !!}
-            @else
-              <table style="width: 100%; border-collapse: collapse;">
-                <tr>
-                  <td style="width: 85px; text-align: center; vertical-align: middle;">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/9/9c/Logo_Tut_Wuri_Handayani.png" 
-                         alt="Logo Tut Wuri Handayani" 
-                         id="imgLogoKopTemplate"
-                         style="width: 70px; height: auto; display: block; margin: 0 auto;"
-                         onerror="this.style.display='none'">
-                  </td>
-                  <td style="text-align: center; vertical-align: middle; padding-left: 8px;">
-                    <div style="font-size: 13pt; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; line-height: 1.2;">PEMERINTAH KOTA SURABAYA</div>
-                    <div style="font-size: 13pt; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; line-height: 1.2;">DINAS PENDIDIKAN</div>
-                    <div style="font-size: 15pt; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; line-height: 1.3; color: #0288d1;">SEKOLAH DASAR NEGERI SAWAHAN 4</div>
-                    <div style="font-size: 9.5pt; font-family: 'Arial', sans-serif; margin-top: 3px; line-height: 1.3; color: #333;">
-                      Jl. Kedung Anyar VII/58, Kec. Sawahan, Kota Surabaya, Jawa Timur 60252 &bull; Telp. 031-5470382
-                    </div>
-                    <div style="font-size: 9.5pt; font-family: 'Arial', sans-serif; line-height: 1.3; color: #333;">
-                      NPSN: 20532345 &bull; Website: sdnsawahan4sby.sch.id &bull; Email: sdnsawahan4@gmail.com
-                    </div>
-                  </td>
-                </tr>
-              </table>
-              <div style="height: 1px; background: #000; margin-top: 2px;"></div>
-            @endif
-          </div>
-        </div>
+        @include('internal.surat.partials.kop-editor', [
+          'areaId'    => 'kopSuratTemplateArea',
+          'contentId' => 'kopSuratTemplateContent',
+          'kopHtml'   => $kopTemplateDisimpan,
+          'visible'   => true,
+        ])
 
         <!-- AREA TEKS TEMPLATE (WYSIWYG) -->
         <div id="editorSurat" contenteditable="true" spellcheck="false" 
@@ -279,7 +233,7 @@
         action="{{ isset($template) ? route('portal.surat-template.update', $template->id) : route('portal.surat-template.store') }}" 
         enctype="multipart/form-data" 
         id="formTemplate" 
-        onsubmit="document.getElementById('isiHidden').value = document.getElementById('editorSurat').innerHTML; document.getElementById('kopHidden').value = document.getElementById('kopSuratTemplateContent').innerHTML;">
+        onsubmit="document.getElementById('isiHidden').value = document.getElementById('editorSurat').innerHTML; document.getElementById('kopHidden').value = window.kopEditor_kopSuratTemplateContent ? window.kopEditor_kopSuratTemplateContent.getCleanHtml() : document.getElementById('kopSuratTemplateContent').innerHTML;">
     @csrf
     @if(isset($template)) @method('PUT') @endif
     <input type="hidden" name="isi" id="isiHidden">
@@ -397,62 +351,6 @@ function sisipkanGambarTemplate(input) {
   };
   reader.readAsDataURL(file);
   input.value = '';
-}
-
-// ==========================================
-// KOP SURAT (HEADER) HELPERS
-// ==========================================
-function gantiLogoKopTemplate(input) {
-  const file = input.files[0];
-  if (!file) return;
-  if (file.size > 2 * 1024 * 1024) {
-    alert('Ukuran file logo maksimal 2MB.');
-    input.value = '';
-    return;
-  }
-  const reader = new FileReader();
-  reader.onload = function(e) {
-    const kopImg = document.querySelector('#kopSuratTemplateContent img');
-    if (kopImg) {
-      kopImg.src = e.target.result;
-      kopImg.style.display = 'block';
-    }
-  };
-  reader.readAsDataURL(file);
-  input.value = '';
-}
-
-const defaultKopTemplateHtml = `<table style="width: 100%; border-collapse: collapse;">
-  <tr>
-    <td style="width: 85px; text-align: center; vertical-align: middle;">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/9/9c/Logo_Tut_Wuri_Handayani.png" 
-           alt="Logo Tut Wuri Handayani" 
-           id="imgLogoKopTemplate"
-           style="width: 70px; height: auto; display: block; margin: 0 auto;"
-           onerror="this.style.display='none'">
-    </td>
-    <td style="text-align: center; vertical-align: middle; padding-left: 8px;">
-      <div style="font-size: 13pt; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; line-height: 1.2;">PEMERINTAH KOTA SURABAYA</div>
-      <div style="font-size: 13pt; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; line-height: 1.2;">DINAS PENDIDIKAN</div>
-      <div style="font-size: 15pt; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; line-height: 1.3; color: #0288d1;">SEKOLAH DASAR NEGERI SAWAHAN 4</div>
-      <div style="font-size: 9.5pt; font-family: 'Arial', sans-serif; margin-top: 3px; line-height: 1.3; color: #333;">
-        Jl. Kedung Anyar VII/58, Kec. Sawahan, Kota Surabaya, Jawa Timur 60252 &bull; Telp. 031-5470382
-      </div>
-      <div style="font-size: 9.5pt; font-family: 'Arial', sans-serif; line-height: 1.3; color: #333;">
-        NPSN: 20532345 &bull; Website: sdnsawahan4sby.sch.id &bull; Email: sdnsawahan4@gmail.com
-      </div>
-    </td>
-  </tr>
-</table>
-<div style="height: 1px; background: #000; margin-top: 2px;"></div>`;
-
-function resetKopTemplateDefault() {
-  if (confirm('Kembalikan format kop surat ke standar resmi SDN Sawahan 4?')) {
-    const kopContent = document.getElementById('kopSuratTemplateContent');
-    if (kopContent) {
-      kopContent.innerHTML = defaultKopTemplateHtml;
-    }
-  }
 }
 
 // Inisialisasi awal saat halaman dimuat
