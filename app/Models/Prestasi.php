@@ -9,11 +9,10 @@ class Prestasi extends Model
     protected $table = 'prestasi';
     protected $fillable = [
         'siswa_id', 'kelas_id', 'nama_prestasi', 'jenis', 'tingkat', 'penyelenggara',
-        'peringkat', 'tanggal', 'tahun_ajaran_id', 'nama_pembimbing', 'keterangan', 'foto_bukti',
+        'peringkat', 'tanggal', 'tahun_ajaran_id', 'keterangan', 'foto_piala', 'foto_sertifikat',
     ];
     protected $casts = [
-        'tanggal'    => 'date',
-        'foto_bukti' => 'array',
+        'tanggal' => 'date',
     ];
 
     public function siswa()

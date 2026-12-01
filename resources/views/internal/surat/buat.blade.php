@@ -351,14 +351,9 @@
             </div>
           </div>
 
-          <!-- FOOTER DOKUMEN (Info Layar Editor & ID Draft) -->
-          <div id="footerDocSection" class="no-print mt-12 pt-4 border-t border-slate-200 text-[10px] text-slate-500 font-sans flex items-center justify-between select-none">
-            <div>
-              Dokumen resmi diterbitkan melalui <strong>SIKAS SDN Sawahan 4 Surabaya</strong> &bull; Tata Naskah Dinas Elektronik
-            </div>
-            <div class="text-right text-[9px] text-slate-400 font-mono">
-              ID: {{ isset($surat) ? 'SRT-'.$surat->id : 'NEW-DRAFT' }} &bull; {{ date('d/m/Y') }}
-            </div>
+          <!-- FOOTER DOKUMEN -->
+          <div id="footerDocSection" class="no-print mt-12 pt-3 border-t border-slate-200 text-[10px] text-slate-500 font-sans select-none">
+            <div>sdn_sawahan4@yahoo.co.id</div>
           </div>
 
         </div>
@@ -1078,6 +1073,7 @@ function handlePreviewPdf() {
     <!DOCTYPE html>
     <html>
     <head>
+      <base href="{{ url('/') }}/">
       <title>Preview PDF - ${document.getElementById('inputNoNaskah').value}</title>
       <style>
         @page { size: ${printSize}; margin: 2cm; }

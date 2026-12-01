@@ -92,7 +92,8 @@ KOP;
         <td style="width: 50%;"></td>
         <td style="width: 50%; text-align: center; vertical-align: top;">
             <p style="margin-bottom: 6px;">Surabaya, {{tanggal_surat}}</p>
-            <p style="margin-bottom: 60px;">Kepala Sekolah,</p>
+            <p style="margin-bottom: 4px;">Kepala Sekolah,</p>
+            <img src="/images/ttd-stempel-kepsek.png" alt="TTD dan Stempel Kepala Sekolah" height="72" style="height: 72px; width: auto; display: block; margin: 4px auto;">
             <p style="font-weight: 700; text-decoration: underline; margin-bottom: 2px;">{{nama_kepsek}}</p>
             <p style="font-size: 10pt; color: #333;">NIP. {{nip_kepsek}}</p>
         </td>
@@ -146,7 +147,8 @@ HTML
         <td style="width: 50%;"></td>
         <td style="width: 50%; text-align: center; vertical-align: top;">
             <p style="margin-bottom: 6px;">Surabaya, {{tanggal_surat}}</p>
-            <p style="margin-bottom: 60px;">Kepala SDN Sawahan IV/343,</p>
+            <p style="margin-bottom: 4px;">Kepala SDN Sawahan IV/343,</p>
+            <img src="/images/ttd-stempel-kepsek.png" alt="TTD dan Stempel Kepala Sekolah" height="72" style="height: 72px; width: auto; display: block; margin: 4px auto;">
             <p style="font-weight: 700; text-decoration: underline; margin-bottom: 2px;">{{nama_kepsek}}</p>
             <p style="font-size: 10pt; color: #333;">NIP. {{nip_kepsek}}</p>
         </td>
@@ -155,7 +157,7 @@ HTML
 HTML
             ],
             [
-                'judul'         => 'Surat Keterangan Izin Cuti Umroh',
+                'judul'         => 'Surat Keterangan Izin',
                 'kategori'      => 'Surat Keterangan',
                 'ukuran_kertas' => 'A4',
                 'isi'           => <<<'HTML'
@@ -182,7 +184,7 @@ HTML
     <tr><td style="vertical-align: top;">Unit Kerja</td><td style="vertical-align: top;">:</td><td style="vertical-align: top;">SDN Sawahan IV/343 Surabaya</td></tr>
 </table>
 
-<p style="margin-bottom: 14px; line-height: 1.6; text-align: justify;">Adalah benar bertugas di unit kerja SDN Sawahan IV/343 Surabaya. Sehubungan dengan yang bersangkutan akan melaksanakan Ibadah Umroh tahun ini, yang bersangkutan mengajukan izin cuti terhitung mulai tanggal <strong>6 s.d. 19 November 2026</strong>.</p>
+<p style="margin-bottom: 14px; line-height: 1.6; text-align: justify;">Adalah benar bertugas di unit kerja SDN Sawahan IV/343 Surabaya. Sehubungan dengan yang bersangkutan akan <strong>[isi keperluan/alasan izin]</strong>, yang bersangkutan mengajukan izin terhitung mulai tanggal <strong>6 s.d. 19 November 2026</strong>.</p>
 
 <p style="margin-bottom: 24px; line-height: 1.6; text-align: justify;">Demikian surat keterangan ini saya buat agar diperhatikan dan dapat menjadi pertimbangan sebagaimana mestinya.</p>
 
@@ -190,13 +192,14 @@ HTML
     <tr>
         <td style="width: 50%; text-align: center; vertical-align: top;">
             <p style="margin-bottom: 6px;">&nbsp;</p>
-            <p style="margin-bottom: 60px;">Yang mengajukan cuti,</p>
+            <p style="margin-bottom: 80px;">Yang mengajukan izin,</p>
             <p style="font-weight: 700; text-decoration: underline; margin-bottom: 2px;">Hikmah Rakhmawati, S.Pd</p>
             <p style="font-size: 10pt; color: #333;">NIP. -</p>
         </td>
         <td style="width: 50%; text-align: center; vertical-align: top;">
             <p style="margin-bottom: 6px;">Surabaya, {{tanggal_surat}}</p>
-            <p style="margin-bottom: 60px;">Kepala Sekolah,</p>
+            <p style="margin-bottom: 4px;">Kepala Sekolah,</p>
+            <img src="/images/ttd-stempel-kepsek.png" alt="TTD dan Stempel Kepala Sekolah" height="72" style="height: 72px; width: auto; display: block; margin: 4px auto;">
             <p style="font-weight: 700; text-decoration: underline; margin-bottom: 2px;">{{nama_kepsek}}</p>
             <p style="font-size: 10pt; color: #333;">NIP. {{nip_kepsek}}</p>
         </td>
@@ -244,7 +247,8 @@ HTML
         <td style="width: 50%;"></td>
         <td style="width: 50%; text-align: center; vertical-align: top;">
             <p style="margin-bottom: 6px;">Surabaya, {{tanggal_surat}}</p>
-            <p style="margin-bottom: 60px;">Kepala Sekolah,</p>
+            <p style="margin-bottom: 4px;">Kepala Sekolah,</p>
+            <img src="/images/ttd-stempel-kepsek.png" alt="TTD dan Stempel Kepala Sekolah" height="72" style="height: 72px; width: auto; display: block; margin: 4px auto;">
             <p style="font-weight: 700; text-decoration: underline; margin-bottom: 2px;">{{nama_kepsek}}</p>
             <p style="font-size: 10pt; color: #333;">NIP. {{nip_kepsek}}</p>
         </td>
@@ -307,7 +311,8 @@ HTML
         <td style="width: 50%;"></td>
         <td style="width: 50%; text-align: center; vertical-align: top;">
             <p style="margin-bottom: 6px;">Surabaya, {{tanggal_surat}}</p>
-            <p style="margin-bottom: 60px;">Kepala Sekolah,</p>
+            <p style="margin-bottom: 4px;">Kepala Sekolah,</p>
+            <img src="/images/ttd-stempel-kepsek.png" alt="TTD dan Stempel Kepala Sekolah" height="72" style="height: 72px; width: auto; display: block; margin: 4px auto;">
             <p style="font-weight: 700; text-decoration: underline; margin-bottom: 2px;">{{nama_kepsek}}</p>
             <p style="font-size: 10pt; color: #333;">NIP. {{nip_kepsek}}</p>
         </td>
@@ -350,7 +355,8 @@ HTML
         <td style="width: 50%;"></td>
         <td style="width: 50%; text-align: center; vertical-align: top;">
             <p style="margin-bottom: 6px;">Surabaya, {{tanggal_surat}}</p>
-            <p style="margin-bottom: 60px;">Kepala Sekolah,</p>
+            <p style="margin-bottom: 4px;">Kepala Sekolah,</p>
+            <img src="/images/ttd-stempel-kepsek.png" alt="TTD dan Stempel Kepala Sekolah" height="72" style="height: 72px; width: auto; display: block; margin: 4px auto;">
             <p style="font-weight: 700; text-decoration: underline; margin-bottom: 2px;">{{nama_kepsek}}</p>
             <p style="font-size: 10pt; color: #333;">NIP. {{nip_kepsek}}</p>
         </td>
@@ -400,7 +406,8 @@ HTML
         </td>
         <td style="width: 60%; text-align: center; vertical-align: top;">
             <p style="margin-bottom: 6px;">Surabaya, {{tanggal_surat}}</p>
-            <p style="margin-bottom: 60px;">Kepala SDN Sawahan IV/343,</p>
+            <p style="margin-bottom: 4px;">Kepala SDN Sawahan IV/343,</p>
+            <img src="/images/ttd-stempel-kepsek.png" alt="TTD dan Stempel Kepala Sekolah" height="72" style="height: 72px; width: auto; display: block; margin: 4px auto;">
             <p style="font-weight: 700; text-decoration: underline; margin-bottom: 2px;">{{nama_kepsek}}</p>
             <p style="font-size: 10pt; color: #333;">NIP. {{nip_kepsek}}</p>
         </td>
@@ -504,13 +511,14 @@ HTML
     <tr>
         <td style="width: 50%; text-align: center; vertical-align: top;">
             <p style="margin-bottom: 6px;">Mengetahui,</p>
-            <p style="margin-bottom: 60px;">Kepala SDN Sawahan IV/343</p>
+            <p style="margin-bottom: 4px;">Kepala SDN Sawahan IV/343</p>
+            <img src="/images/ttd-stempel-kepsek.png" alt="TTD dan Stempel Kepala Sekolah" height="72" style="height: 72px; width: auto; display: block; margin: 4px auto;">
             <p style="font-weight: 700; text-decoration: underline; margin-bottom: 2px;">{{nama_kepsek}}</p>
             <p style="font-size: 10pt; color: #333;">NIP. {{nip_kepsek}}</p>
         </td>
         <td style="width: 50%; text-align: center; vertical-align: top;">
             <p style="margin-bottom: 6px;">Surabaya, {{tanggal_surat}}</p>
-            <p style="margin-bottom: 60px;">Hormat saya,<br>Orang Tua / Wali Murid</p>
+            <p style="margin-bottom: 80px;">Hormat saya,<br>Orang Tua / Wali Murid</p>
             <p style="font-weight: 700; text-decoration: underline; margin-bottom: 2px;">{{nama_ortu}}</p>
         </td>
     </tr>
@@ -561,13 +569,14 @@ HTML
     <tr>
         <td style="padding-top: 24px; text-align: center; vertical-align: top;">
             <p style="margin-bottom: 6px;">Mengetahui,</p>
-            <p style="margin-bottom: 50px;">Kepala SDN Sawahan IV/343</p>
+            <p style="margin-bottom: 4px;">Kepala SDN Sawahan IV/343</p>
+            <img src="/images/ttd-stempel-kepsek.png" alt="TTD dan Stempel Kepala Sekolah" height="72" style="height: 72px; width: auto; display: block; margin: 4px auto;">
             <p style="font-weight: 700; text-decoration: underline; margin-bottom: 2px;">{{nama_kepsek}}</p>
             <p style="font-size: 10pt; color: #333;">NIP. {{nip_kepsek}}</p>
         </td>
         <td style="padding-top: 24px; text-align: center; vertical-align: top;">
             <p style="margin-bottom: 6px;">Mengetahui,</p>
-            <p style="margin-bottom: 50px;">Pengawas SDN Sawahan IV/343</p>
+            <p style="margin-bottom: 80px;">Pengawas SDN Sawahan IV/343</p>
             <p style="font-weight: 700; text-decoration: underline; margin-bottom: 2px;">Dra. Sri Khotami, M.M</p>
             <p style="font-size: 10pt; color: #333;">NIP. 196706061987032002</p>
         </td>
@@ -637,7 +646,8 @@ HTML
         <td style="width: 50%;"></td>
         <td style="width: 50%; text-align: center; vertical-align: top;">
             <p style="margin-bottom: 6px;">Dikeluarkan di : Surabaya<br>Pada tanggal : {{tanggal_surat}}</p>
-            <p style="margin-bottom: 60px;">Kepala Sekolah,</p>
+            <p style="margin-bottom: 4px;">Kepala Sekolah,</p>
+            <img src="/images/ttd-stempel-kepsek.png" alt="TTD dan Stempel Kepala Sekolah" height="72" style="height: 72px; width: auto; display: block; margin: 4px auto;">
             <p style="font-weight: 700; text-decoration: underline; margin-bottom: 2px;">{{nama_kepsek}}</p>
             <p style="font-size: 10pt; color: #333;">NIP. {{nip_kepsek}}</p>
         </td>
@@ -701,13 +711,14 @@ HTML
     <tr>
         <td style="width: 50%; text-align: center; vertical-align: top;">
             <p style="margin-bottom: 6px;">Diterima tanggal : ........................</p>
-            <p style="margin-bottom: 60px;">Yang Menerima,</p>
+            <p style="margin-bottom: 80px;">Yang Menerima,</p>
             <p style="margin-bottom: 2px;">( ............................................................ )</p>
             <p style="font-size: 10pt; color: #333;">NIP. ....................................................</p>
         </td>
         <td style="width: 50%; text-align: center; vertical-align: top;">
             <p style="margin-bottom: 6px;">&nbsp;</p>
-            <p style="margin-bottom: 60px;">Kepala SDN Sawahan IV/343 Surabaya,</p>
+            <p style="margin-bottom: 4px;">Kepala SDN Sawahan IV/343 Surabaya,</p>
+            <img src="/images/ttd-stempel-kepsek.png" alt="TTD dan Stempel Kepala Sekolah" height="72" style="height: 72px; width: auto; display: block; margin: 4px auto;">
             <p style="font-weight: 700; text-decoration: underline; margin-bottom: 2px;">{{nama_kepsek}}</p>
             <p style="font-size: 10pt; color: #333;">NIP. {{nip_kepsek}}</p>
         </td>
@@ -775,7 +786,8 @@ HTML
     <tr>
         <td style="width: 50%;"></td>
         <td style="width: 50%; text-align: center; vertical-align: top;">
-            <p style="margin-bottom: 60px;">Kepala SDN Sawahan IV/343,</p>
+            <p style="margin-bottom: 4px;">Kepala SDN Sawahan IV/343,</p>
+            <img src="/images/ttd-stempel-kepsek.png" alt="TTD dan Stempel Kepala Sekolah" height="72" style="height: 72px; width: auto; display: block; margin: 4px auto;">
             <p style="font-weight: 700; text-decoration: underline; margin-bottom: 2px;">{{nama_kepsek}}</p>
             <p style="font-size: 10pt; color: #333;">NIP. {{nip_kepsek}}</p>
         </td>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-    <title>@yield('title', 'Dashboard Kas') — SIKAS SDN Sawahan IV/343 Surabaya</title>
+    <title>@yield('title', 'Dashboard') — SIKAS SDN Sawahan IV/343 Surabaya</title>
 
     <!-- Google Fonts & Material Symbols -->
     <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -146,11 +146,11 @@
       <!-- Navigation Links (Scrollable Container) -->
       <nav class="flex-1 overflow-y-auto px-4 space-y-1.5 sidebar-scroll pb-4">
         
-        <!-- Home / Dashboard Kas -->
+        <!-- Home / Dashboard -->
         <a href="{{ route('portal.dashboard') }}" 
            class="flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all font-semibold text-sm {{ request()->routeIs('portal.dashboard') ? 'bg-[#0288d1] text-white shadow-[0_4px_12px_rgba(2,136,209,0.3)]' : 'text-on-surface-variant hover:bg-surface-container-high/60 hover:text-primary' }}">
           <span class="material-symbols-outlined text-xl {{ request()->routeIs('portal.dashboard') ? 'text-white' : 'text-[#0288d1]' }}">dashboard</span>
-          <span>Dashboard Kas</span>
+          <span>Dashboard</span>
         </a>
 
         <!-- CMS WEBSITE (Admin Only) -->
@@ -404,7 +404,7 @@
           </span>
           <div class="flex items-center gap-2">
             <span class="text-[11px] text-on-surface-variant hidden sm:inline">
-              Sistem Informasi Kas & Administrasi Sekolah
+              Sistem Informasi Akademik & Administrasi Sekolah
             </span>
             <span class="w-1.5 h-1.5 rounded-full bg-outline-variant hidden sm:inline"></span>
             <span class="text-[10px] sm:text-[11px] px-2.5 py-0.5 rounded-full bg-surface-container-high text-[#0288d1] font-bold border border-[#b9ddf5]">

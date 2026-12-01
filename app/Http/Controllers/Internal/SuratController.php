@@ -52,6 +52,7 @@ class SuratController extends Controller
         return view('internal.surat.index', [
             'surat'          => $query->latest('tgl_surat')->latest('id')->paginate(15)->withQueryString(),
             'daftarKategori' => $daftarKategori,
+            'noSuratUsulan'  => $this->generateNomorSurat(),
         ]);
     }
 
@@ -164,7 +165,15 @@ class SuratController extends Controller
             'id'       => null,
             'judul'    => 'Dokumen Kosong',
             'kategori' => 'Surat Dinas',
-            'isi'      => '<p>Ketik isi surat atau naskah dinas di sini...</p>',
+            'isi'      => '<p>Ketik isi surat atau naskah dinas di sini...</p>'
+                . '<table style="width: 100%; margin-top: 36px; border-collapse: collapse;">'
+                . '<tr><td style="width: 50%;"></td><td style="width: 50%; text-align: center; vertical-align: top;">'
+                . '<p style="margin-bottom: 6px;">Surabaya, {{tanggal_surat}}</p>'
+                . '<p style="margin-bottom: 4px;">Kepala Sekolah,</p>'
+                . '{{ttd_kepsek}}'
+                . '<p style="font-weight: 700; text-decoration: underline; margin-bottom: 2px;">{{nama_kepsek}}</p>'
+                . '<p style="font-size: 10pt; color: #333;">NIP. {{nip_kepsek}}</p>'
+                . '</td></tr></table>',
         ]);
 
         return $this->renderEditorView($virtualTemplate, null);
@@ -219,18 +228,22 @@ class SuratController extends Controller
             $nipKepsek = $kepalaSekolah->nip ?? '196704021987032005';
             $tahunAjaran = $tahunAjaranAktif->tahun ?? (date('Y') . '/' . (date('Y') + 1));
 
+            $ttdKepsekHtml = '<img src="/images/ttd-stempel-kepsek.png" alt="TTD dan Stempel Kepala Sekolah" height="72" style="height: 72px; width: auto; display: block; margin: 4px auto;">';
+
             $template->isi = str_replace([
                 '{{nomor_surat}}',
                 '{{tanggal_surat}}',
                 '{{nama_kepsek}}',
                 '{{nip_kepsek}}',
                 '{{tahun_ajaran}}',
+                '{{ttd_kepsek}}',
             ], [
                 $noSuratUsulan,
                 $tglSekarang,
                 $namaKepsek,
                 $nipKepsek,
                 $tahunAjaran,
+                $ttdKepsekHtml,
             ], $template->isi);
         }
 
@@ -402,7 +415,7 @@ class SuratController extends Controller
      */
     public function downloadWord(Surat $surat)
     {
-        $isi = $surat->isi_data['isi_final'] ?? '';
+        $isi = str_replace('src="/images/', 'src="' . url('/images') . '/', $surat->isi_data['isi_final'] ?? '');
         $ukuranKertas = strtoupper($surat->isi_data['ukuran_kertas'] ?? 'A4');
         $tampilkanKop = $surat->isi_data['tampilkan_kop'] ?? true;
         $kopHtml = $surat->isi_data['kop_html'] ?? null;
@@ -508,9 +521,29 @@ KOP;
 
     private function generateNomorSurat(): string
     {
-        $bulanRomawi = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'][now()->month - 1];
-        $urutan = Surat::whereYear('tgl_surat', now()->year)->count() + 1;
+        $tahun = now()->year;
+        $prefix = '400.3.11.1/';
+        $suffix = '/436.7.1.2.11.385/' . $tahun;
 
-        return str_pad($urutan, 3, '0', STR_PAD_LEFT) . '/421.2/SDN.SW4-VI/' . $bulanRomawi . '/' . now()->year;
+        $maxUrutan = 0;
+        $nomorAda = Surat::where('no_surat', 'like', $prefix . '%' . $suffix)->pluck('no_surat');
+
+        foreach ($nomorAda as $no) {
+            if (preg_match('/^' . preg_quote($prefix, '/') . '(\d+)' . preg_quote($suffix, '/') . '$/', $no, $m)) {
+                $angka = (int) $m[1];
+                if ($angka > $maxUrutan) {
+                    $maxUrutan = $angka;
+                }
+            }
+        }
+
+        $urutan = $maxUrutan + 1;
+
+        do {
+            $nomor = $prefix . str_pad($urutan, 3, '0', STR_PAD_LEFT) . $suffix;
+            $urutan++;
+        } while (Surat::where('no_surat', $nomor)->exists());
+
+        return $nomor;
     }
 }

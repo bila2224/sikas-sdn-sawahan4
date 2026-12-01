@@ -44,14 +44,13 @@
       <div class="absolute inset-0 bg-black/10"></div>
     </div>
 
-    <!-- Slide 1 BG: Karakter Adiwiyata / Siswa (Gambar 3: Kegiatan Siswa di Lapangan) -->
+    <!-- Slide 1 BG: Karakter Adiwiyata / Siswa (Siswa, Guru & Piala Prestasi) -->
     <div class="slide-bg absolute inset-0 opacity-0 pointer-events-none" data-bg="1">
-      <img src="{{ asset('images/hero/hero-siswa.jpg') }}" alt="Aktivitas & Karakter Siswa SDN Sawahan IV/343" 
-           class="w-full h-full object-cover" 
-           style="object-position: center 65%;" />
-      <!-- Gradien tipis: transparan di kanan agar aksi siswa dominan -->
-      <div class="absolute inset-0 bg-gradient-to-r from-slate-950/75 via-slate-950/30 to-transparent"></div>
-      <div class="absolute inset-0 bg-black/10"></div>
+      <img src="{{ asset('images/hero/hero-siswa.jpg') }}" alt="Siswa dan Dewan Guru SDN Sawahan IV/343" 
+           class="w-full h-full object-cover brightness-[1.15]" 
+           style="object-position: center 75%;" />
+      <!-- Gradien sangat tipis agar foto tampil lebih cerah dan warna aslinya dominan -->
+      <div class="absolute inset-0 bg-gradient-to-r from-slate-950/30 via-slate-950/10 to-transparent"></div>
     </div>
 
     <!-- Slide 2 BG: Mendidik dengan Hati (Gambar 1: Dewan Guru & Tenaga Kependidikan) -->
@@ -189,16 +188,16 @@
     <div class="slide-item slide-inactive w-full" data-slide="1">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-tertiary-container/30 backdrop-blur-md border border-white/30 text-xs font-bold text-white shadow-sm">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/60 backdrop-blur-md border border-white/30 text-xs font-bold text-white shadow-sm">
             <span class="material-symbols-outlined text-[16px] text-adiwiyata-leaf">eco</span>
             <span>Sekolah Berbudaya Lingkungan Hidup (Adiwiyata Mandiri)</span>
           </div>
 
-          <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15] drop-shadow-[0_2px_8px_rgba(0,0,0,0.7)]">
+          <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15] drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
             Membentuk Karakter Cinta Lingkungan Sejak Dini
           </h2>
 
-          <p class="text-base sm:text-lg text-white leading-relaxed max-w-2xl mx-auto lg:mx-0 font-normal drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)]">
+          <p class="text-base sm:text-lg text-white leading-relaxed max-w-2xl mx-auto lg:mx-0 font-medium drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
             SDN Sawahan IV/343 Surabaya menerapkan kurikulum terintegrasi lingkungan melalui Bank Sampah, pembibitan TOGA, Green House, pembuatan kompos organik, dan lubang resapan biopori.
           </p>
 
@@ -207,7 +206,7 @@
               <span>Sarana &amp; Fasilitas Lengkap</span>
               <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
             </a>
-            <a class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/40 text-white font-bold text-sm backdrop-blur-sm transition-all flex items-center gap-2" href="{{ route('berita.index', ['kategori' => 'Kegiatan']) }}">
+            <a class="px-6 py-3.5 rounded-xl bg-slate-900/45 hover:bg-slate-900/65 border border-white/40 text-white font-bold text-sm backdrop-blur-sm transition-all flex items-center gap-2" href="{{ route('berita.index', ['kategori' => 'Kegiatan']) }}">
               <span class="material-symbols-outlined text-[18px]">eco</span>
               <span>Aksi Kegiatan Adiwiyata</span>
             </a>
@@ -215,7 +214,7 @@
         </div>
 
         <div class="lg:col-span-5 flex justify-center">
-          <div class="relative w-full max-w-sm bg-white/10 backdrop-blur-md p-6 rounded-3xl border border-white/30 text-white shadow-2xl space-y-4">
+          <div class="relative w-full max-w-sm bg-slate-900/55 backdrop-blur-md p-6 rounded-3xl border border-white/30 text-white shadow-2xl space-y-4">
             <div class="flex items-center gap-3">
               <div class="w-12 h-12 rounded-2xl bg-white text-tertiary flex items-center justify-center font-bold shadow-md">
                 <span class="material-symbols-outlined text-3xl">recycling</span>

@@ -97,12 +97,6 @@
       <input type="hidden" name="tahun_ajaran_id" value="{{ $prestasi->tahun_ajaran_id }}">
     @endif
 
-    <div style="margin-bottom:16px">
-      <label style="font-size:12px;font-weight:600;display:block;margin-bottom:6px">Nama Pembimbing</label>
-      <input type="text" name="nama_pembimbing" value="{{ old('nama_pembimbing', $prestasi->nama_pembimbing ?? '') }}" placeholder="Nama guru pembimbing"
-             style="width:100%;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-family:inherit;font-size:13px">
-    </div>
-
     <div style="margin-bottom:20px">
       <label style="font-size:12px;font-weight:600;display:block;margin-bottom:6px">Keterangan</label>
       <textarea name="keterangan" rows="3" placeholder="Keterangan tambahan (opsional)"
@@ -110,26 +104,50 @@
     </div>
 
     <div style="margin-bottom:24px">
-      <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px">Foto Sertifikat / Bukti Prestasi {{ isset($prestasi) ? '' : '*' }}</label>
-      <small style="color:var(--text-muted);display:block;margin-bottom:8px">Minimal 1 foto, maksimal 5 foto · Format JPG/PNG · Maks. 3MB per foto</small>
+      <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px">Upload Foto Prestasi {{ isset($prestasi) ? '' : '*' }}</label>
+      <small style="color:var(--text-muted);display:block;margin-bottom:10px">Upload foto murid membawa piala dan/atau foto sertifikat (minimal 1 foto) · Format JPG/PNG · Maks. 3MB per foto</small>
 
-      <label for="inputFoto" style="display:block;border:2px dashed var(--border);border-radius:10px;padding:32px;text-align:center;cursor:pointer">
-        <div style="font-size:28px;margin-bottom:8px">📸</div>
-        <div style="font-size:13px;font-weight:600">Klik untuk upload foto sertifikat</div>
-        <div id="labelJumlahFoto" style="font-size:11px;color:var(--text-muted);margin-top:4px">0 / 5 foto dipilih</div>
-      </label>
-      <input type="file" name="foto_bukti[]" id="inputFoto" accept="image/jpeg,image/png" multiple {{ isset($prestasi) ? '' : 'required' }}
-             style="display:none" onchange="document.getElementById('labelJumlahFoto').textContent = this.files.length + ' / 5 foto dipilih'">
-      @error('foto_bukti') <small style="color:var(--danger)">{{ $message }}</small> @enderror
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        {{-- Slot 1: Foto Murid + Bawa Piala --}}
+        <div>
+          <label for="inputFotoPiala" style="display:block;border:2px dashed var(--border);border-radius:10px;padding:24px 16px;text-align:center;cursor:pointer;height:100%">
+            <div style="font-size:26px;margin-bottom:6px">🏆</div>
+            <div style="font-size:13px;font-weight:600">Foto Murid + Bawa Piala</div>
+            <div id="labelFotoPiala" style="font-size:11px;color:var(--text-muted);margin-top:4px">Klik untuk upload foto</div>
+            <img id="previewFotoPiala" src="" alt="" style="display:none;width:88px;height:88px;border-radius:8px;object-fit:cover;margin:10px auto 0">
+          </label>
+          <input type="file" name="foto_piala" id="inputFotoPiala" accept="image/jpeg,image/png"
+                 style="display:none" onchange="previewFotoPrestasi(this, 'labelFotoPiala', 'previewFotoPiala')">
+          @error('foto_piala') <small style="color:var(--danger);display:block;margin-top:4px">{{ $message }}</small> @enderror
 
-      @if(isset($prestasi) && ! empty($prestasi->foto_bukti))
-        <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
-          @foreach($prestasi->foto_bukti as $foto)
-            <img src="{{ asset('storage/' . $foto) }}" style="width:60px;height:60px;border-radius:8px;object-fit:cover">
-          @endforeach
+          @if(isset($prestasi) && ! empty($prestasi->foto_piala))
+            <div style="margin-top:10px;display:flex;align-items:center;gap:8px">
+              <img src="{{ asset('storage/' . $prestasi->foto_piala) }}" alt="Foto Murid + Piala" style="width:54px;height:54px;border-radius:8px;object-fit:cover">
+              <small style="color:var(--text-muted)">Foto saat ini (upload baru untuk mengganti).</small>
+            </div>
+          @endif
         </div>
-        <small style="color:var(--text-muted)">Upload foto baru akan menggantikan semua foto lama.</small>
-      @endif
+
+        {{-- Slot 2: Foto Sertifikat --}}
+        <div>
+          <label for="inputFotoSertifikat" style="display:block;border:2px dashed var(--border);border-radius:10px;padding:24px 16px;text-align:center;cursor:pointer;height:100%">
+            <div style="font-size:26px;margin-bottom:6px">📜</div>
+            <div style="font-size:13px;font-weight:600">Foto Sertifikat</div>
+            <div id="labelFotoSertifikat" style="font-size:11px;color:var(--text-muted);margin-top:4px">Klik untuk upload foto sertifikat</div>
+            <img id="previewFotoSertifikat" src="" alt="" style="display:none;width:88px;height:88px;border-radius:8px;object-fit:cover;margin:10px auto 0">
+          </label>
+          <input type="file" name="foto_sertifikat" id="inputFotoSertifikat" accept="image/jpeg,image/png"
+                 style="display:none" onchange="previewFotoPrestasi(this, 'labelFotoSertifikat', 'previewFotoSertifikat')">
+          @error('foto_sertifikat') <small style="color:var(--danger);display:block;margin-top:4px">{{ $message }}</small> @enderror
+
+          @if(isset($prestasi) && ! empty($prestasi->foto_sertifikat))
+            <div style="margin-top:10px;display:flex;align-items:center;gap:8px">
+              <img src="{{ asset('storage/' . $prestasi->foto_sertifikat) }}" alt="Foto Sertifikat" style="width:54px;height:54px;border-radius:8px;object-fit:cover">
+              <small style="color:var(--text-muted)">Foto saat ini (upload baru untuk mengganti).</small>
+            </div>
+          @endif
+        </div>
+      </div>
     </div>
 
     <div style="display:flex;gap:10px">
@@ -138,4 +156,25 @@
     </div>
   </form>
 </div>
+
+<script>
+function previewFotoPrestasi(input, labelId, previewId) {
+  const label = document.getElementById(labelId);
+  const preview = document.getElementById(previewId);
+
+  if (input.files && input.files[0]) {
+    label.textContent = input.files[0].name;
+    const reader = new FileReader();
+    reader.onload = function (e) {
+      preview.src = e.target.result;
+      preview.style.display = 'block';
+    };
+    reader.readAsDataURL(input.files[0]);
+  } else {
+    label.textContent = 'Klik untuk upload foto';
+    preview.src = '';
+    preview.style.display = 'none';
+  }
+}
+</script>
 @endsection

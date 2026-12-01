@@ -23,6 +23,7 @@ class SuratTemplateController extends Controller
         '{{tahun_ajaran}}'  => 'Tahun ajaran aktif',
         '{{nama_kepsek}}'   => 'Nama Kepala Sekolah',
         '{{nip_kepsek}}'    => 'NIP Kepala Sekolah',
+        '{{ttd_kepsek}}'    => 'Gambar TTD & Stempel Kepala Sekolah',
     ];
 
     /**

@@ -18,7 +18,7 @@
 
 <div class="card" style="max-width:560px">
   <div style="background:#fef3e2;color:#8a5a00;padding:12px 16px;border-radius:8px;font-size:12px;margin-bottom:20px">
-    📌 Pastikan format file sesuai template. Kolom yang dibutuhkan: <strong>nis, nama_prestasi, jenis, tingkat, penyelenggara, peringkat, tanggal, nama_pembimbing, keterangan</strong>.
+    📌 Pastikan format file sesuai template. Kolom yang dibutuhkan: <strong>nis, nama_prestasi, jenis, tingkat, penyelenggara, peringkat, tanggal, keterangan</strong>.
     Siswa dicocokkan berdasarkan NIS yang sudah terdaftar di Data Siswa.
   </div>
 

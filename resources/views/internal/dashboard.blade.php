@@ -1,6 +1,6 @@
 @extends('layouts.internal')
 
-@section('title', 'Dashboard Kas & Administrasi')
+@section('title', 'Dashboard')
 
 @section('content')
 <div class="flex flex-col w-full gap-6">
@@ -16,7 +16,7 @@
         <div class="flex flex-wrap items-center gap-2">
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-white text-[11px] uppercase tracking-wider font-bold border border-white/20">
             <span class="material-symbols-outlined text-sm">school</span>
-            Buku Kas & Administrasi Digital
+            Sistem Akademik & Administrasi Digital
           </span>
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#186a22] text-white text-[11px] uppercase tracking-wider font-bold shadow-xs">
             <span class="material-symbols-outlined text-sm text-[#a3f69c]" style="font-variation-settings: 'FILL' 1;">eco</span>
@@ -139,94 +139,8 @@
   <!-- 3. Main Dashboard 2-Columns (8 Cols Left, 4 Cols Right) -->
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
-    <!-- Kolom Kiri: Visualisasi Grafik & Quick Access Bento (8 Cols) -->
+    <!-- Kolom Kiri: Quick Access Bento (8 Cols) -->
     <div class="lg:col-span-8 flex flex-col gap-6">
-
-      <!-- Arus Kas & Statistik Semester (Stitch Visualisasi Inline) -->
-      <div class="p-6 rounded-2xl bg-white border border-[#b9ddf5]/70 shadow-sm flex flex-col gap-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div class="flex flex-col">
-            <div class="flex items-center gap-2">
-              <span class="w-3 h-3 rounded-full bg-[#0288d1] ring-2 ring-[#0288d1]/20"></span>
-              <h2 class="text-base font-bold text-on-surface">Tren Arus Kas & Partisipasi Sekolah</h2>
-            </div>
-            <p class="text-xs text-on-surface-variant mt-0.5">Statistik Pemasukan, Realisasi Kas Kelas & Program Adiwiyata Semester Berjalan</p>
-          </div>
-          <div class="flex items-center gap-4">
-            <div class="flex items-center gap-2">
-              <span class="w-3 h-3 rounded-full bg-[#0288d1]"></span>
-              <span class="text-xs text-on-surface-variant font-medium">Pemasukan Kas</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="w-3 h-3 rounded-full bg-red-600"></span>
-              <span class="text-xs text-on-surface-variant font-medium">Pengeluaran</span>
-            </div>
-            <span class="text-xs px-2.5 py-1 rounded-lg bg-[#eef4ff] text-[#0288d1] font-bold border border-[#b9ddf5]">6 Bulan</span>
-          </div>
-        </div>
-
-        <!-- Inline SVG Visualization (Biru Perisai #0288d1 & Aksen Adiwiyata) -->
-        <div class="w-full h-56 relative flex items-end">
-          <svg class="w-full h-full overflow-visible" fill="none" preserveaspectratio="none" viewbox="0 0 700 200">
-            <!-- Grid Lines -->
-            <line stroke="#d2e4ff" stroke-dasharray="4 4" stroke-width="1" x1="0" x2="700" y1="20" y2="20"></line>
-            <line stroke="#d2e4ff" stroke-dasharray="4 4" stroke-width="1" x1="0" x2="700" y1="80" y2="80"></line>
-            <line stroke="#d2e4ff" stroke-dasharray="4 4" stroke-width="1" x1="0" x2="700" y1="140" y2="140"></line>
-            <!-- Pemasukan Bars / Gradient Area -->
-            <path d="M 50 160 L 160 110 L 270 130 L 380 70 L 490 85 L 600 40 L 600 190 L 50 190 Z" fill="url(#pemasukanGrad)" opacity="0.3"></path>
-            <path d="M 50 160 L 160 110 L 270 130 L 380 70 L 490 85 L 600 40" stroke="#0288d1" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"></path>
-            <!-- Pengeluaran Line -->
-            <path d="M 50 175 L 160 145 L 270 150 L 380 110 L 490 120 L 600 95" stroke="#ba1a1a" stroke-dasharray="6 4" stroke-linecap="round" stroke-width="2.5"></path>
-            <!-- Dots Pemasukan -->
-            <circle cx="50" cy="160" fill="#0288d1" r="5"></circle>
-            <circle cx="160" cy="110" fill="#0288d1" r="5"></circle>
-            <circle cx="270" cy="130" fill="#0288d1" r="5"></circle>
-            <circle cx="380" cy="70" fill="#0288d1" r="6" stroke="#ffffff" stroke-width="2.5"></circle>
-            <circle cx="490" cy="85" fill="#0288d1" r="5"></circle>
-            <circle cx="600" cy="40" fill="#0288d1" r="6.5" stroke="#ffffff" stroke-width="2.5"></circle>
-            <!-- Dots Pengeluaran -->
-            <circle cx="50" cy="175" fill="#ba1a1a" r="3.5"></circle>
-            <circle cx="160" cy="145" fill="#ba1a1a" r="3.5"></circle>
-            <circle cx="270" cy="150" fill="#ba1a1a" r="3.5"></circle>
-            <circle cx="380" cy="110" fill="#ba1a1a" r="3.5"></circle>
-            <circle cx="490" cy="120" fill="#ba1a1a" r="3.5"></circle>
-            <circle cx="600" cy="95" fill="#ba1a1a" r="4" stroke="#ffffff" stroke-width="1.5"></circle>
-            <defs>
-              <lineargradient id="pemasukanGrad" x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0%" stop-color="#0288d1" stop-opacity="0.7"></stop>
-                <stop offset="60%" stop-color="#29b6f6" stop-opacity="0.3"></stop>
-                <stop offset="100%" stop-color="#eef4ff" stop-opacity="0.0"></stop>
-              </lineargradient>
-            </defs>
-          </svg>
-        </div>
-
-        <!-- Month Labels -->
-        <div class="flex justify-between px-6 pt-1 text-xs text-on-surface-variant font-bold">
-          <span>Okt</span>
-          <span>Nov</span>
-          <span>Des</span>
-          <span>Jan</span>
-          <span>Feb</span>
-          <span class="text-[#0288d1]">Mar (Berjalan)</span>
-        </div>
-
-        <!-- Highlight Banner Adiwiyata & BOS -->
-        <div class="p-4 rounded-xl bg-adiwiyata-light/70 border border-adiwiyata-leaf/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-lg bg-tertiary-container text-white flex items-center justify-center shrink-0">
-              <span class="material-symbols-outlined text-xl">energy_savings_leaf</span>
-            </div>
-            <div class="flex flex-col">
-              <span class="text-xs sm:text-sm font-bold text-on-surface">Alokasi Program Adiwiyata Terpadu</span>
-              <span class="text-xs text-on-surface-variant">Bank sampah siswa, kebun hidroponik & pemilahan organik terealisasi 82%</span>
-            </div>
-          </div>
-          <span class="font-mono text-xs text-tertiary font-bold shrink-0 bg-white px-3 py-1.5 rounded-lg border border-adiwiyata-leaf/30">
-            Realisasi Rp 3.450.000
-          </span>
-        </div>
-      </div>
 
       <!-- Quick Access Bento Cards (Modul Terintegrasi) -->
       <div class="p-6 rounded-2xl bg-white border border-[#b9ddf5]/70 shadow-sm flex flex-col gap-4">
@@ -308,143 +222,8 @@
 
     </div>
 
-    <!-- Kolom Kanan: Aksi Cepat, Ketercapaian Kas Kelas & Agenda (4 Cols) -->
+    <!-- Kolom Kanan: Agenda (4 Cols) -->
     <div class="lg:col-span-4 flex flex-col gap-6">
-
-      <!-- Aksi Cepat Kas & Administrasi -->
-      <div class="p-6 rounded-2xl bg-white border border-[#b9ddf5]/70 shadow-sm flex flex-col gap-4">
-        <h2 class="text-sm font-bold text-on-surface">Aksi Cepat Kas & Administrasi</h2>
-        <div class="grid grid-cols-2 gap-3">
-          
-          @if(auth()->user()->role->nama_role === 'Admin')
-          <a href="{{ route('portal.siswa.create') }}" 
-             class="flex flex-col items-center justify-center gap-2 p-3.5 rounded-xl bg-[#0288d1] text-white shadow-[0_4px_12px_rgba(2,136,209,0.25)] hover:bg-[#0077b6] transition-all text-center group cursor-pointer">
-            <span class="material-symbols-outlined text-2xl group-hover:scale-110 transition-transform">person_add</span>
-            <span class="font-bold text-xs">Tambah Siswa</span>
-          </a>
-          @else
-          <a href="{{ route('portal.siswa.index') }}" 
-             class="flex flex-col items-center justify-center gap-2 p-3.5 rounded-xl bg-[#0288d1] text-white shadow-[0_4px_12px_rgba(2,136,209,0.25)] hover:bg-[#0077b6] transition-all text-center group cursor-pointer">
-            <span class="material-symbols-outlined text-2xl group-hover:scale-110 transition-transform">badge</span>
-            <span class="font-bold text-xs">Data Siswa</span>
-          </a>
-          @endif
-
-          <a href="{{ route('portal.presensi.index') }}" 
-             class="flex flex-col items-center justify-center gap-2 p-3.5 rounded-xl bg-surface-container-low border border-[#b9ddf5]/70 text-[#0288d1] hover:bg-sky-50 transition-colors text-center cursor-pointer">
-            <span class="material-symbols-outlined text-2xl">check_box</span>
-            <span class="font-bold text-xs">Input Presensi</span>
-          </a>
-
-          @if(auth()->user()->role->nama_role === 'Admin')
-          <a href="{{ route('portal.surat.index') }}" 
-             class="flex flex-col items-center justify-center gap-2 p-3.5 rounded-xl bg-surface-container-low border border-[#b9ddf5]/70 text-on-surface-variant hover:bg-slate-100 transition-colors text-center cursor-pointer">
-            <span class="material-symbols-outlined text-2xl">mail</span>
-            <span class="font-bold text-xs">Arsip Surat</span>
-          </a>
-          @else
-          <a href="{{ route('portal.presensi.rekap') }}" 
-             class="flex flex-col items-center justify-center gap-2 p-3.5 rounded-xl bg-surface-container-low border border-[#b9ddf5]/70 text-on-surface-variant hover:bg-slate-100 transition-colors text-center cursor-pointer">
-            <span class="material-symbols-outlined text-2xl">summarize</span>
-            <span class="font-bold text-xs">Rekap Presensi</span>
-          </a>
-          @endif
-
-          @if(auth()->user()->role->nama_role === 'Admin')
-          <a href="{{ route('portal.cms.berita.create') }}" 
-             class="flex flex-col items-center justify-center gap-2 p-3.5 rounded-xl bg-adiwiyata-light/60 border border-adiwiyata-leaf/30 text-tertiary hover:bg-adiwiyata-light transition-colors text-center cursor-pointer">
-            <span class="material-symbols-outlined text-2xl">edit_note</span>
-            <span class="font-bold text-xs">Tulis Berita</span>
-          </a>
-          @else
-          <a href="{{ route('portal.guru.index') }}" 
-             class="flex flex-col items-center justify-center gap-2 p-3.5 rounded-xl bg-adiwiyata-light/60 border border-adiwiyata-leaf/30 text-tertiary hover:bg-adiwiyata-light transition-colors text-center cursor-pointer">
-            <span class="material-symbols-outlined text-2xl">clinical_notes</span>
-            <span class="font-bold text-xs">Portal Guru</span>
-          </a>
-          @endif
-
-        </div>
-      </div>
-
-      <!-- Ketercapaian Kas & Presensi Rombel (Kelas 1 s/d 6) -->
-      <div class="p-6 rounded-2xl bg-white border border-[#b9ddf5]/70 shadow-sm flex flex-col gap-4">
-        <div class="flex items-center justify-between">
-          <div class="flex flex-col">
-            <h2 class="text-sm font-bold text-on-surface">Ketercapaian Kas & Presensi</h2>
-            <span class="text-[11px] text-on-surface-variant">Rata-rata per tingkat kelas</span>
-          </div>
-          <span class="text-[10px] px-2 py-0.5 rounded-md bg-[#cee5ff] text-[#0288d1] font-bold border border-[#b9ddf5]">Kelas 1-6</span>
-        </div>
-
-        <div class="flex flex-col gap-3.5">
-          <!-- Kelas 1 -->
-          <div class="flex flex-col gap-1">
-            <div class="flex justify-between items-center text-xs">
-              <span class="font-bold text-on-surface">Tingkat Kelas 1</span>
-              <span class="font-mono text-on-surface-variant font-bold">96% <span class="text-tertiary font-semibold">(Tertib)</span></span>
-            </div>
-            <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
-              <div class="h-full rounded-full bg-[#0288d1]" style="width: 96%"></div>
-            </div>
-          </div>
-
-          <!-- Kelas 2 -->
-          <div class="flex flex-col gap-1">
-            <div class="flex justify-between items-center text-xs">
-              <span class="font-bold text-on-surface">Tingkat Kelas 2</span>
-              <span class="font-mono text-on-surface-variant font-bold">92% <span class="text-tertiary font-semibold">(Tertib)</span></span>
-            </div>
-            <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
-              <div class="h-full rounded-full bg-[#0288d1]" style="width: 92%"></div>
-            </div>
-          </div>
-
-          <!-- Kelas 3 -->
-          <div class="flex flex-col gap-1">
-            <div class="flex justify-between items-center text-xs">
-              <span class="font-bold text-on-surface">Tingkat Kelas 3</span>
-              <span class="font-mono text-on-surface-variant font-bold">95% <span class="text-tertiary font-semibold">(Tertib)</span></span>
-            </div>
-            <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
-              <div class="h-full rounded-full bg-[#0288d1]" style="width: 95%"></div>
-            </div>
-          </div>
-
-          <!-- Kelas 4 -->
-          <div class="flex flex-col gap-1">
-            <div class="flex justify-between items-center text-xs">
-              <span class="font-bold text-on-surface">Tingkat Kelas 4</span>
-              <span class="font-mono text-on-surface-variant font-bold">89% <span class="text-sky-600 font-semibold">(Baik)</span></span>
-            </div>
-            <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
-              <div class="h-full rounded-full bg-sky-500" style="width: 89%"></div>
-            </div>
-          </div>
-
-          <!-- Kelas 5 (Aksen Hijau Adiwiyata) -->
-          <div class="flex flex-col gap-1">
-            <div class="flex justify-between items-center text-xs">
-              <span class="font-bold text-on-surface">Tingkat Kelas 5 (Adiwiyata)</span>
-              <span class="font-mono text-on-surface-variant font-bold">98% <span class="text-tertiary font-semibold">(Sangat Baik)</span></span>
-            </div>
-            <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
-              <div class="h-full rounded-full bg-tertiary" style="width: 98%"></div>
-            </div>
-          </div>
-
-          <!-- Kelas 6 -->
-          <div class="flex flex-col gap-1">
-            <div class="flex justify-between items-center text-xs">
-              <span class="font-bold text-on-surface">Tingkat Kelas 6</span>
-              <span class="font-mono text-on-surface-variant font-bold">91% <span class="text-sky-600 font-semibold">(Persiapan Kelulusan)</span></span>
-            </div>
-            <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
-              <div class="h-full rounded-full bg-sky-500" style="width: 91%"></div>
-            </div>
-          </div>
-        </div>
-      </div>
 
       <!-- Agenda & Kegiatan Sekolah Mendatang -->
       <div class="p-6 rounded-2xl bg-white border border-[#b9ddf5]/70 shadow-sm flex flex-col gap-4">
