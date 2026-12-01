@@ -52,7 +52,7 @@ Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->n
 
 /*
 |--------------------------------------------------------------------------
-| PORTAL INTERNAL (wajib login: Admin, Guru, Kepala Sekolah)
+| PORTAL INTERNAL
 |--------------------------------------------------------------------------
 */
 Route::middleware('auth')->prefix('portal')->name('portal.')->group(function () {
@@ -77,8 +77,6 @@ Route::middleware('auth')->prefix('portal')->name('portal.')->group(function () 
         Route::delete('/siswa/{siswa}/wali-murid/{waliMurid}', [WaliMuridController::class, 'destroy'])->name('siswa.wali-murid.destroy');
     });
 
-    // Portal Guru — sekarang 1 halaman ber-tab (Beranda, Dokumen, Modul Ajar, Kehadiran, Laporan & Izin, Profil)
-    // Diakses Admin, Guru Biasa (portal miliknya sendiri), dan Kepala Sekolah (buat approve izin/monitoring)
     Route::middleware('role:Admin,Guru Biasa,Kepala Sekolah,Security')->group(function () {
         Route::get('/guru', [PortalGuruController::class, 'beranda'])->name('guru.index');
         Route::get('/guru/dokumen', [PortalGuruController::class, 'dokumen'])->name('guru.dokumen');
@@ -94,12 +92,6 @@ Route::middleware('auth')->prefix('portal')->name('portal.')->group(function () 
         Route::get('/sarpras', [SarprasController::class, 'index'])->name('sarpras.index');
     });
 
-    /*
-    |----------------------------------------------------------------
-    | SARANA PRASARANA (Admin & Guru Sarpras kelola master data;
-    | peminjaman bisa dicatat siapa saja yang login)
-    |----------------------------------------------------------------
-    */
     Route::middleware('role:Admin,Guru Sarpras')->prefix('sarpras')->name('sarpras.')->group(function () {
         Route::get('/tambah', [SarprasController::class, 'create'])->name('create');
         Route::post('/', [SarprasController::class, 'store'])->name('store');
@@ -135,7 +127,7 @@ Route::middleware('auth')->prefix('portal')->name('portal.')->group(function () 
     | PRESENSI GURU + VALIDASI GPS
     |----------------------------------------------------------------
     */
-    Route::middleware('role:Admin,Guru Biasa,Kepala Sekolah')->prefix('presensi-guru')->name('presensi-guru.')->group(function () {
+    Route::middleware('role:Admin,Guru Biasa,Kepala Sekolah, security')->prefix('presensi-guru')->name('presensi-guru.')->group(function () {
         Route::get('/', [PresensiGuruController::class, 'index'])->name('index');
         Route::post('/absen', [PresensiGuruController::class, 'absen'])->name('absen');
         Route::post('/manual', [PresensiGuruController::class, 'manualStore'])->name('manual');
@@ -152,7 +144,7 @@ Route::middleware('auth')->prefix('portal')->name('portal.')->group(function () 
     | PENGAJUAN IZIN GURU (disetujui Admin atau Kepala Sekolah)
     |----------------------------------------------------------------
     */
-    Route::middleware('role:Admin,Guru Biasa,Kepala Sekolah')->prefix('izin-guru')->name('izin-guru.')->group(function () {
+    Route::middleware('role:Admin,Guru Biasa,Kepala Sekolah, security')->prefix('izin-guru')->name('izin-guru.')->group(function () {
         Route::get('/', [IzinGuruController::class, 'index'])->name('index');
         Route::get('/ajukan', [IzinGuruController::class, 'create'])->name('create');
         Route::post('/', [IzinGuruController::class, 'store'])->name('store');
@@ -167,7 +159,7 @@ Route::middleware('auth')->prefix('portal')->name('portal.')->group(function () 
     | DOKUMEN GURU
     |----------------------------------------------------------------
     */
-    Route::middleware('role:Admin,Guru Biasa,Kepala Sekolah')->prefix('dokumen-guru')->name('dokumen-guru.')->group(function () {
+    Route::middleware('role:Admin,Guru Biasa,Kepala Sekolah, security')->prefix('dokumen-guru')->name('dokumen-guru.')->group(function () {
         Route::get('/', [DokumenGuruController::class, 'index'])->name('index');
         Route::get('/unggah', [DokumenGuruController::class, 'create'])->name('create');
         Route::post('/', [DokumenGuruController::class, 'store'])->name('store');
