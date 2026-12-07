@@ -29,7 +29,7 @@ class PublicController extends Controller
         return view('public.home', [
             'totalSiswa'    => Siswa::whereIn('status', ['aktif', 'mutasi_masuk'])->count(),
             'totalGuru'     => Guru::where('aktif', true)->count(),
-            'heroBadge'     => $hero['hero_badge']->isi ?? '🏫 SDN Sawahan 4 — Akreditasi A · NPSN 20553954',
+            'heroBadge'     => $hero['hero_badge']->isi ?? 'SDN Sawahan 4 — Akreditasi A · NPSN 20553954',
             'heroJudul'     => $hero['hero_judul']->isi ?? 'Sekolah Berprestasi Kebanggaan Kota Surabaya',
             'heroDeskripsi' => $hero['hero_deskripsi']->isi ?? 'SD Negeri Sawahan 4 berdiri sejak 1970, mendidik ribuan siswa dengan tenaga pengajar profesional di Kec. Sawahan, Surabaya.',
             'profil'        => (object) ['isi' => $profilDeskripsi->isi ?? null],

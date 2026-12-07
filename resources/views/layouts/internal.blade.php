@@ -10,6 +10,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+    <!-- Iconify Web Component (https://icones.js.org/) -->
+    <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -64,6 +66,13 @@
     <style>
       @layer base {
         body { font-family: 'Plus Jakarta Sans', sans-serif; }
+      }
+      iconify-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        vertical-align: -0.15em;
+        flex-shrink: 0;
       }
       /* Custom scrollbar for sidebar */
       .sidebar-scroll::-webkit-scrollbar {

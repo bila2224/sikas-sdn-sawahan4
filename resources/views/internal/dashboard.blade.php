@@ -24,8 +24,9 @@
           </span>
         </div>
 
-        <h1 class="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight text-white mt-1">
-          Selamat Datang, {{ auth()->user()->nama }} 👋
+        <h1 class="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight text-white mt-1 flex items-center gap-2">
+          <span>Selamat Datang, {{ auth()->user()->nama }}</span>
+          <iconify-icon icon="lucide:hand" class="text-[#fde047] text-2xl sm:text-3xl"></iconify-icon>
         </h1>
 
         <p class="text-xs sm:text-sm text-sky-100 flex flex-wrap items-center gap-2">

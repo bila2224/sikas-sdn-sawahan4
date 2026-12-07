@@ -120,8 +120,8 @@
                   <span>Baca Selengkapnya</span>
                   <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
                 </button>
-                <a href="{{ route('berita.show', $b->slug) }}" class="text-[11px] text-slate-400 hover:text-slate-600" title="Buka Halaman Utuh">
-                  🔗 Permalink
+                <a href="{{ route('berita.show', $b->slug) }}" class="text-[11px] text-slate-400 hover:text-slate-600 inline-flex items-center gap-1" title="Buka Halaman Utuh">
+                  <iconify-icon icon="lucide:link"></iconify-icon> Permalink
                 </a>
               </div>
             </div>

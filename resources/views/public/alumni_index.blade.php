@@ -179,8 +179,9 @@
                 <p class="text-[11px] text-slate-500 font-mono mt-0.5 truncate">
                   NIS: {{ $siswa->nis ?? '-' }} • NISN: {{ $siswa->nisn ?? '-' }}
                 </p>
-                <p class="text-[10px] text-slate-500 mt-0.5">
-                  {{ optional($siswa)->jenis_kelamin == 'L' ? '👦 Laki-laki' : '👧 Perempuan' }}
+                <p class="text-[10px] text-slate-500 mt-0.5 inline-flex items-center gap-1">
+                  <iconify-icon icon="{{ optional($siswa)->jenis_kelamin == 'L' ? 'lucide:user' : 'lucide:user-round' }}" class="{{ optional($siswa)->jenis_kelamin == 'L' ? 'text-sky-600' : 'text-pink-600' }}"></iconify-icon>
+                  <span>{{ optional($siswa)->jenis_kelamin == 'L' ? 'Laki-laki' : 'Perempuan' }}</span>
                 </p>
               </div>
             </div>

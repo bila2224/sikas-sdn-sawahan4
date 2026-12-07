@@ -6,7 +6,10 @@
 <div class="page-header">
   <div class="ph-row">
     <div>
-      <h1>{{ isset($siswa) ? '✏️ Edit Data Siswa' : '➕ Tambah Siswa Baru' }}</h1>
+      <h1 style="display:flex;align-items:center;gap:8px">
+        <iconify-icon icon="{{ isset($siswa) ? 'lucide:pencil' : 'lucide:plus-circle' }}" style="color:var(--primary)"></iconify-icon>
+        <span>{{ isset($siswa) ? 'Edit Data Siswa' : 'Tambah Siswa Baru' }}</span>
+      </h1>
       <p>Lengkapi data siswa beserta nomor WhatsApp wali murid</p>
     </div>
     <a href="{{ route('portal.siswa.index') }}" class="btn btn-ghost" style="text-decoration:none">← Kembali ke Daftar</a>
@@ -29,7 +32,7 @@
 
     {{-- ═══════════ KOLOM KIRI: DATA SISWA ═══════════ --}}
     <div class="card">
-      <div class="card-header"><h3>🧒 Data Pribadi Siswa</h3></div>
+      <div class="card-header"><h3 style="display:flex;align-items:center;gap:8px"><iconify-icon icon="lucide:user" style="color:var(--primary)"></iconify-icon> Data Pribadi Siswa</h3></div>
 
       {{-- FOTO --}}
       <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px">
@@ -37,7 +40,7 @@
           @if($s && $s->foto)
             <img id="previewFotoImg" src="{{ asset('storage/' . $s->foto) }}" style="width:100%;height:100%;object-fit:cover">
           @else
-            <span id="previewFotoIcon" style="font-size:26px">📸</span>
+            <span id="previewFotoIcon" style="font-size:26px;color:var(--primary);display:flex;align-items:center;justify-content:center"><iconify-icon icon="lucide:camera"></iconify-icon></span>
           @endif
         </div>
         <div>
@@ -123,7 +126,7 @@
                     $selected = old('kelas_id', $s->kelas_id ?? ($kelasDipilihId ?? '')) == $k->id;
                   @endphp
                   <option value="{{ $k->id }}" {{ $selected ? 'selected' : '' }}>
-                    Kelas {{ $k->tingkat }}{{ $k->rombel }} (Wali: {{ $k->waliKelas ? $k->waliKelas->nama_lengkap : 'Belum ditentukan' }}) {{ $isKelasSaya ? '⭐ [Kelas Binaan Anda]' : '' }}
+                    Kelas {{ $k->tingkat }}{{ $k->rombel }} (Wali: {{ $k->waliKelas ? $k->waliKelas->nama_lengkap : 'Belum ditentukan' }}) {{ $isKelasSaya ? '[Kelas Binaan Anda]' : '' }}
                   </option>
                 @endforeach
               </optgroup>
@@ -137,18 +140,18 @@
         <div>
           <label style="font-size:12px;font-weight:600;display:block;margin-bottom:6px">Status Siswa *</label>
           <select name="status" id="inStatusSiswa" onchange="toggleStatusSiswaInfo(this.value)" required style="width:100%;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:13px">
-            <option value="aktif" {{ $statusSekarang == 'aktif' ? 'selected' : '' }}>🟢 Aktif</option>
-            <option value="mutasi_masuk" {{ $statusSekarang == 'mutasi_masuk' ? 'selected' : '' }}>🔵 Mutasi Masuk</option>
-            <option value="mutasi_keluar" {{ $statusSekarang == 'mutasi_keluar' ? 'selected' : '' }}>🟡 Mutasi Keluar</option>
-            <option value="lulus" {{ $statusSekarang == 'lulus' ? 'selected' : '' }}>🔴 Alumni</option>
-            <option value="nonaktif" {{ $statusSekarang == 'nonaktif' ? 'selected' : '' }}>⚫ Tidak Aktif</option>
+            <option value="aktif" {{ $statusSekarang == 'aktif' ? 'selected' : '' }}>Aktif</option>
+            <option value="mutasi_masuk" {{ $statusSekarang == 'mutasi_masuk' ? 'selected' : '' }}>Mutasi Masuk</option>
+            <option value="mutasi_keluar" {{ $statusSekarang == 'mutasi_keluar' ? 'selected' : '' }}>Mutasi Keluar</option>
+            <option value="lulus" {{ $statusSekarang == 'lulus' ? 'selected' : '' }}>Alumni</option>
+            <option value="nonaktif" {{ $statusSekarang == 'nonaktif' ? 'selected' : '' }}>Tidak Aktif</option>
           </select>
         </div>
         <div>
           <label style="font-size:12px;font-weight:600;display:block;margin-bottom:6px">Bantuan GAMIS *</label>
           <select name="is_gamis" style="width:100%;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:13px">
-            <option value="0" {{ old('is_gamis', ($s && $s->is_penerima_gamis) ? '1' : '0') == '0' ? 'selected' : '' }}>⚪ Bukan Penerima</option>
-            <option value="1" {{ old('is_gamis', ($s && $s->is_penerima_gamis) ? '1' : '0') == '1' ? 'selected' : '' }}>🎁 Ya, Penerima GAMIS</option>
+            <option value="0" {{ old('is_gamis', ($s && $s->is_penerima_gamis) ? '1' : '0') == '0' ? 'selected' : '' }}>Bukan Penerima</option>
+            <option value="1" {{ old('is_gamis', ($s && $s->is_penerima_gamis) ? '1' : '0') == '1' ? 'selected' : '' }}>Ya, Penerima GAMIS</option>
           </select>
         </div>
         <div id="wrapTglMutasi" style="display:none">
@@ -179,7 +182,7 @@
     {{-- ═══════════ KOLOM KANAN: DATA WALI MURID ═══════════ --}}
     <div>
       <div class="card">
-        <div class="card-header"><h3>👨‍👩‍👦 Data Wali Murid</h3></div>
+        <div class="card-header"><h3 style="display:flex;align-items:center;gap:8px"><iconify-icon icon="lucide:users" style="color:var(--primary)"></iconify-icon> Data Wali Murid</h3></div>
         <p style="font-size:11px;color:var(--text-muted);margin:-6px 0 14px">Data wali murid utama — bisa dilengkapi sekarang atau nanti lewat halaman Detail Siswa.</p>
 
         <div style="display:flex;flex-direction:column;gap:12px">
@@ -228,7 +231,7 @@
 
       <div class="form-actions" style="display:flex;gap:10px;margin-top:16px">
         <a href="{{ route('portal.siswa.index') }}" class="btn btn-ghost" style="text-decoration:none">Batal</a>
-        <button type="submit" class="btn btn-primary">💾 Simpan Data Siswa</button>
+        <button type="submit" class="btn btn-primary" style="display:inline-flex;align-items:center;gap:6px"><iconify-icon icon="lucide:save"></iconify-icon> Simpan Data Siswa</button>
       </div>
     </div>
   </div>
