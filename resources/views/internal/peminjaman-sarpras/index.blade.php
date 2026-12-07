@@ -9,7 +9,7 @@
       <h1>Peminjaman Sarana Prasarana</h1>
       <p>Catat peminjaman barang oleh guru</p>
     </div>
-    <a href="{{ route('portal.sarpras.index') }}" class="ph-tag" style="text-decoration:none">📦 Kembali ke Inventaris</a>
+    <a href="{{ route('portal.sarpras.index') }}" class="ph-tag" style="text-decoration:none;display:inline-flex;align-items:center;gap:5px"><iconify-icon icon="lucide:package"></iconify-icon> Kembali ke Inventaris</a>
   </div>
 </div>
 
@@ -58,7 +58,7 @@
           <!-- Item barang akan dirender oleh JavaScript di sini -->
         </div>
 
-        <small id="statusPilihan" style="font-size:11px;color:#10b981;display:none;margin-top:4px;font-weight:600">✓ Barang sudah dipilih</small>
+        <small id="statusPilihan" style="font-size:11px;color:#10b981;display:none;margin-top:4px;font-weight:600;align-items:center;gap:4px"><iconify-icon icon="lucide:check"></iconify-icon> Barang sudah dipilih</small>
       </div>
     </div>
 

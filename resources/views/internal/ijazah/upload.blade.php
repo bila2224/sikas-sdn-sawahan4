@@ -14,9 +14,10 @@
 
 <div class="card" style="max-width:520px">
   @if($siswa->ijazah)
-    <div style="background:#e6f1fb;color:#1a5276;padding:12px 16px;border-radius:8px;font-size:12px;margin-bottom:20px">
-      📄 Berkas saat ini: <a href="{{ route('portal.ijazah.download', $siswa->ijazah->id) }}">Unduh ({{ strtoupper($siswa->ijazah->file_type) }})</a>.
-      Mengunggah berkas baru akan menggantikan berkas ini.
+    <div style="background:#e6f1fb;color:#1a5276;padding:12px 16px;border-radius:8px;font-size:12px;margin-bottom:20px;display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+      <iconify-icon icon="lucide:file-text"></iconify-icon>
+      <span>Berkas saat ini: <a href="{{ route('portal.ijazah.download', $siswa->ijazah->id) }}">Unduh ({{ strtoupper($siswa->ijazah->file_type) }})</a>.
+      Mengunggah berkas baru akan menggantikan berkas ini.</span>
     </div>
   @endif
 
@@ -57,7 +58,7 @@
     </div>
 
     <div style="display:flex;gap:10px">
-      <button type="submit" style="background:var(--primary);color:#fff;border:none;border-radius:8px;padding:10px 24px;font-size:13px;font-weight:700;cursor:pointer">⬆️ Unggah</button>
+      <button type="submit" style="background:var(--primary);color:#fff;border:none;border-radius:8px;padding:10px 24px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px"><iconify-icon icon="lucide:upload"></iconify-icon> Unggah</button>
       <a href="{{ route('portal.ijazah.index') }}" style="background:#eee;color:var(--text-main);border-radius:8px;padding:10px 24px;font-size:13px;font-weight:700;text-decoration:none">Batal</a>
     </div>
   </form>

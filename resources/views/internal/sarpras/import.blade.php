@@ -12,13 +12,14 @@
 @endif
 
 <div class="card" style="max-width:560px">
-  <div style="background:#fef3e2;color:#8a5a00;padding:12px 16px;border-radius:8px;font-size:12px;margin-bottom:20px">
-    📌 Kolom yang dibutuhkan: <strong>kategori, nama_barang, merk, kondisi, spesifikasi, tgl_pengadaan, jumlah_unit</strong>.
-    Kategori yang belum ada otomatis dibuat baru.
+  <div style="background:#fef3e2;color:#8a5a00;padding:12px 16px;border-radius:8px;font-size:12px;margin-bottom:20px;display:flex;align-items:flex-start;gap:8px">
+    <iconify-icon icon="lucide:pin" style="font-size:15px;margin-top:2px"></iconify-icon>
+    <span>Kolom yang dibutuhkan: <strong>kategori, nama_barang, merk, kondisi, spesifikasi, tgl_pengadaan, jumlah_unit</strong>.
+    Kategori yang belum ada otomatis dibuat baru.</span>
   </div>
 
   <a href="{{ route('portal.sarpras.import.template') }}" style="display:inline-flex;align-items:center;gap:6px;color:var(--primary);font-size:13px;font-weight:600;text-decoration:none;margin-bottom:20px">
-    ⬇️ Unduh Template CSV
+    <iconify-icon icon="lucide:download"></iconify-icon> Unduh Template CSV
   </a>
 
   <form method="POST" action="{{ route('portal.sarpras.import') }}" enctype="multipart/form-data">
@@ -28,7 +29,7 @@
       <input type="file" name="file" accept=".csv,.txt" required style="width:100%;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:13px">
       @error('file') <small style="color:var(--danger)">{{ $message }}</small> @enderror
     </div>
-    <button type="submit" style="background:var(--primary);color:#fff;border:none;border-radius:8px;padding:10px 24px;font-size:13px;font-weight:700;cursor:pointer">⬆️ Proses Import</button>
+    <button type="submit" style="background:var(--primary);color:#fff;border:none;border-radius:8px;padding:10px 24px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px"><iconify-icon icon="lucide:upload"></iconify-icon> Proses Import</button>
     <a href="{{ route('portal.sarpras.index') }}" style="margin-left:8px;color:var(--text-muted);font-size:13px;text-decoration:none">Batal</a>
   </form>
 </div>

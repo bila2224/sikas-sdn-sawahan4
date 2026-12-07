@@ -9,7 +9,7 @@
 <div class="card" style="border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,0.04);margin-bottom:16px">
   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
     <div>
-      <h2 style="font-size:16px;font-weight:800;color:var(--text-main);margin:0 0 4px">📊 Monitoring & Rekap Presensi Siswa</h2>
+      <h2 style="font-size:16px;font-weight:800;color:var(--text-main);margin:0 0 4px;display:flex;align-items:center;gap:8px"><iconify-icon icon="lucide:bar-chart-3" style="color:var(--primary)"></iconify-icon> Monitoring & Rekap Presensi Siswa</h2>
       <p style="font-size:12px;color:var(--text-muted);margin:0">
         Status input harian 36 rombel (Kelas 1 A–F s/d 6 A–F) serta daftar siswa tidak masuk per tanggal.
       </p>
@@ -20,10 +20,10 @@
                min="2000-01-01" max="{{ now()->format('Y-m-d') }}"
                style="border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:13px;font-weight:600;background:#fff">
       </form>
-      <a href="{{ route('portal.presensi.rekap') }}" class="ph-tag" style="text-decoration:none;font-size:12px">📅 Hari Ini</a>
+      <a href="{{ route('portal.presensi.rekap') }}" class="ph-tag" style="text-decoration:none;font-size:12px;display:inline-flex;align-items:center;gap:5px"><iconify-icon icon="lucide:calendar"></iconify-icon> Hari Ini</a>
       <button type="button" onclick="document.getElementById('modalExport').style.display='flex'" 
               style="background:#0288d1;color:#fff;border:none;border-radius:8px;padding:9px 18px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:0 2px 8px rgba(2,136,209,0.3)">
-        <span>📊</span> Export Spreadsheet (1–12 Bulan)
+        <iconify-icon icon="lucide:file-spreadsheet"></iconify-icon> Export Spreadsheet (1–12 Bulan)
       </button>
     </div>
   </div>
@@ -38,7 +38,7 @@
   {{-- RINGKASAN PROGRESS ABSENSI SEKOLAH HARI INI --}}
   <div style="margin-top:16px;padding:12px 16px;background:#f8faff;border-radius:10px;border:1px solid #e0ecff;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
     <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
-      <span style="font-size:24px">🏫</span>
+      <iconify-icon icon="lucide:school" style="font-size:24px;color:var(--primary)"></iconify-icon>
       <div>
         <div style="font-size:13px;font-weight:800;color:#0b4d8c">
           Progress Presensi: {{ $sudahInputCount }} dari {{ $totalKelasCount }} Kelas Sudah Diisi ({{ $persenInput }}%)
@@ -49,8 +49,8 @@
       </div>
     </div>
     <div style="display:flex;gap:10px">
-      <span class="pill" style="background:#e8f8f0;color:#1a7a4a;font-weight:700">✓ Sudah: {{ $sudahInputCount }}</span>
-      <span class="pill" style="background:#fde8e8;color:#8a1a1a;font-weight:700">⚠️ Belum: {{ $belumInputCount }}</span>
+      <span class="pill" style="background:#e8f8f0;color:#1a7a4a;font-weight:700;display:inline-flex;align-items:center;gap:4px"><iconify-icon icon="lucide:check"></iconify-icon> Sudah: {{ $sudahInputCount }}</span>
+      <span class="pill" style="background:#fde8e8;color:#8a1a1a;font-weight:700;display:inline-flex;align-items:center;gap:4px"><iconify-icon icon="lucide:alert-triangle"></iconify-icon> Belum: {{ $belumInputCount }}</span>
     </div>
   </div>
 </div>
@@ -61,7 +61,7 @@
 <div class="card" style="border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,0.04);margin-bottom:16px;border:1px solid {{ $totalTidakMasuk > 0 ? '#fed7d7' : '#c6f6d5' }}">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:10px">
     <div style="display:flex;align-items:center;gap:10px">
-      <span style="font-size:24px">{{ $totalTidakMasuk > 0 ? '🚨' : '🎉' }}</span>
+      <iconify-icon icon="{{ $totalTidakMasuk > 0 ? 'lucide:siren' : 'lucide:party-popper' }}" style="font-size:24px;color:{{ $totalTidakMasuk > 0 ? '#dc2626' : '#16a34a' }}"></iconify-icon>
       <div>
         <h3 style="font-size:16px;font-weight:800;margin:0;color:var(--text-main)">
           Rekapan Siswa Tidak Masuk — {{ $tanggal->translatedFormat('d F Y') }}
@@ -75,21 +75,21 @@
       <span class="pill" style="background:#fee2e2;color:#991b1b;font-weight:800">
         Total Tidak Masuk: {{ $totalTidakMasuk }} Siswa
       </span>
-      <span class="pill" style="background:#ffedd5;color:#9a3412;font-weight:700">
-        🟠 Sakit: {{ $totalSakit }}
+      <span class="pill" style="background:#ffedd5;color:#9a3412;font-weight:700;display:inline-flex;align-items:center;gap:4px">
+        <iconify-icon icon="lucide:thermometer"></iconify-icon> Sakit: {{ $totalSakit }}
       </span>
-      <span class="pill" style="background:#e0f2fe;color:#075985;font-weight:700">
-        🔵 Izin: {{ $totalIzin }}
+      <span class="pill" style="background:#e0f2fe;color:#075985;font-weight:700;display:inline-flex;align-items:center;gap:4px">
+        <iconify-icon icon="lucide:file-text"></iconify-icon> Izin: {{ $totalIzin }}
       </span>
-      <span class="pill" style="background:#fef2f2;color:#b91c1c;font-weight:700">
-        🔴 Alpha: {{ $totalAlpa }}
+      <span class="pill" style="background:#fef2f2;color:#b91c1c;font-weight:700;display:inline-flex;align-items:center;gap:4px">
+        <iconify-icon icon="lucide:x-circle"></iconify-icon> Alpha: {{ $totalAlpa }}
       </span>
     </div>
   </div>
 
   @if($totalTidakMasuk === 0)
     <div style="background:#f0faf4;border:1px solid #b8e6cc;border-radius:10px;padding:20px;text-align:center;color:#1a7a4a">
-      <div style="font-size:32px;margin-bottom:4px">🌟</div>
+      <div style="font-size:32px;margin-bottom:4px;display:flex;justify-content:center"><iconify-icon icon="lucide:sparkles" style="color:#16a34a"></iconify-icon></div>
       <div style="font-weight:800;font-size:14px">Nihil Siswa Tidak Masuk</div>
       <p style="font-size:12px;margin:2px 0 0;color:var(--text-muted)">
         Tidak ada siswa yang tercatat sakit, izin, atau alpa pada tanggal {{ $tanggal->translatedFormat('d F Y') }}.
@@ -103,16 +103,16 @@
         Semua ({{ $totalTidakMasuk }})
       </button>
       <button type="button" onclick="filterTidakMasuk('Sakit')" class="btn-tm-filter" data-f="Sakit"
-              style="padding:5px 12px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c">
-        🟠 Sakit ({{ $totalSakit }})
+              style="padding:5px 12px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;display:inline-flex;align-items:center;gap:4px">
+        <iconify-icon icon="lucide:thermometer"></iconify-icon> Sakit ({{ $totalSakit }})
       </button>
       <button type="button" onclick="filterTidakMasuk('Izin')" class="btn-tm-filter" data-f="Izin"
-              style="padding:5px 12px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;border:1px solid #bae6fd;background:#f0f9ff;color:#0284c7">
-        🔵 Izin ({{ $totalIzin }})
+              style="padding:5px 12px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;border:1px solid #bae6fd;background:#f0f9ff;color:#0284c7;display:inline-flex;align-items:center;gap:4px">
+        <iconify-icon icon="lucide:file-text"></iconify-icon> Izin ({{ $totalIzin }})
       </button>
       <button type="button" onclick="filterTidakMasuk('Alpa')" class="btn-tm-filter" data-f="Alpa"
-              style="padding:5px 12px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;border:1px solid #fecaca;background:#fef2f2;color:#dc2626">
-        🔴 Alpha ({{ $totalAlpa }})
+              style="padding:5px 12px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;border:1px solid #fecaca;background:#fef2f2;color:#dc2626;display:inline-flex;align-items:center;gap:4px">
+        <iconify-icon icon="lucide:x-circle"></iconify-icon> Alpha ({{ $totalAlpa }})
       </button>
     </div>
 
@@ -157,8 +157,9 @@
                 <small style="color:var(--text-muted)">NIS: {{ $s ? $s->nis : '-' }} · {{ $s && $s->jenis_kelamin === 'L' ? 'Laki-laki' : 'Perempuan' }}</small>
               </td>
               <td style="padding:10px;text-align:center">
-                <span class="pill" style="background:{{ $badgeBg }};color:{{ $badgeColor }};font-weight:800;padding:3px 10px;font-size:11px">
-                  {{ $tm->status === 'Sakit' ? '🟠 Sakit' : ($tm->status === 'Izin' ? '🔵 Izin' : '🔴 Alpha') }}
+                <span class="pill" style="background:{{ $badgeBg }};color:{{ $badgeColor }};font-weight:800;padding:3px 10px;font-size:11px;display:inline-flex;align-items:center;gap:4px">
+                  <iconify-icon icon="{{ $tm->status === 'Sakit' ? 'lucide:thermometer' : ($tm->status === 'Izin' ? 'lucide:file-text' : 'lucide:x-circle') }}"></iconify-icon>
+                  {{ $tm->status === 'Alpa' ? 'Alpha' : $tm->status }}
                 </span>
               </td>
               <td style="padding:10px">
@@ -180,7 +181,7 @@
                     @endphp
                     <a href="https://wa.me/{{ $waClean }}?text=Halo%20Bapak%2FIbu%20{{ urlencode($wali->nama_wali) }}%2C%20kami%20dari%20SDN%20Sawahan%204%20Surabaya%20mengonfirmasi%20kehadiran%20{{ urlencode($s->nama_lengkap) }}%20hari%20ini." 
                        target="_blank" style="color:#1a7a4a;font-size:11px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:4px">
-                      <span>💬 WA: {{ $wali->no_wa }}</span>
+                      <iconify-icon icon="lucide:message-circle"></iconify-icon> WA: {{ $wali->no_wa }}
                     </a>
                   @else
                     <small style="color:var(--text-muted)">No WA belum ada</small>
@@ -205,8 +206,8 @@
 {{-- ========================================================================= --}}
 <div class="card" style="border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,0.04);margin-bottom:16px">
   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
-    <h3 style="font-size:15px;font-weight:800;margin:0;color:var(--text-main)">
-      🏫 Status Input Absensi per Rombel Kelas (1A–6F)
+    <h3 style="font-size:15px;font-weight:800;margin:0;color:var(--text-main);display:flex;align-items:center;gap:7px">
+      <iconify-icon icon="lucide:school" style="color:var(--primary)"></iconify-icon> Status Input Absensi per Rombel Kelas (1A–6F)
     </h3>
     {{-- FILTER TAB TINGKAT (Semua, 1, 2, 3, 4, 5, 6) --}}
     <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
@@ -234,13 +235,13 @@
            style="margin-bottom:0;border-radius:12px;box-shadow:0 1px 6px rgba(0,0,0,0.03);border:1px solid {{ $r->sudahInput ? '#b8e6cc' : '#f0d0d0' }};background:{{ $r->sudahInput ? '#fafefb' : '#fff' }}">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
           <div style="display:flex;align-items:center;gap:6px">
-            <span style="font-size:18px">🏫</span>
+            <iconify-icon icon="lucide:school" style="font-size:18px;color:var(--primary)"></iconify-icon>
             <strong style="font-size:15px;color:var(--text-main)">Kelas {{ $r->kelas->tingkat }}{{ $r->kelas->rombel }}</strong>
           </div>
           @if($r->sudahInput)
-            <span class="pill" style="background:#e8f8f0;color:#1a7a4a;font-weight:700;font-size:11px">✓ Sudah Diisi</span>
+            <span class="pill" style="background:#e8f8f0;color:#1a7a4a;font-weight:700;font-size:11px;display:inline-flex;align-items:center;gap:4px"><iconify-icon icon="lucide:check"></iconify-icon> Sudah Diisi</span>
           @else
-            <span class="pill" style="background:#fde8e8;color:#8a1a1a;font-weight:700;font-size:11px">⏳ Belum Diisi</span>
+            <span class="pill" style="background:#fde8e8;color:#8a1a1a;font-weight:700;font-size:11px;display:inline-flex;align-items:center;gap:4px"><iconify-icon icon="lucide:clock"></iconify-icon> Belum Diisi</span>
           @endif
         </div>
 
@@ -249,11 +250,11 @@
         </div>
 
         @if($r->sudahInput)
-          <div style="display:flex;gap:10px;font-size:12px;color:var(--text-muted);margin-bottom:14px;background:#f0faf4;padding:8px 10px;border-radius:8px">
-            <span>🟢 <b>{{ $r->hadir }}</b> Hdr</span>
-            <span>🟠 <b>{{ $r->sakit }}</b> Skt</span>
-            <span>🔵 <b>{{ $r->izin }}</b> Izn</span>
-            <span>🔴 <b>{{ $r->alpa }}</b> Alp</span>
+          <div style="display:flex;gap:10px;font-size:12px;color:var(--text-muted);margin-bottom:14px;background:#f0faf4;padding:8px 10px;border-radius:8px;flex-wrap:wrap">
+            <span style="display:inline-flex;align-items:center;gap:3px"><iconify-icon icon="lucide:check-circle-2" style="color:#16a34a"></iconify-icon> <b>{{ $r->hadir }}</b> Hdr</span>
+            <span style="display:inline-flex;align-items:center;gap:3px"><iconify-icon icon="lucide:thermometer" style="color:#e67e22"></iconify-icon> <b>{{ $r->sakit }}</b> Skt</span>
+            <span style="display:inline-flex;align-items:center;gap:3px"><iconify-icon icon="lucide:file-text" style="color:#2980b9"></iconify-icon> <b>{{ $r->izin }}</b> Izn</span>
+            <span style="display:inline-flex;align-items:center;gap:3px"><iconify-icon icon="lucide:x-circle" style="color:#dc2626"></iconify-icon> <b>{{ $r->alpa }}</b> Alp</span>
           </div>
         @else
           <p style="font-size:12px;color:var(--text-muted);margin:0 0 14px;min-height:36px">
@@ -263,11 +264,12 @@
 
         <div style="display:flex;justify-content:space-between;align-items:center">
           <a href="{{ route('portal.presensi.index', ['kelas_id' => $r->kelas->id, 'tanggal' => $tanggal->format('Y-m-d')]) }}"
-             style="display:inline-block;background:{{ $r->sudahInput ? '#edf2f7' : '#0288d1' }};color:{{ $r->sudahInput ? 'var(--text-main)' : '#fff' }};border-radius:8px;padding:7px 16px;font-size:12px;font-weight:700;text-decoration:none">
-            {{ $r->sudahInput ? '✏️ Lihat / Ubah' : '📝 Input Presensi' }}
+             style="display:inline-flex;align-items:center;gap:5px;background:{{ $r->sudahInput ? '#edf2f7' : '#0288d1' }};color:{{ $r->sudahInput ? 'var(--text-main)' : '#fff' }};border-radius:8px;padding:7px 16px;font-size:12px;font-weight:700;text-decoration:none">
+            <iconify-icon icon="{{ $r->sudahInput ? 'lucide:pencil' : 'lucide:clipboard-edit' }}"></iconify-icon>
+            {{ $r->sudahInput ? 'Lihat / Ubah' : 'Input Presensi' }}
           </a>
           @if($kelasWaliLogin && $kelasWaliLogin->id === $r->kelas->id)
-            <span style="font-size:11px;font-weight:700;color:#27ae60">⭐ Kelas Anda</span>
+            <span style="font-size:11px;font-weight:700;color:#27ae60;display:inline-flex;align-items:center;gap:3px"><iconify-icon icon="lucide:star"></iconify-icon> Kelas Anda</span>
           @endif
         </div>
       </div>
@@ -281,16 +283,16 @@
 <div id="modalExport" style="display:none;position:fixed;inset:0;background:rgba(11,31,54,.6);z-index:999;align-items:center;justify-content:center;padding:20px;backdrop-blur:2px">
   <div style="background:#fff;border-radius:16px;max-width:540px;width:100%;padding:28px;position:relative;box-shadow:0 12px 30px rgba(0,0,0,0.25);max-height:90vh;overflow-y:auto">
     <button type="button" onclick="document.getElementById('modalExport').style.display='none'"
-            style="position:absolute;top:18px;right:18px;background:none;border:none;font-size:20px;cursor:pointer;color:var(--text-muted)">✕</button>
+            style="position:absolute;top:18px;right:18px;background:none;border:none;font-size:20px;cursor:pointer;color:var(--text-muted);display:flex"><iconify-icon icon="lucide:x"></iconify-icon></button>
 
-    <div style="font-size:18px;font-weight:800;color:var(--text-main);margin-bottom:4px">📊 Export Data Absensi ke Spreadsheet</div>
+    <div style="font-size:18px;font-weight:800;color:var(--text-main);margin-bottom:4px;display:flex;align-items:center;gap:8px"><iconify-icon icon="lucide:file-spreadsheet" style="color:var(--primary)"></iconify-icon> Export Data Absensi ke Spreadsheet</div>
     <p style="font-size:12px;color:var(--text-muted);margin-bottom:18px">
       Unduh rekapan presensi siswa untuk rentang 1 s/d 12 bulan sesuai kelas yang diinginkan.
     </p>
 
     <form method="GET" action="{{ route('portal.presensi.export') }}">
       {{-- PRESET PILIHAN CEPAT RENTANG BULAN --}}
-      <label style="font-size:12px;font-weight:700;display:block;margin-bottom:6px">📅 Rentang Periode Bulan (1–12 Bulan)</label>
+      <label style="font-size:12px;font-weight:700;display:flex;align-items:center;gap:5px;margin-bottom:6px"><iconify-icon icon="lucide:calendar"></iconify-icon> Rentang Periode Bulan (1–12 Bulan)</label>
       
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
         <button type="button" onclick="setPresetBulan(1)" 
@@ -323,7 +325,7 @@
       <small style="color:var(--text-muted);display:block;margin-bottom:18px">Data akan diakumulasikan sepanjang rentang bulan tersebut.</small>
 
       {{-- PILIHAN CAKUPAN KELAS --}}
-      <label style="font-size:12px;font-weight:700;display:block;margin-bottom:8px">🏫 Pilihan Rombel Kelas</label>
+      <label style="font-size:12px;font-weight:700;display:flex;align-items:center;gap:5px;margin-bottom:8px"><iconify-icon icon="lucide:school"></iconify-icon> Pilihan Rombel Kelas</label>
       <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px">
         <label style="display:flex;align-items:center;gap:10px;font-size:13px;border:1px solid var(--border);border-radius:8px;padding:10px 14px;cursor:pointer;background:#f8fafc">
           <input type="radio" name="cakupan" value="satu_kelas" checked onchange="toggleCakupan()"> 
@@ -357,7 +359,7 @@
               @foreach($daftarKelas->where('tingkat', $t) as $k)
                 @php $isKelasSaya = $kelasWaliLogin && $kelasWaliLogin->id === $k->id; @endphp
                 <option value="{{ $k->id }}" {{ $isKelasSaya ? 'selected' : '' }}>
-                  Kelas {{ $k->tingkat }}{{ $k->rombel }} (Wali: {{ $k->waliKelas ? $k->waliKelas->nama_lengkap : 'Belum Ada' }}) {{ $isKelasSaya ? '⭐ [Kelas Anda]' : '' }}
+                  Kelas {{ $k->tingkat }}{{ $k->rombel }} (Wali: {{ $k->waliKelas ? $k->waliKelas->nama_lengkap : 'Belum Ada' }}) {{ $isKelasSaya ? '[Kelas Anda]' : '' }}
                 </option>
               @endforeach
             </optgroup>
@@ -376,7 +378,7 @@
       </div>
 
       {{-- PILIHAN FORMAT / JENIS LAPORAN SPREADSHEET --}}
-      <label style="font-size:12px;font-weight:700;display:block;margin-bottom:8px">📄 Format Data Spreadsheet yang Diinginkan</label>
+      <label style="font-size:12px;font-weight:700;display:flex;align-items:center;gap:5px;margin-bottom:8px"><iconify-icon icon="lucide:file-text"></iconify-icon> Format Data Spreadsheet yang Diinginkan</label>
       <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:20px">
         <label style="display:flex;align-items:start;gap:10px;font-size:12px;border:1px solid var(--border);border-radius:8px;padding:10px 12px;cursor:pointer">
           <input type="radio" name="jenis_laporan" value="rekap_kehadiran" checked style="margin-top:2px">
@@ -407,8 +409,8 @@
           Batal
         </button>
         <button type="submit" 
-                style="background:#0288d1;color:#fff;border:none;border-radius:8px;padding:10px 24px;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 2px 8px rgba(2,136,209,0.3)">
-          📊 Download Spreadsheet (CSV)
+                style="background:#0288d1;color:#fff;border:none;border-radius:8px;padding:10px 24px;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 2px 8px rgba(2,136,209,0.3);display:inline-flex;align-items:center;gap:6px">
+          <iconify-icon icon="lucide:file-spreadsheet"></iconify-icon> Download Spreadsheet (CSV)
         </button>
       </div>
     </form>

@@ -9,7 +9,7 @@
       <h1>Rekap Presensi Guru</h1>
       <p>Ringkasan kehadiran seluruh guru per bulan</p>
     </div>
-    <a href="{{ route('portal.presensi-guru.index') }}" class="ph-tag" style="text-decoration:none">📍 Presensi Harian</a>
+    <a href="{{ route('portal.presensi-guru.index') }}" class="ph-tag" style="text-decoration:none;display:inline-flex;align-items:center;gap:5px"><iconify-icon icon="lucide:map-pin"></iconify-icon> Presensi Harian</a>
   </div>
 </div>
 

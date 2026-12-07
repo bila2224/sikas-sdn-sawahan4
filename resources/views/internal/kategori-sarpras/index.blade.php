@@ -15,7 +15,7 @@
 @endif
 
 <div class="card" style="max-width:520px">
-  <div class="card-header"><h3>🏷️ Daftar Kategori</h3></div>
+  <div class="card-header"><h3 style="display:flex;align-items:center;gap:8px"><iconify-icon icon="lucide:tags" style="color:var(--primary)"></iconify-icon> Daftar Kategori</h3></div>
 
   <form method="POST" action="{{ route('portal.kategori-sarpras.store') }}" style="display:flex;gap:8px;margin-bottom:16px">
     @csrf

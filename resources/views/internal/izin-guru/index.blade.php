@@ -21,21 +21,21 @@
 
 <div class="stats-grid">
   <div class="stat-card">
-    <div class="sc-icon" style="background:#fef3e2;">⏳</div>
+    <div class="sc-icon" style="background:#fef3e2;color:#d97706;"><iconify-icon icon="lucide:clock"></iconify-icon></div>
     <div><div class="sc-val">{{ $totalMenunggu }}</div><div class="sc-lbl">Menunggu</div></div>
   </div>
   <div class="stat-card">
-    <div class="sc-icon" style="background:#e8f8f0;">✅</div>
+    <div class="sc-icon" style="background:#e8f8f0;color:#16a34a;"><iconify-icon icon="lucide:check-circle-2"></iconify-icon></div>
     <div><div class="sc-val">{{ $totalDisetujui }}</div><div class="sc-lbl">Disetujui</div></div>
   </div>
   <div class="stat-card">
-    <div class="sc-icon" style="background:#fde8e8;">❌</div>
+    <div class="sc-icon" style="background:#fde8e8;color:#dc2626;"><iconify-icon icon="lucide:x-circle"></iconify-icon></div>
     <div><div class="sc-val">{{ $totalDitolak }}</div><div class="sc-lbl">Ditolak</div></div>
   </div>
 </div>
 
 <div class="card">
-  <div class="card-header"><h3>📝 {{ $bisaApprove ? 'Semua Pengajuan' : 'Riwayat Pengajuan Saya' }}</h3></div>
+  <div class="card-header"><h3 style="display:flex;align-items:center;gap:8px"><iconify-icon icon="lucide:clipboard-edit" style="color:var(--primary)"></iconify-icon> {{ $bisaApprove ? 'Semua Pengajuan' : 'Riwayat Pengajuan Saya' }}</h3></div>
 
   @if($bisaApprove)
     <form method="GET" action="{{ route('portal.izin-guru.index') }}" style="display:flex;gap:8px;margin-bottom:16px">
@@ -67,12 +67,12 @@
           <td style="max-width:220px">{{ \Illuminate\Support\Str::limit($i->alasan, 60) }}</td>
           <td>
             @if($i->status_approval == 'disetujui')
-              <span class="pill" style="background:#e8f8f0;color:#1a7a4a">✅ Disetujui</span>
+              <span class="pill" style="background:#e8f8f0;color:#1a7a4a;display:inline-flex;align-items:center;gap:4px"><iconify-icon icon="lucide:check-circle-2"></iconify-icon> Disetujui</span>
             @elseif($i->status_approval == 'ditolak')
-              <span class="pill" style="background:#fde8e8;color:#8a1a1a">❌ Ditolak</span>
+              <span class="pill" style="background:#fde8e8;color:#8a1a1a;display:inline-flex;align-items:center;gap:4px"><iconify-icon icon="lucide:x-circle"></iconify-icon> Ditolak</span>
               @if($i->catatan_approval)<div style="font-size:10px;color:var(--text-muted);margin-top:2px">{{ $i->catatan_approval }}</div>@endif
             @else
-              <span class="pill" style="background:#fef3e2;color:#8a5a00">⏳ Menunggu</span>
+              <span class="pill" style="background:#fef3e2;color:#8a5a00;display:inline-flex;align-items:center;gap:4px"><iconify-icon icon="lucide:clock"></iconify-icon> Menunggu</span>
             @endif
           </td>
           <td>

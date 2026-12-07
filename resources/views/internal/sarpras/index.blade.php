@@ -9,11 +9,11 @@
       <h1>Sarana &amp; Prasarana</h1>
       <p>Kelola inventaris barang, kondisi, dan peminjaman</p>
     </div>
-    <div style="display:flex;gap:8px">
-      <a href="{{ route('portal.kategori-sarpras.index') }}" class="ph-tag" style="text-decoration:none">🏷️ Kategori</a>
-      <a href="{{ route('portal.peminjaman-sarpras.index') }}" class="ph-tag" style="text-decoration:none">🤝 Peminjaman</a>
-      <a href="{{ route('portal.sarpras.import.form') }}" class="ph-tag" style="text-decoration:none">⬆️ Import Excel</a>
-      <a href="{{ route('portal.sarpras.export.form') }}" class="ph-tag" style="text-decoration:none">⬇️ Export Excel</a>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a href="{{ route('portal.kategori-sarpras.index') }}" class="ph-tag" style="text-decoration:none;display:inline-flex;align-items:center;gap:5px"><iconify-icon icon="lucide:tags"></iconify-icon> Kategori</a>
+      <a href="{{ route('portal.peminjaman-sarpras.index') }}" class="ph-tag" style="text-decoration:none;display:inline-flex;align-items:center;gap:5px"><iconify-icon icon="lucide:handshake"></iconify-icon> Peminjaman</a>
+      <a href="{{ route('portal.sarpras.import.form') }}" class="ph-tag" style="text-decoration:none;display:inline-flex;align-items:center;gap:5px"><iconify-icon icon="lucide:upload"></iconify-icon> Import Excel</a>
+      <a href="{{ route('portal.sarpras.export.form') }}" class="ph-tag" style="text-decoration:none;display:inline-flex;align-items:center;gap:5px"><iconify-icon icon="lucide:download"></iconify-icon> Export Excel</a>
     </div>
   </div>
 </div>
@@ -27,26 +27,26 @@
 
 <div class="stats-grid">
   <div class="stat-card">
-    <div class="sc-icon" style="background:#e6f1fb;">📦</div>
+    <div class="sc-icon" style="background:#e6f1fb;color:#0288d1;"><iconify-icon icon="lucide:package"></iconify-icon></div>
     <div><div class="sc-val">{{ $totalBarang }}</div><div class="sc-lbl">Total Barang</div></div>
   </div>
   <div class="stat-card">
-    <div class="sc-icon" style="background:#e8f8f0;">🏷️</div>
+    <div class="sc-icon" style="background:#e8f8f0;color:#16a34a;"><iconify-icon icon="lucide:tags"></iconify-icon></div>
     <div><div class="sc-val">{{ $totalKategori }}</div><div class="sc-lbl">Kategori</div></div>
   </div>
   <div class="stat-card">
-    <div class="sc-icon" style="background:#fef3e2;">🔧</div>
+    <div class="sc-icon" style="background:#fef3e2;color:#d97706;"><iconify-icon icon="lucide:wrench"></iconify-icon></div>
     <div><div class="sc-val">{{ $totalRusak }}</div><div class="sc-lbl">Kondisi Rusak</div></div>
   </div>
   <div class="stat-card">
-    <div class="sc-icon" style="background:#fde8e8;">❌</div>
+    <div class="sc-icon" style="background:#fde8e8;color:#dc2626;"><iconify-icon icon="lucide:x-circle"></iconify-icon></div>
     <div><div class="sc-val">{{ $totalHilang }}</div><div class="sc-lbl">Hilang</div></div>
   </div>
 </div>
 
 <div class="card">
   <div class="card-header">
-    <h3>📋 Daftar Inventaris Barang</h3>
+    <h3 style="display:flex;align-items:center;gap:8px"><iconify-icon icon="lucide:clipboard-list" style="color:var(--primary)"></iconify-icon> Daftar Inventaris Barang</h3>
     <button type="button" onclick="document.getElementById('modalTambahBarang').classList.remove('hidden')" 
         class="inline-flex items-center gap-1.5 bg-[#0288d1] hover:bg-[#0277bd] active:scale-95 text-white font-bold text-xs px-4 py-2 rounded-xl shadow-md shadow-[#0288d1]/30 transition-all cursor-pointer">
   <span class="text-base font-extrabold">+</span>
@@ -129,7 +129,7 @@
           @foreach($daftarKategori as $k)
             <option value="{{ $k->id }}">{{ $k->nama_kategori }}</option>
           @endforeach
-          <option value="baru" style="font-weight:bold;color:#0288d1;">➕ Ketik Kategori Baru...</option>
+          <option value="baru" style="font-weight:bold;color:#0288d1;">+ Ketik Kategori Baru...</option>
         </select>
 
         <!-- Input ini otomatis muncul HANYA jika user memilih opsi "Ketik Kategori Baru" -->

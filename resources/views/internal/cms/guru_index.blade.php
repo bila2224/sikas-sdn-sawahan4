@@ -10,7 +10,7 @@
       <p>Atur data kepegawaian, foto &amp; profil yang tampil di direktori publik</p>
     </div>
     <a href="{{ route('portal.cms.guru.create') }}" style="background:var(--primary);color:#fff;padding:9px 18px;border-radius:8px;text-decoration:none;font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:6px;box-shadow:0 2px 6px rgba(2,136,209,0.25)">
-      <span>➕</span>
+      <iconify-icon icon="lucide:plus"></iconify-icon>
       <span>Tambah Guru Baru</span>
     </a>
   </div>
@@ -22,7 +22,7 @@
 
 <div class="card">
   <div class="card-header">
-    <h3>👩‍🏫 Daftar Guru &amp; Tenaga Pendidik</h3>
+    <h3 style="display:flex;align-items:center;gap:8px"><iconify-icon icon="lucide:users" style="color:var(--primary)"></iconify-icon> Daftar Guru &amp; Tenaga Pendidik</h3>
     <a href="{{ route('portal.cms.guru.create') }}" class="card-link" style="background:var(--primary-light);color:var(--primary);padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:700;font-size:12px">
       + Tambah Guru
     </a>
@@ -50,9 +50,9 @@
           <td>{{ $g->mapel }}</td>
           <td>
             @if($g->tampil_di_website)
-              <span class="pill" style="background:#e8f8f0;color:#1a7a4a">✓ Tampil</span>
+              <span class="pill" style="background:#e8f8f0;color:#1a7a4a;display:inline-flex;align-items:center;gap:4px"><iconify-icon icon="lucide:check"></iconify-icon> Tampil</span>
             @else
-              <span class="pill" style="background:#f1f1f1;color:var(--text-muted)">✗ Disembunyikan</span>
+              <span class="pill" style="background:#f1f1f1;color:var(--text-muted);display:inline-flex;align-items:center;gap:4px"><iconify-icon icon="lucide:x"></iconify-icon> Disembunyikan</span>
             @endif
           </td>
           <td><a href="{{ route('portal.cms.guru.edit', $g->id) }}" style="color:var(--primary);font-size:12px;text-decoration:none">Edit Foto & Profil</a></td>

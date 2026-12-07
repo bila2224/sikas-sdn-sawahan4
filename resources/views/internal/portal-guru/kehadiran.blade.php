@@ -208,9 +208,9 @@
 
           @if($prevCarbon->year >= 2000)
             <a href="{{ route('portal.guru.kehadiran', array_merge(request()->query(), ['bulan' => $prevCarbon->month, 'tahun' => $prevCarbon->year])) }}" 
-               class="w-7 h-7 rounded-lg border border-slate-200 bg-white flex items-center justify-center text-xs font-bold text-slate-600 hover:bg-slate-50">◀</a>
+               class="w-7 h-7 rounded-lg border border-slate-200 bg-white flex items-center justify-center text-xs font-bold text-slate-600 hover:bg-slate-50"><iconify-icon icon="lucide:chevron-left"></iconify-icon></a>
           @else
-            <span class="w-7 h-7 rounded-lg border border-slate-100 bg-slate-50 flex items-center justify-center text-xs text-slate-300">◀</span>
+            <span class="w-7 h-7 rounded-lg border border-slate-100 bg-slate-50 flex items-center justify-center text-xs text-slate-300"><iconify-icon icon="lucide:chevron-left"></iconify-icon></span>
           @endif
 
           <select name="bulan" onchange="document.getElementById('formFilterBulanTahun').submit()" class="text-xs font-bold px-2 py-1 rounded-xl border border-slate-200 bg-white">
@@ -227,9 +227,9 @@
 
           @if($nextCarbon->startOfMonth()->lte(now()->endOfMonth()))
             <a href="{{ route('portal.guru.kehadiran', array_merge(request()->query(), ['bulan' => $nextCarbon->month, 'tahun' => $nextCarbon->year])) }}" 
-               class="w-7 h-7 rounded-lg border border-slate-200 bg-white flex items-center justify-center text-xs font-bold text-slate-600 hover:bg-slate-50">▶</a>
+               class="w-7 h-7 rounded-lg border border-slate-200 bg-white flex items-center justify-center text-xs font-bold text-slate-600 hover:bg-slate-50"><iconify-icon icon="lucide:chevron-right"></iconify-icon></a>
           @else
-            <span class="w-7 h-7 rounded-lg border border-slate-100 bg-slate-50 flex items-center justify-center text-xs text-slate-300">▶</span>
+            <span class="w-7 h-7 rounded-lg border border-slate-100 bg-slate-50 flex items-center justify-center text-xs text-slate-300"><iconify-icon icon="lucide:chevron-right"></iconify-icon></span>
           @endif
         </form>
       </div>
@@ -360,8 +360,8 @@
 
               <div class="flex items-center gap-2 shrink-0">
                 @if($i->file_pendukung)
-                  <a href="{{ route('portal.izin-guru.download', $i->id) }}" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50">
-                    📎 Berkas
+                  <a href="{{ route('portal.izin-guru.download', $i->id) }}" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50 inline-flex items-center gap-1">
+                    <iconify-icon icon="lucide:paperclip"></iconify-icon> Berkas
                   </a>
                 @endif
                 <form method="POST" action="{{ route('portal.izin-guru.setujui', $i->id) }}" class="inline">
@@ -571,7 +571,7 @@ function mulaiAbsen() {
     const btn = document.getElementById('btnAbsen');
     const status = document.getElementById('statusAbsen');
     btn.disabled = true;
-    status.innerHTML = '<span class="text-[#0288d1]">📡 Mengambil titik koordinat GPS...</span>';
+    status.innerHTML = '<span class="text-[#0288d1] inline-flex items-center gap-1.5"><iconify-icon icon="lucide:radio"></iconify-icon> Mengambil titik koordinat GPS...</span>';
 
     navigator.geolocation.getCurrentPosition(function (pos) {
         fetch('{{ route("portal.presensi-guru.absen") }}', {
@@ -586,10 +586,10 @@ function mulaiAbsen() {
         .then(r => r.json().then(data => ({ ok: r.ok, data })))
         .then(({ ok, data }) => {
             if (ok && data.sukses) {
-                status.innerHTML = '<span class="text-emerald-600 font-bold">✅ ' + data.pesan + ' (' + data.jarak + 'm)</span>';
+                status.innerHTML = '<span class="text-emerald-600 font-bold inline-flex items-center gap-1.5"><iconify-icon icon="lucide:check-circle-2"></iconify-icon> ' + data.pesan + ' (' + data.jarak + 'm)</span>';
                 setTimeout(() => location.reload(), 1200);
             } else {
-                status.innerHTML = '<span class="text-rose-600 font-bold">❌ ' + data.pesan + '</span>';
+                status.innerHTML = '<span class="text-rose-600 font-bold inline-flex items-center gap-1.5"><iconify-icon icon="lucide:x-circle"></iconify-icon> ' + data.pesan + '</span>';
                 btn.disabled = false;
             }
         });

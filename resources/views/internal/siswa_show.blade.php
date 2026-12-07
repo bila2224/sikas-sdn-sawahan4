@@ -14,7 +14,7 @@
         @if($siswa->foto)
           <img src="{{ asset('storage/' . $siswa->foto) }}" style="width:100%;height:100%;object-fit:cover">
         @else
-          <span style="font-size:26px">🧒</span>
+          <iconify-icon icon="lucide:user" style="font-size:26px;color:var(--primary)"></iconify-icon>
         @endif
       </div>
       <div>
@@ -32,16 +32,16 @@
       <button type="button"
               onclick="bukaModalRiwayatKelas({{ \Illuminate\Support\Js::from(\App\Http\Controllers\Internal\SiswaController::riwayatModalData($siswa)) }})"
               class="ph-tag"
-              style="border:none;cursor:pointer;background:#eef4ff;color:#0b4d8c;font-weight:700">
-        📜 Riwayat Kelas ({{ $siswa->riwayatKelas->count() }})
+              style="border:none;cursor:pointer;background:#eef4ff;color:#0b4d8c;font-weight:700;display:inline-flex;align-items:center;gap:5px">
+        <iconify-icon icon="lucide:history"></iconify-icon> Riwayat Kelas ({{ $siswa->riwayatKelas->count() }})
       </button>
-      <a href="{{ route('portal.siswa.edit', $siswa->id) }}" class="ph-tag" style="text-decoration:none">✏️ Edit Data</a>
+      <a href="{{ route('portal.siswa.edit', $siswa->id) }}" class="ph-tag" style="text-decoration:none;display:inline-flex;align-items:center;gap:5px"><iconify-icon icon="lucide:pencil"></iconify-icon> Edit Data</a>
     </div>
   </div>
 </div>
 
 <div class="card">
-  <div class="card-header"><h3>📋 Data Diri</h3></div>
+  <div class="card-header"><h3 style="display:flex;align-items:center;gap:8px"><iconify-icon icon="lucide:clipboard-list" style="color:var(--primary)"></iconify-icon> Data Diri</h3></div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:13px">
     <div><strong>Jenis Kelamin:</strong> {{ $siswa->jenis_kelamin == 'L' ? 'Laki-laki' : 'Perempuan' }}</div>
     <div><strong>Agama:</strong> {{ $siswa->agama ?: '-' }}</div>
@@ -50,7 +50,7 @@
     <div><strong>Status:</strong> {{ \App\Http\Controllers\Internal\SiswaController::labelStatus($siswa->status) }}</div>
     <div><strong>Bantuan GAMIS:</strong> 
       @if($siswa->is_penerima_gamis)
-        <span class="pill" style="background:#f3e8fd;color:#6a3d9a;font-weight:700">🎁 Penerima Bantuan GAMIS</span>
+        <span class="pill" style="background:#f3e8fd;color:#6a3d9a;font-weight:700;display:inline-flex;align-items:center;gap:4px"><iconify-icon icon="lucide:gift"></iconify-icon> Penerima Bantuan GAMIS</span>
       @else
         <span class="pill" style="background:#f1f5f9;color:#64748b">Bukan Penerima</span>
       @endif
@@ -78,7 +78,7 @@
 </div>
 
 <div class="card">
-  <div class="card-header"><h3>👨‍👩‍👧 Wali Murid</h3></div>
+  <div class="card-header"><h3 style="display:flex;align-items:center;gap:8px"><iconify-icon icon="lucide:users" style="color:var(--primary)"></iconify-icon> Wali Murid</h3></div>
   <p style="font-size:11px;color:var(--text-muted);margin:-6px 0 12px">Wali murid utama bisa juga diedit langsung dari halaman Edit Data Siswa. Di sini kamu bisa menambahkan lebih dari satu wali kalau perlu.</p>
   <table class="mini-table">
     <thead><tr><th>Nama</th><th>NIK</th><th>Hubungan</th><th>No. Telp</th><th>No. WhatsApp</th><th>Pekerjaan</th><th>Email</th><th>Aksi</th></tr></thead>

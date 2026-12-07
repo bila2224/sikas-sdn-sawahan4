@@ -85,7 +85,7 @@
               <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-star-gold opacity-75"></span>
               <span class="relative inline-flex rounded-full h-2 w-2 bg-accent-star-gold"></span>
             </span>
-            <span class="inline-flex items-center gap-1.5"><iconify-icon icon="lucide:sparkles" class="text-accent-star-gold text-sm"></iconify-icon>{{ ltrim(str_replace('🏫', '', $heroBadge ?? 'SDN Sawahan IV/343 Surabaya — Akreditasi A · NPSN 20553954')) }}</span>
+            <span class="inline-flex items-center gap-1.5"><iconify-icon icon="lucide:sparkles" class="text-accent-star-gold text-sm"></iconify-icon>{{ ltrim(preg_replace('/[\x{1F300}-\x{1FAFF}\x{2600}-\x{27BF}]/u', '', $heroBadge ?? 'SDN Sawahan IV/343 Surabaya — Akreditasi A · NPSN 20553954')) }}</span>
           </div>
 
           <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15] drop-shadow-[0_2px_8px_rgba(0,0,0,0.7)]">

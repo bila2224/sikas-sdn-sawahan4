@@ -7,7 +7,7 @@
 
 @if(session('success'))
   <div class="card" style="background:#e8f8f0;border:1px solid #a3d9b8;color:#1a7a4a;padding:14px 18px;font-size:13px;border-radius:12px;margin-bottom:16px;display:flex;align-items:center;gap:10px">
-    <span style="font-size:18px">✅</span>
+    <iconify-icon icon="lucide:check-circle-2" style="font-size:18px;color:#16a34a"></iconify-icon>
     <div>{{ session('success') }}</div>
   </div>
 @endif
@@ -16,7 +16,7 @@
 <div class="card" style="border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,0.04);margin-bottom:16px">
   <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:16px">
     <div>
-      <h2 style="font-size:16px;font-weight:800;color:var(--text-main);margin:0 0 4px">📋 Presensi Kehadiran Siswa Per Kelas</h2>
+      <h2 style="font-size:16px;font-weight:800;color:var(--text-main);margin:0 0 4px;display:flex;align-items:center;gap:8px"><iconify-icon icon="lucide:clipboard-list" style="color:var(--primary)"></iconify-icon> Presensi Kehadiran Siswa Per Kelas</h2>
       <p style="font-size:12px;color:var(--text-muted);margin:0">
         Pilih kelas dan tanggal presensi. Guru wali kelas dapat langsung mengabsen siswa binaannya tiap hari.
       </p>
@@ -28,11 +28,11 @@
           $nextDate = $tanggal->copy()->addDay();
         @endphp
         @if($prevDate->year >= 2000)
-          <a href="{{ route('portal.presensi.index', array_merge(request()->query(), ['tanggal' => $prevDate->format('Y-m-d')])) }}" class="ph-tag" style="text-decoration:none;font-size:11px" title="Hari Sebelumnya">◀</a>
+          <a href="{{ route('portal.presensi.index', array_merge(request()->query(), ['tanggal' => $prevDate->format('Y-m-d')])) }}" class="ph-tag" style="text-decoration:none;font-size:12px;display:inline-flex;align-items:center" title="Hari Sebelumnya"><iconify-icon icon="lucide:chevron-left"></iconify-icon></a>
         @endif
-        <span class="ph-tag" style="font-size:12px">📅 {{ $tanggal->translatedFormat('l, d F Y') }}</span>
+        <span class="ph-tag" style="font-size:12px;display:inline-flex;align-items:center;gap:5px"><iconify-icon icon="lucide:calendar"></iconify-icon> {{ $tanggal->translatedFormat('l, d F Y') }}</span>
         @if($nextDate->lte(now()))
-          <a href="{{ route('portal.presensi.index', array_merge(request()->query(), ['tanggal' => $nextDate->format('Y-m-d')])) }}" class="ph-tag" style="text-decoration:none;font-size:11px" title="Hari Berikutnya">▶</a>
+          <a href="{{ route('portal.presensi.index', array_merge(request()->query(), ['tanggal' => $nextDate->format('Y-m-d')])) }}" class="ph-tag" style="text-decoration:none;font-size:12px;display:inline-flex;align-items:center" title="Hari Berikutnya"><iconify-icon icon="lucide:chevron-right"></iconify-icon></a>
         @endif
       </div>
       <form method="GET" action="{{ route('portal.presensi.index') }}" id="formTanggal">
@@ -47,7 +47,7 @@
   {{-- INFO GURU PENGABSEN & KELAS BINAAN --}}
   <div style="background:#f0f7ff;border:1px solid #cce3ff;border-radius:10px;padding:12px 16px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
     <div style="display:flex;align-items:center;gap:10px">
-      <span style="font-size:22px">👩‍🏫</span>
+      <iconify-icon icon="lucide:user-check" style="font-size:22px;color:#0288d1"></iconify-icon>
       <div>
         <div style="font-size:13px;font-weight:700;color:#0b4d8c">
           Guru Pengabsen: {{ auth()->user()->nama }}
@@ -57,7 +57,7 @@
           <div style="font-size:12px;color:#0b4d8c">
             Wali Kelas Resmi: <strong>Kelas {{ $kelasWaliLogin->tingkat }}{{ $kelasWaliLogin->rombel }}</strong>
             @if($kelasDipilih && $kelasDipilih->id === $kelasWaliLogin->id)
-              <span class="pill" style="background:#27ae60;color:#fff;font-size:10px;padding:2px 8px;margin-left:6px">⭐ Kelas Binaan Anda</span>
+              <span class="pill" style="background:#27ae60;color:#fff;font-size:10px;padding:2px 8px;margin-left:6px;display:inline-flex;align-items:center;gap:3px"><iconify-icon icon="lucide:star"></iconify-icon> Kelas Binaan Anda</span>
             @else
               <a href="{{ route('portal.presensi.index', ['kelas_id' => $kelasWaliLogin->id, 'tanggal' => $tanggal->format('Y-m-d')]) }}" 
                  style="display:inline-block;margin-left:8px;color:#0288d1;font-weight:700;text-decoration:underline">
@@ -111,7 +111,7 @@
              style="padding:5px 12px;border-radius:6px;font-size:12px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:4px;
                     {{ $isRombelAktif ? 'background:#1a7a4a;color:#fff' : 'background:#fff;color:var(--text-main);border:1px solid var(--border)' }}">
             {{ $k->tingkat }}{{ $k->rombel }}
-            @if($isKelasBinaan)<span style="font-size:10px">⭐</span>@endif
+            @if($isKelasBinaan)<iconify-icon icon="lucide:star" style="font-size:11px;color:{{ $isRombelAktif ? '#fde047' : '#f59e0b' }}"></iconify-icon>@endif
           </a>
         @endforeach
       </div>
@@ -151,7 +151,7 @@
   </div>
 @elseif($siswa->isEmpty())
   <div class="card" style="text-align:center;padding:40px;color:var(--text-muted);border-radius:12px">
-    <div style="font-size:36px;margin-bottom:8px">🧒</div>
+    <div style="font-size:36px;margin-bottom:8px;color:var(--primary);display:flex;justify-content:center"><iconify-icon icon="lucide:users"></iconify-icon></div>
     <div style="font-weight:700;font-size:15px;color:var(--text-main);margin-bottom:4px">Belum Ada Siswa Terdaftar</div>
     <p style="font-size:13px;margin:0 0 16px">Belum ada siswa berstatus aktif di Kelas {{ $kelasDipilih->tingkat }}{{ $kelasDipilih->rombel }}.</p>
     <a href="{{ route('portal.siswa.create') }}" style="background:var(--primary);color:#fff;border-radius:8px;padding:8px 18px;font-size:12px;font-weight:700;text-decoration:none">
@@ -164,7 +164,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:10px">
       <div>
         <div style="display:flex;align-items:center;gap:8px">
-          <span style="font-size:22px">🏫</span>
+          <iconify-icon icon="lucide:school" style="font-size:22px;color:var(--primary)"></iconify-icon>
           <div>
             <h2 style="font-size:17px;font-weight:800;margin:0;color:var(--text-main)">
               Presensi Kelas {{ $kelasDipilih->tingkat }}{{ $kelasDipilih->rombel }}
@@ -178,29 +178,29 @@
       </div>
       <div style="display:flex;gap:8px;align-items:center">
         @if($presensiHariIni->isNotEmpty())
-          <span class="pill" style="background:#e8f8f0;color:#1a7a4a;font-weight:700;font-size:11px">
-            ✓ Sudah Tersimpan Hari Ini
+          <span class="pill" style="background:#e8f8f0;color:#1a7a4a;font-weight:700;font-size:11px;display:inline-flex;align-items:center;gap:4px">
+            <iconify-icon icon="lucide:check"></iconify-icon> Sudah Tersimpan Hari Ini
           </span>
         @else
-          <span class="pill" style="background:#fff3cd;color:#856404;font-weight:700;font-size:11px">
-            ⏳ Belum Disimpan Hari Ini
+          <span class="pill" style="background:#fff3cd;color:#856404;font-weight:700;font-size:11px;display:inline-flex;align-items:center;gap:4px">
+            <iconify-icon icon="lucide:clock"></iconify-icon> Belum Disimpan Hari Ini
           </span>
         @endif
         <button type="button" onclick="tandaiSemuaHadir()" style="background:#1a7a4a;color:#fff;border:none;border-radius:8px;padding:8px 16px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px">
-          <span>✅</span> Semua Hadir
+          <iconify-icon icon="lucide:check-circle-2"></iconify-icon> Semua Hadir
         </button>
-        <button type="button" onclick="resetPresensi()" style="background:#eee;color:var(--text-main);border:none;border-radius:8px;padding:8px 14px;font-size:12px;font-weight:600;cursor:pointer">
-          ↺ Reset
+        <button type="button" onclick="resetPresensi()" style="background:#eee;color:var(--text-main);border:none;border-radius:8px;padding:8px 14px;font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px">
+          <iconify-icon icon="lucide:rotate-ccw"></iconify-icon> Reset
         </button>
       </div>
     </div>
 
     {{-- COUNTER LIVE STATISTIK PRESENSI --}}
     <div style="display:flex;gap:14px;font-size:13px;margin-bottom:16px;padding:12px 16px;background:#f8faff;border:1px solid #e2edff;border-radius:10px;flex-wrap:wrap">
-      <span style="display:flex;align-items:center;gap:6px">🟢 <strong>Hadir:</strong> <span id="countHadir" style="font-weight:800;color:#1a7a4a">0</span></span>
-      <span style="display:flex;align-items:center;gap:6px">🟠 <strong>Sakit:</strong> <span id="countSakit" style="font-weight:800;color:#e67e22">0</span></span>
-      <span style="display:flex;align-items:center;gap:6px">🔵 <strong>Izin:</strong> <span id="countIzin" style="font-weight:800;color:#2980b9">0</span></span>
-      <span style="display:flex;align-items:center;gap:6px">🔴 <strong>Alpha:</strong> <span id="countAlpa" style="font-weight:800;color:#c0392b">0</span></span>
+      <span style="display:flex;align-items:center;gap:6px"><iconify-icon icon="lucide:check-circle-2" style="color:#1a7a4a"></iconify-icon> <strong>Hadir:</strong> <span id="countHadir" style="font-weight:800;color:#1a7a4a">0</span></span>
+      <span style="display:flex;align-items:center;gap:6px"><iconify-icon icon="lucide:thermometer" style="color:#e67e22"></iconify-icon> <strong>Sakit:</strong> <span id="countSakit" style="font-weight:800;color:#e67e22">0</span></span>
+      <span style="display:flex;align-items:center;gap:6px"><iconify-icon icon="lucide:file-text" style="color:#2980b9"></iconify-icon> <strong>Izin:</strong> <span id="countIzin" style="font-weight:800;color:#2980b9">0</span></span>
+      <span style="display:flex;align-items:center;gap:6px"><iconify-icon icon="lucide:x-circle" style="color:#c0392b"></iconify-icon> <strong>Alpha:</strong> <span id="countAlpa" style="font-weight:800;color:#c0392b">0</span></span>
     </div>
 
     <form method="POST" action="{{ route('portal.presensi.store') }}" id="formPresensi">
@@ -210,8 +210,9 @@
       <input type="hidden" name="tahun_ajaran_id" value="{{ $tahunAjaranAktif->id ?? '' }}">
 
       @if(! $tahunAjaranAktif)
-        <div style="background:#fde8e8;color:#8a1a1a;padding:10px 14px;border-radius:8px;font-size:12px;margin-bottom:16px">
-          ⚠️ Belum ada tahun ajaran aktif. Aktifkan dulu di <a href="{{ route('portal.tahun-ajaran.index') }}">Kelola Tahun Ajaran</a>.
+        <div style="background:#fde8e8;color:#8a1a1a;padding:10px 14px;border-radius:8px;font-size:12px;margin-bottom:16px;display:flex;align-items:center;gap:6px">
+          <iconify-icon icon="lucide:alert-triangle"></iconify-icon>
+          <span>Belum ada tahun ajaran aktif. Aktifkan dulu di <a href="{{ route('portal.tahun-ajaran.index') }}">Kelola Tahun Ajaran</a>.</span>
         </div>
       @endif
 
@@ -267,7 +268,7 @@
                   <input type="hidden" name="presensi[{{ $i }}][siswa_id]" value="{{ $s->id }}">
                   <select name="presensi[{{ $i }}][status]" id="status-{{ $i }}" class="select-status" data-idx="{{ $i }}" onchange="hitungUlang()"
                           style="width:100%;border:1px solid var(--border);border-radius:6px;padding:6px 10px;font-size:12px;font-weight:700;background:#fff">
-                    @foreach(['Hadir' => '✅ Hadir', 'Sakit' => '🟠 Sakit', 'Izin' => '🔵 Izin', 'Alpa' => '🔴 Alpa'] as $status => $label)
+                    @foreach(['Hadir' => 'Hadir', 'Sakit' => 'Sakit', 'Izin' => 'Izin', 'Alpa' => 'Alpa'] as $status => $label)
                       <option value="{{ $status }}" {{ $statusCurrent == $status ? 'selected' : '' }}>{{ $label }}</option>
                     @endforeach
                   </select>
@@ -287,8 +288,8 @@
         <div style="font-size:12px;color:var(--text-muted)">
           Presensi dicatat atas nama guru yang login: <strong>{{ auth()->user()->nama }}</strong>.
         </div>
-        <button type="submit" style="background:#0288d1;color:#fff;border:none;border-radius:8px;padding:12px 28px;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 2px 8px rgba(2,136,209,0.3)" {{ $tahunAjaranAktif ? '' : 'disabled' }}>
-          💾 Simpan Presensi Kelas {{ $kelasDipilih->tingkat }}{{ $kelasDipilih->rombel }}
+        <button type="submit" style="background:#0288d1;color:#fff;border:none;border-radius:8px;padding:12px 28px;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 2px 8px rgba(2,136,209,0.3);display:inline-flex;align-items:center;gap:6px" {{ $tahunAjaranAktif ? '' : 'disabled' }}>
+          <iconify-icon icon="lucide:save"></iconify-icon> Simpan Presensi Kelas {{ $kelasDipilih->tingkat }}{{ $kelasDipilih->rombel }}
         </button>
       </div>
     </form>

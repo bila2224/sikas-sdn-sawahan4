@@ -21,21 +21,21 @@
 
 <div class="stats-grid">
   <div class="stat-card">
-    <div class="sc-icon" style="background:#fef3e2;">⏳</div>
+    <div class="sc-icon" style="background:#fef3e2;color:#d97706;"><iconify-icon icon="lucide:clock"></iconify-icon></div>
     <div><div class="sc-val">{{ $totalMenunggu }}</div><div class="sc-lbl">Menunggu Verifikasi</div></div>
   </div>
   <div class="stat-card">
-    <div class="sc-icon" style="background:#e8f8f0;">✅</div>
+    <div class="sc-icon" style="background:#e8f8f0;color:#16a34a;"><iconify-icon icon="lucide:check-circle-2"></iconify-icon></div>
     <div><div class="sc-val">{{ $totalTerverifikasi }}</div><div class="sc-lbl">Terverifikasi</div></div>
   </div>
   <div class="stat-card">
-    <div class="sc-icon" style="background:#fde8e8;">❌</div>
+    <div class="sc-icon" style="background:#fde8e8;color:#dc2626;"><iconify-icon icon="lucide:x-circle"></iconify-icon></div>
     <div><div class="sc-val">{{ $totalDitolak }}</div><div class="sc-lbl">Ditolak</div></div>
   </div>
 </div>
 
 <div class="card">
-  <div class="card-header"><h3>📁 {{ $isAdmin ? 'Semua Dokumen' : 'Dokumen yang Sudah Diunggah' }}</h3></div>
+  <div class="card-header"><h3 style="display:flex;align-items:center;gap:8px"><iconify-icon icon="lucide:folder" style="color:var(--primary)"></iconify-icon> {{ $isAdmin ? 'Semua Dokumen' : 'Dokumen yang Sudah Diunggah' }}</h3></div>
 
   <form method="GET" action="{{ route('portal.dokumen-guru.index') }}" style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">
     @if($isAdmin)
@@ -73,11 +73,11 @@
           <td>{{ $d->created_at->translatedFormat('d M Y') }}</td>
           <td>
             @if($d->status_verifikasi == 'terverifikasi')
-              <span class="pill" style="background:#e8f8f0;color:#1a7a4a">✅ Terverifikasi</span>
+              <span class="pill" style="background:#e8f8f0;color:#1a7a4a;display:inline-flex;align-items:center;gap:4px"><iconify-icon icon="lucide:check-circle-2"></iconify-icon> Terverifikasi</span>
             @elseif($d->status_verifikasi == 'ditolak')
-              <span class="pill" style="background:#fde8e8;color:#8a1a1a" title="{{ $d->catatan_verifikasi }}">❌ Ditolak</span>
+              <span class="pill" style="background:#fde8e8;color:#8a1a1a;display:inline-flex;align-items:center;gap:4px" title="{{ $d->catatan_verifikasi }}"><iconify-icon icon="lucide:x-circle"></iconify-icon> Ditolak</span>
             @else
-              <span class="pill" style="background:#fef3e2;color:#8a5a00">⏳ Menunggu</span>
+              <span class="pill" style="background:#fef3e2;color:#8a5a00;display:inline-flex;align-items:center;gap:4px"><iconify-icon icon="lucide:clock"></iconify-icon> Menunggu</span>
             @endif
             @if($d->status_verifikasi == 'ditolak' && $d->catatan_verifikasi)
               <div style="font-size:10px;color:var(--text-muted);margin-top:2px">{{ $d->catatan_verifikasi }}</div>

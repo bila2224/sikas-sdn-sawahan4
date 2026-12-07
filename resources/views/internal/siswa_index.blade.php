@@ -6,7 +6,7 @@
 <div class="page-header">
   <div class="ph-row">
     <div>
-      <h1>👥 Data Siswa</h1>
+      <h1 style="display:flex;align-items:center;gap:8px"><iconify-icon icon="lucide:users" style="color:var(--primary)"></iconify-icon> Data Siswa</h1>
       <p>Kelola data siswa, riwayat kelas, dan proses kenaikan kelas — SDN Sawahan 4</p>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -30,7 +30,7 @@
 
 <div class="stats-grid">
   <div class="stat-card">
-    <div class="sc-icon" style="background:#e6f1fb;">🎓</div>
+    <div class="sc-icon" style="background:#e6f1fb;color:#0288d1;"><iconify-icon icon="lucide:graduation-cap"></iconify-icon></div>
     <div>
       <div class="sc-val">{{ $totalAktif }}</div>
       <div class="sc-lbl">Total Siswa Aktif</div>
@@ -38,7 +38,7 @@
     </div>
   </div>
   <div class="stat-card">
-    <div class="sc-icon" style="background:#e8f8f0;">🏫</div>
+    <div class="sc-icon" style="background:#e8f8f0;color:#16a34a;"><iconify-icon icon="lucide:school"></iconify-icon></div>
     <div>
       <div class="sc-val">{{ $totalKelas }}</div>
       <div class="sc-lbl">Kelas Aktif</div>
@@ -46,15 +46,15 @@
     </div>
   </div>
   <div class="stat-card">
-    <div class="sc-icon" style="background:#fef3e2;">📱</div>
+    <div class="sc-icon" style="background:#fef3e2;color:#d97706;"><iconify-icon icon="lucide:smartphone"></iconify-icon></div>
     <div>
       <div class="sc-val">{{ $totalPunyaWa }}</div>
       <div class="sc-lbl">No. WhatsApp Terdaftar</div>
-      <small style="color:{{ $totalBelumWa > 0 ? '#c0392b' : 'var(--text-muted)' }}">⚠️ {{ $totalBelumWa }} belum terdaftar</small>
+      <small style="color:{{ $totalBelumWa > 0 ? '#c0392b' : 'var(--text-muted)' }};display:inline-flex;align-items:center;gap:3px"><iconify-icon icon="lucide:alert-triangle"></iconify-icon> {{ $totalBelumWa }} belum terdaftar</small>
     </div>
   </div>
   <div class="stat-card">
-    <div class="sc-icon" style="background:#fde8e8;">⚠️</div>
+    <div class="sc-icon" style="background:#fde8e8;color:#dc2626;"><iconify-icon icon="lucide:alert-triangle"></iconify-icon></div>
     <div>
       <div class="sc-val">{{ $totalTinggalKelas }}</div>
       <div class="sc-lbl">Tinggal Kelas</div>
@@ -72,7 +72,7 @@
 
 <div class="card">
   <div class="card-header" style="flex-wrap:wrap;gap:10px">
-    <h3>📋 Daftar Semua Siswa</h3>
+    <h3 style="display:flex;align-items:center;gap:8px"><iconify-icon icon="lucide:clipboard-list" style="color:var(--primary)"></iconify-icon> Daftar Semua Siswa</h3>
     <div style="display:flex;align-items:center;gap:8px">
       <span style="font-size:12px;color:var(--text-muted);font-weight:600">Urutkan:</span>
       <select onchange="ubahUrutanSiswa(this.value)"
@@ -88,8 +88,11 @@
   <form id="formFilterSiswa" method="GET" action="{{ route('portal.siswa.index') }}" style="margin-bottom:16px">
     <input type="hidden" name="sort" value="{{ $sortAktif }}">
     <input type="hidden" name="dir" value="{{ $dirAktif }}">
-    <input type="text" name="q" value="{{ request('q') }}" placeholder="🔍 Cari nama atau NIS..."
-           style="width:100%;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-family:inherit;font-size:13px;margin-bottom:10px">
+    <div style="position:relative;margin-bottom:10px">
+      <iconify-icon icon="lucide:search" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:15px;pointer-events:none"></iconify-icon>
+      <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari nama atau NIS..."
+             style="width:100%;border:1px solid var(--border);border-radius:8px;padding:10px 12px 10px 36px;font-family:inherit;font-size:13px">
+    </div>
 
     <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px">
       <select name="kelas_id" onchange="this.form.submit()" style="border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:12px">
@@ -116,7 +119,7 @@
       </select>
       <select name="gamis" onchange="this.form.submit()" style="border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:12px">
         <option value="">Semua Bantuan GAMIS</option>
-        <option value="ya" {{ request('gamis') == 'ya' ? 'selected' : '' }}>🎁 Penerima GAMIS</option>
+        <option value="ya" {{ request('gamis') == 'ya' ? 'selected' : '' }}>Penerima GAMIS</option>
         <option value="tidak" {{ request('gamis') == 'tidak' ? 'selected' : '' }}>Bukan Penerima</option>
       </select>
       <select name="mutasi" onchange="this.form.submit()" style="border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:12px">
@@ -159,8 +162,8 @@
              title="Urutkan berdasarkan Nama Siswa (ASC/DESC)"
              style="color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:4px">
             <span>Nama Siswa</span>
-            <span style="font-size:12px;font-weight:800;color:{{ $sortAktif === 'nama' ? 'var(--primary)' : 'var(--text-muted)' }}">
-              {{ $sortAktif === 'nama' ? ($dirAktif === 'asc' ? '↑' : '↓') : '↕' }}
+            <span style="font-size:12px;font-weight:800;color:{{ $sortAktif === 'nama' ? 'var(--primary)' : 'var(--text-muted)' }};display:inline-flex">
+              <iconify-icon icon="{{ $sortAktif === 'nama' ? ($dirAktif === 'asc' ? 'lucide:arrow-up' : 'lucide:arrow-down') : 'lucide:arrow-up-down' }}"></iconify-icon>
             </span>
           </a>
         </th>
@@ -170,8 +173,8 @@
              title="Urutkan berdasarkan Kelas (ASC/DESC)"
              style="color:inherit;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:4px">
             <span>Kelas</span>
-            <span style="font-size:12px;font-weight:800;color:{{ $sortAktif === 'kelas' ? 'var(--primary)' : 'var(--text-muted)' }}">
-              {{ $sortAktif === 'kelas' ? ($dirAktif === 'asc' ? '↑' : '↓') : '↕' }}
+            <span style="font-size:12px;font-weight:800;color:{{ $sortAktif === 'kelas' ? 'var(--primary)' : 'var(--text-muted)' }};display:inline-flex">
+              <iconify-icon icon="{{ $sortAktif === 'kelas' ? ($dirAktif === 'asc' ? 'lucide:arrow-up' : 'lucide:arrow-down') : 'lucide:arrow-up-down' }}"></iconify-icon>
             </span>
           </a>
         </th>
@@ -200,7 +203,7 @@
                 @if($s->foto)
                   <img src="{{ asset('storage/' . $s->foto) }}" style="width:100%;height:100%;object-fit:cover">
                 @else
-                  <span style="font-size:14px">{{ $s->jenis_kelamin == 'L' ? '👦' : '👧' }}</span>
+                  <iconify-icon icon="{{ $s->jenis_kelamin == 'L' ? 'lucide:user' : 'lucide:user-round' }}" style="font-size:15px;color:{{ $s->jenis_kelamin == 'L' ? '#0288d1' : '#db2777' }}"></iconify-icon>
                 @endif
               </div>
               <div>
@@ -216,13 +219,13 @@
           <td>
             <span class="pill" style="background:{{ $warnaStatus[0] }};color:{{ $warnaStatus[1] }}">{{ \App\Http\Controllers\Internal\SiswaController::labelStatus($s->status) }}</span>
             @if(in_array($s->id, $idSiswaTinggalKelas))
-              <br><span class="pill" style="background:#fde8e8;color:#8a1a1a;margin-top:3px;display:inline-block">🔴 Tinggal Kelas</span>
+              <br><span class="pill" style="background:#fde8e8;color:#8a1a1a;margin-top:3px;display:inline-flex;align-items:center;gap:4px"><iconify-icon icon="lucide:alert-circle"></iconify-icon> Tinggal Kelas</span>
             @endif
           </td>
           <td>
             @if($s->is_penerima_gamis)
               <span class="pill" style="background:#f3e8fd;color:#6a3d9a;font-weight:700;display:inline-flex;align-items:center;gap:4px">
-                <span>🎁</span> Penerima GAMIS
+                <iconify-icon icon="lucide:gift"></iconify-icon> Penerima GAMIS
               </span>
             @else
               <span class="pill" style="background:#f1f5f9;color:#64748b;font-size:11px">

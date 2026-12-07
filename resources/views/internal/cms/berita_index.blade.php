@@ -18,7 +18,7 @@
 
 <div class="card">
   <div class="card-header">
-    <h3>📰 Daftar Berita</h3>
+    <h3 style="display:flex;align-items:center;gap:8px"><iconify-icon icon="lucide:newspaper" style="color:var(--primary)"></iconify-icon> Daftar Berita</h3>
     <a class="card-link" href="{{ route('portal.cms.berita.create') }}">+ Tambah Berita</a>
   </div>
 

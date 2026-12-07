@@ -21,7 +21,7 @@
 
 <div class="card">
   <div class="card-header">
-    <h3>📅 Daftar Tahun Ajaran</h3>
+    <h3 style="display:flex;align-items:center;gap:8px"><iconify-icon icon="lucide:calendar" style="color:var(--primary)"></iconify-icon> Daftar Tahun Ajaran</h3>
     <a class="card-link" href="{{ route('portal.tahun-ajaran.create') }}">+ Tambah Tahun Ajaran</a>
   </div>
 

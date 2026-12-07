@@ -10,7 +10,7 @@
       <p>{{ $isAdmin ? 'Pantau kehadiran seluruh guru & input manual bila diperlukan' : 'Catat kehadiran harian Anda dengan validasi lokasi GPS' }}</p>
     </div>
     @if($isAdmin)
-      <a href="{{ route('portal.presensi-guru.rekap') }}" class="ph-tag" style="text-decoration:none">📊 Rekap Bulanan</a>
+      <a href="{{ route('portal.presensi-guru.rekap') }}" class="ph-tag" style="text-decoration:none;display:inline-flex;align-items:center;gap:5px"><iconify-icon icon="lucide:bar-chart-3"></iconify-icon> Rekap Bulanan</a>
     @endif
   </div>
 </div>
@@ -24,7 +24,7 @@
   <div class="card" style="max-width:480px">
     @if($absenHariIni)
       <div style="text-align:center;padding:20px">
-        <div style="font-size:40px;margin-bottom:10px">✅</div>
+        <div style="font-size:40px;margin-bottom:10px;color:#16a34a;display:flex;justify-content:center"><iconify-icon icon="lucide:check-circle-2"></iconify-icon></div>
         <h3 style="margin-bottom:6px">Anda Sudah Absen Hari Ini</h3>
         <p style="color:var(--text-muted);font-size:13px">
           Jam masuk: <strong>{{ $absenHariIni->jam_masuk ? \Carbon\Carbon::parse($absenHariIni->jam_masuk)->format('H:i') : '-' }}</strong> WIB
@@ -36,13 +36,13 @@
       </div>
     @else
       <div id="absenBox" style="text-align:center;padding:20px">
-        <div style="font-size:40px;margin-bottom:10px">📍</div>
+        <div style="font-size:40px;margin-bottom:10px;color:var(--primary);display:flex;justify-content:center"><iconify-icon icon="lucide:map-pin"></iconify-icon></div>
         <h3 style="margin-bottom:6px">Presensi Harian</h3>
         <p style="color:var(--text-muted);font-size:13px;margin-bottom:20px">
           Presensi hanya bisa dilakukan dalam radius <strong>{{ $pengaturan->radius_meter }} meter</strong> dari sekolah.
         </p>
-        <button id="btnAbsen" onclick="mulaiAbsen()" style="background:var(--primary);color:#fff;border:none;border-radius:8px;padding:12px 32px;font-size:13px;font-weight:700;cursor:pointer">
-          📍 Absen Sekarang
+        <button id="btnAbsen" onclick="mulaiAbsen()" style="background:var(--primary);color:#fff;border:none;border-radius:8px;padding:12px 32px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px">
+          <iconify-icon icon="lucide:map-pin"></iconify-icon> Absen Sekarang
         </button>
         <div id="statusAbsen" style="margin-top:16px;font-size:13px"></div>
       </div>
@@ -50,7 +50,7 @@
   </div>
 
   <div class="card">
-    <div class="card-header"><h3>🗓️ Riwayat Kehadiran Saya (30 hari terakhir)</h3></div>
+    <div class="card-header"><h3 style="display:flex;align-items:center;gap:8px"><iconify-icon icon="lucide:calendar-days" style="color:var(--primary)"></iconify-icon> Riwayat Kehadiran Saya (30 hari terakhir)</h3></div>
     <table class="mini-table">
       <thead><tr><th>Tanggal</th><th>Jam Masuk</th><th>Status</th><th>Jarak</th><th>Keterangan</th></tr></thead>
       <tbody>
@@ -77,7 +77,7 @@
       const btn = document.getElementById('btnAbsen');
       const status = document.getElementById('statusAbsen');
       btn.disabled = true;
-      status.innerHTML = '📡 Mengambil lokasi GPS...';
+      status.innerHTML = '<span style="display:inline-flex;align-items:center;gap:6px;color:var(--primary)"><iconify-icon icon="lucide:radio"></iconify-icon> Mengambil lokasi GPS...</span>';
 
       if (!navigator.geolocation) {
           status.innerHTML = '<span style="color:var(--danger)">Browser tidak mendukung GPS.</span>';
@@ -101,12 +101,12 @@
           .then(r => r.json().then(data => ({ ok: r.ok, data })))
           .then(({ ok, data }) => {
               if (ok && data.sukses) {
-                  status.innerHTML = '<span style="color:#1a7a4a">✅ ' + data.pesan + ' Jam ' + data.jam + ', jarak ' + data.jarak + 'm.</span>';
+                  status.innerHTML = '<span style="color:#1a7a4a;display:inline-flex;align-items:center;gap:6px"><iconify-icon icon="lucide:check-circle-2"></iconify-icon> ' + data.pesan + ' Jam ' + data.jam + ', jarak ' + data.jarak + 'm.</span>';
                   setTimeout(() => location.reload(), 1200);
               } else {
-                  let pesan = '❌ ' + data.pesan;
+                  let pesan = data.pesan;
                   if (data.jarak !== undefined) pesan += ' (Jarak Anda: ' + data.jarak + 'm, radius diizinkan: ' + data.radius + 'm)';
-                  status.innerHTML = '<span style="color:var(--danger)">' + pesan + '</span>';
+                  status.innerHTML = '<span style="color:var(--danger);display:inline-flex;align-items:center;gap:6px"><iconify-icon icon="lucide:x-circle"></iconify-icon> ' + pesan + '</span>';
                   btn.disabled = false;
               }
           })
@@ -137,11 +137,11 @@
           $nextDate = $tanggal->copy()->addDay();
         @endphp
         @if($prevDate->year >= 2000)
-          <a href="{{ route('portal.presensi-guru.index', ['tanggal' => $prevDate->format('Y-m-d')]) }}" class="ph-tag" style="text-decoration:none;font-size:11px">◀ Kemarin</a>
+          <a href="{{ route('portal.presensi-guru.index', ['tanggal' => $prevDate->format('Y-m-d')]) }}" class="ph-tag" style="text-decoration:none;font-size:11px;display:inline-flex;align-items:center;gap:4px"><iconify-icon icon="lucide:chevron-left"></iconify-icon> Kemarin</a>
         @endif
-        <a href="{{ route('portal.presensi-guru.index') }}" class="ph-tag" style="text-decoration:none;font-size:11px">📅 Hari Ini</a>
+        <a href="{{ route('portal.presensi-guru.index') }}" class="ph-tag" style="text-decoration:none;font-size:11px;display:inline-flex;align-items:center;gap:4px"><iconify-icon icon="lucide:calendar"></iconify-icon> Hari Ini</a>
         @if($nextDate->lte(now()))
-          <a href="{{ route('portal.presensi-guru.index', ['tanggal' => $nextDate->format('Y-m-d')]) }}" class="ph-tag" style="text-decoration:none;font-size:11px">Besok ▶</a>
+          <a href="{{ route('portal.presensi-guru.index', ['tanggal' => $nextDate->format('Y-m-d')]) }}" class="ph-tag" style="text-decoration:none;font-size:11px;display:inline-flex;align-items:center;gap:4px">Besok <iconify-icon icon="lucide:chevron-right"></iconify-icon></a>
         @endif
       </div>
     </div>
