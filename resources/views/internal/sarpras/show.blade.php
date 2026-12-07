@@ -9,12 +9,12 @@
       <h1>{{ $sarpras->nama_barang }}</h1>
       <p>{{ $sarpras->kategori->nama_kategori ?? '-' }} · {{ $sarpras->merk ?: '-' }}</p>
     </div>
-    <a href="{{ route('portal.sarpras.edit', $sarpras->id) }}" class="ph-tag" style="text-decoration:none;display:inline-flex;align-items:center;gap:5px"><iconify-icon icon="lucide:pencil"></iconify-icon> Update Data</a>
+    <a href="{{ route('portal.sarpras.edit', $sarpras->id) }}" class="ph-tag" style="text-decoration:none">✏️ Update Data</a>
   </div>
 </div>
 
 <div class="card">
-  <div class="card-header"><h3 style="display:flex;align-items:center;gap:8px"><iconify-icon icon="lucide:clipboard-list" style="color:var(--primary)"></iconify-icon> Spesifikasi Barang</h3></div>
+  <div class="card-header"><h3>📋 Spesifikasi Barang</h3></div>
   @if($sarpras->foto_path)
     <img src="{{ asset('storage/' . $sarpras->foto_path) }}" style="max-width:200px;border-radius:10px;margin-bottom:16px">
   @endif
@@ -27,7 +27,7 @@
 </div>
 
 <div class="card">
-  <div class="card-header"><h3 style="display:flex;align-items:center;gap:8px"><iconify-icon icon="lucide:handshake" style="color:var(--primary)"></iconify-icon> Riwayat Peminjaman</h3></div>
+  <div class="card-header"><h3>🤝 Riwayat Peminjaman</h3></div>
   <table class="mini-table">
     <thead><tr><th>Peminjam</th><th>Tgl Pinjam</th><th>Tgl Kembali</th><th>Status</th></tr></thead>
     <tbody>

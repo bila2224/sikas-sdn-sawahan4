@@ -43,9 +43,8 @@
       <small style="color:var(--text-muted);display:block;margin-top:6px">Guru di luar radius ini akan gagal presensi GPS.</small>
     </div>
 
-    <div style="background:var(--primary-light);padding:12px 16px;border-radius:8px;font-size:12px;color:var(--text-muted);margin-bottom:20px;display:flex;align-items:flex-start;gap:8px">
-      <iconify-icon icon="lucide:lightbulb" style="color:#f59e0b;font-size:16px;margin-top:1px"></iconify-icon>
-      <span>Cara dapat koordinat: buka Google Maps → cari lokasi sekolah → klik kanan titiknya → salin angka yang muncul (format: latitude, longitude).</span>
+    <div style="background:var(--primary-light);padding:12px 16px;border-radius:8px;font-size:12px;color:var(--text-muted);margin-bottom:20px">
+      💡 Cara dapat koordinat: buka Google Maps → cari lokasi sekolah → klik kanan titiknya → salin angka yang muncul (format: latitude, longitude).
     </div>
 
     <button type="submit" style="background:var(--primary);color:#fff;border:none;border-radius:8px;padding:10px 24px;font-size:13px;font-weight:700;cursor:pointer">Simpan</button>

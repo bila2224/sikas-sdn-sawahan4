@@ -155,18 +155,18 @@
 
       <!-- Nilai Inti Sekolah -->
       <div class="pt-4 grid grid-cols-3 gap-3 text-center">
-        <div class="p-4 rounded-2xl bg-white border border-border-ice-subtle shadow-xs flex flex-col items-center">
-          <iconify-icon icon="lucide:sprout" class="text-2xl text-primary"></iconify-icon>
+        <div class="p-4 rounded-2xl bg-white border border-border-ice-subtle shadow-xs">
+          <span class="text-2xl">🌱</span>
           <h4 class="font-bold text-xs text-on-surface mt-1">Berbudi</h4>
           <p class="text-[10px] text-slate-500 mt-0.5">Akhlak &amp; Karakter Mulia</p>
         </div>
-        <div class="p-4 rounded-2xl bg-white border border-border-ice-subtle shadow-xs flex flex-col items-center">
-          <iconify-icon icon="lucide:leaf" class="text-2xl text-tertiary"></iconify-icon>
+        <div class="p-4 rounded-2xl bg-white border border-border-ice-subtle shadow-xs">
+          <span class="text-2xl">🌿</span>
           <h4 class="font-bold text-xs text-on-surface mt-1">Berbudaya</h4>
           <p class="text-[10px] text-slate-500 mt-0.5">Peduli Lingkungan Hidup</p>
         </div>
-        <div class="p-4 rounded-2xl bg-white border border-border-ice-subtle shadow-xs flex flex-col items-center">
-          <iconify-icon icon="lucide:trophy" class="text-2xl text-amber-500"></iconify-icon>
+        <div class="p-4 rounded-2xl bg-white border border-border-ice-subtle shadow-xs">
+          <span class="text-2xl">🏆</span>
           <h4 class="font-bold text-xs text-on-surface mt-1">Berprestasi</h4>
           <p class="text-[10px] text-slate-500 mt-0.5">Akademik &amp; Non-Akademik</p>
         </div>

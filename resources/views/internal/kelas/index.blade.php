@@ -53,7 +53,7 @@
         <select name="tahun_ajaran_id" onchange="this.form.submit()" style="border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:13px;font-weight:600">
           @foreach($tahunAjaranList as $ta)
             <option value="{{ $ta->id }}" {{ $taId == $ta->id ? 'selected' : '' }}>
-              {{ $ta->nama }} ({{ $ta->semester }}) {{ $ta->status == 'aktif' ? '(Aktif)' : '' }}
+              {{ $ta->nama }} ({{ $ta->semester }}) {{ $ta->status == 'aktif' ? '★ Aktif' : '' }}
             </option>
           @endforeach
         </select>
@@ -75,7 +75,7 @@
 
   <div class="card" style="border-radius:12px">
     <div class="card-header">
-      <h3 style="display:flex;align-items:center;gap:8px"><iconify-icon icon="lucide:school" style="color:var(--primary)"></iconify-icon> Daftar Rombongan Belajar</h3>
+      <h3>🏫 Daftar Rombongan Belajar</h3>
       <a class="card-link" href="{{ route('portal.kelas.create') }}">+ Tambah Kelas</a>
     </div>
 
@@ -103,7 +103,7 @@
                   <div style="font-weight:700;color:var(--text-main)">{{ $k->waliKelas->nama_lengkap }}</div>
                   <small style="color:var(--text-muted)">NIP: {{ $k->waliKelas->nip ?? '-' }}</small>
                 @else
-                  <span style="color:#e67e22;font-style:italic;font-size:12px;display:inline-flex;align-items:center;gap:4px"><iconify-icon icon="lucide:alert-triangle"></iconify-icon> Belum ditentukan</span>
+                  <span style="color:#e67e22;font-style:italic;font-size:12px">⚠️ Belum ditentukan</span>
                 @endif
               </td>
               <td>{{ $k->tahunAjaran->nama }} ({{ $k->tahunAjaran->semester }})</td>
@@ -138,7 +138,7 @@
 
   <div id="formTambahTaCard" class="card" style="border-radius:12px;margin-bottom:16px;{{ $bukaFormTa ? '' : 'display:none;' }}">
     <div class="card-header">
-      <h3 style="display:flex;align-items:center;gap:8px"><iconify-icon icon="lucide:plus-circle" style="color:var(--primary)"></iconify-icon> Tambah Tahun Ajaran Baru</h3>
+      <h3>➕ Tambah Tahun Ajaran Baru</h3>
       <button type="button" onclick="toggleFormTambahTa(false)" style="background:none;border:none;color:var(--text-muted);font-size:12px;font-weight:700;cursor:pointer">Tutup</button>
     </div>
 
@@ -174,7 +174,7 @@
 
   <div class="card" style="border-radius:12px">
     <div class="card-header">
-      <h3 style="display:flex;align-items:center;gap:8px"><iconify-icon icon="lucide:calendar" style="color:var(--primary)"></iconify-icon> Daftar Tahun Ajaran</h3>
+      <h3>📅 Daftar Tahun Ajaran</h3>
       <button type="button" onclick="toggleFormTambahTa(true)" class="card-link" style="background:none;border:none;cursor:pointer">+ Tambah Tahun Ajaran</button>
     </div>
 

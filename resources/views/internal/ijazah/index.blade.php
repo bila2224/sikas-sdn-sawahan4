@@ -6,7 +6,7 @@
 <div class="page-header">
   <div class="ph-row">
     <div>
-      <h1 style="display:flex;align-items:center;gap:8px"><iconify-icon icon="lucide:award" style="color:var(--primary)"></iconify-icon> Ijazah Digital</h1>
+      <h1>🎖️ Ijazah Digital</h1>
       <p>Scan ijazah asli siswa kelas 6, lalu guru bisa mengunduhnya kapan saja</p>
     </div>
   </div>
@@ -75,16 +75,13 @@
       <option value="belum" {{ request('status') == 'belum' ? 'selected' : '' }}>Belum Discan</option>
     </select>
 
-    <div style="position:relative;flex:1;min-width:200px">
-      <iconify-icon icon="lucide:search" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:15px;pointer-events:none"></iconify-icon>
-      <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari nama / NISN..."
-             style="width:100%;border:1px solid var(--border);border-radius:8px;padding:10px 12px 10px 36px;font-family:inherit;font-size:13px">
-    </div>
+    <input type="text" name="q" value="{{ request('q') }}" placeholder="🔍 Cari nama / NISN..."
+           style="flex:1;min-width:200px;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-family:inherit;font-size:13px">
 
     <button type="submit" style="background:var(--primary);color:#fff;border:none;border-radius:8px;padding:10px 16px;font-size:12px;font-weight:600;cursor:pointer">Filter</button>
 
-    <a href="{{ route('portal.ijazah.download-zip', request()->query()) }}" style="background:#c0392b;color:#fff;border-radius:8px;padding:10px 16px;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;gap:6px">
-      <iconify-icon icon="lucide:archive"></iconify-icon> Download Semua (ZIP)
+    <a href="{{ route('portal.ijazah.download-zip', request()->query()) }}" style="background:#c0392b;color:#fff;border-radius:8px;padding:10px 16px;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap">
+      🗄️ Download Semua (ZIP)
     </a>
   </form>
 
@@ -98,18 +95,18 @@
           <td>{{ $s->kelas ? $s->kelas->tingkat . $s->kelas->rombel : ($s->alumni->angkatan ?? '-') . ' (Alumni)' }}</td>
           <td>
             @if($s->ijazah)
-              <span class="pill" style="background:#e8f8f0;color:#1a7a4a;display:inline-flex;align-items:center;gap:4px"><iconify-icon icon="lucide:check-circle-2"></iconify-icon> Sudah Discan</span>
+              <span class="pill" style="background:#e8f8f0;color:#1a7a4a">✅ Sudah Discan</span>
             @else
-              <span class="pill" style="background:#fef3e2;color:#8a5a00;display:inline-flex;align-items:center;gap:4px"><iconify-icon icon="lucide:clock"></iconify-icon> Belum Discan</span>
+              <span class="pill" style="background:#fef3e2;color:#8a5a00">⏳ Belum Discan</span>
             @endif
           </td>
           <td>
             @if($s->ijazah)
-              <a href="{{ route('portal.ijazah.preview', $s->ijazah->id) }}" target="_blank" style="background:#eee;color:var(--text-main);border-radius:6px;padding:6px 12px;font-size:11px;font-weight:600;text-decoration:none;margin-right:6px;display:inline-flex;align-items:center;gap:4px"><iconify-icon icon="lucide:eye"></iconify-icon> Lihat</a>
-              <a href="{{ route('portal.ijazah.upload.form', $s->id) }}" style="background:#eee;color:var(--text-main);border-radius:6px;padding:6px 12px;font-size:11px;font-weight:600;text-decoration:none;margin-right:6px;display:inline-flex;align-items:center;gap:4px"><iconify-icon icon="lucide:refresh-cw"></iconify-icon> Ganti Scan</a>
-              <a href="{{ route('portal.ijazah.download', $s->ijazah->id) }}" style="background:var(--primary);color:#fff;border-radius:6px;padding:6px 12px;font-size:11px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:4px"><iconify-icon icon="lucide:download"></iconify-icon> Download</a>
+              <a href="{{ route('portal.ijazah.preview', $s->ijazah->id) }}" target="_blank" style="background:#eee;color:var(--text-main);border-radius:6px;padding:6px 12px;font-size:11px;font-weight:600;text-decoration:none;margin-right:6px">👁️ Lihat</a>
+              <a href="{{ route('portal.ijazah.upload.form', $s->id) }}" style="background:#eee;color:var(--text-main);border-radius:6px;padding:6px 12px;font-size:11px;font-weight:600;text-decoration:none;margin-right:6px">🔄 Ganti Scan</a>
+              <a href="{{ route('portal.ijazah.download', $s->ijazah->id) }}" style="background:var(--primary);color:#fff;border-radius:6px;padding:6px 12px;font-size:11px;font-weight:600;text-decoration:none">⬇️ Download</a>
             @else
-              <a href="{{ route('portal.ijazah.upload.form', $s->id) }}" style="background:var(--primary);color:#fff;border-radius:6px;padding:6px 12px;font-size:11px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:4px"><iconify-icon icon="lucide:upload"></iconify-icon> Upload Scan</a>
+              <a href="{{ route('portal.ijazah.upload.form', $s->id) }}" style="background:var(--primary);color:#fff;border-radius:6px;padding:6px 12px;font-size:11px;font-weight:600;text-decoration:none">⬆️ Upload Scan</a>
             @endif
           </td>
         </tr>

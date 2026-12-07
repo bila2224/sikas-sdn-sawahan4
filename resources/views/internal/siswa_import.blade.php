@@ -6,13 +6,13 @@
 <div class="page-header">
   <div class="ph-row">
     <div>
-      <h1 style="display:flex;align-items:center;gap:8px"><iconify-icon icon="lucide:file-down" style="color:var(--primary)"></iconify-icon> Import Data Siswa Kolektif (Excel / CSV)</h1>
+      <h1>📥 Import Data Siswa Kolektif (Excel / CSV)</h1>
       <p>Pengisian cepat 30–40 siswa per rombel kelas saat awal hosting atau tahun ajaran baru.</p>
     </div>
     <div style="display:flex;gap:10px">
       <a href="{{ route('portal.siswa.import.template') }}" class="btn-primary" 
          style="background:#1a7a4a;color:#fff;border-radius:8px;padding:9px 18px;font-size:13px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px">
-        <iconify-icon icon="lucide:download"></iconify-icon> Unduh Template CSV
+        <span>⬇️</span> Unduh Template CSV
       </a>
       <a href="{{ route('portal.siswa.index') }}" 
          style="background:#eee;color:var(--text-main);border-radius:8px;padding:9px 18px;font-size:13px;font-weight:700;text-decoration:none">
@@ -32,7 +32,7 @@
 
 @if(session('import_gagal') && count(session('import_gagal')) > 0)
   <div class="card" style="background:#fff9e6;border:1px solid #f0d078;color:#8a6d00;padding:16px 20px;font-size:13px;border-radius:10px;margin-bottom:16px">
-    <strong style="display:inline-flex;align-items:center;gap:6px"><iconify-icon icon="lucide:alert-triangle"></iconify-icon> Catatan Baris yang Dilewati:</strong>
+    <strong>⚠️ Catatan Baris yang Dilewati:</strong>
     <ul style="margin:8px 0 0 20px;padding:0">
       @foreach(session('import_gagal') as $msg)
         <li>{{ $msg }}</li>
@@ -45,7 +45,7 @@
   {{-- FORM UPLOAD FILE --}}
   <div class="card" style="border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,0.04)">
     <div class="card-header">
-      <h3 style="margin:0;font-size:16px;display:flex;align-items:center;gap:8px"><iconify-icon icon="lucide:folder-up" style="color:var(--primary)"></iconify-icon> Unggah Berkas Siswa</h3>
+      <h3 style="margin:0;font-size:16px">📂 Unggah Berkas Siswa</h3>
     </div>
 
     <form method="POST" action="{{ route('portal.siswa.import.store') }}" enctype="multipart/form-data">
@@ -69,7 +69,7 @@
                     $selected = old('kelas_id', $kelasDipilihId) == $k->id;
                   @endphp
                   <option value="{{ $k->id }}" {{ $selected ? 'selected' : '' }}>
-                    Kelas {{ $k->tingkat }}{{ $k->rombel }} (Wali: {{ $k->waliKelas ? $k->waliKelas->nama_lengkap : 'Belum Ditentukan' }}) {{ $isKelasSaya ? '[Kelas Binaan Anda]' : '' }}
+                    Kelas {{ $k->tingkat }}{{ $k->rombel }} (Wali: {{ $k->waliKelas ? $k->waliKelas->nama_lengkap : 'Belum Ditentukan' }}) {{ $isKelasSaya ? '⭐ [Kelas Binaan Anda]' : '' }}
                   </option>
                 @endforeach
               </optgroup>
@@ -88,7 +88,7 @@
           Pilih File Excel / CSV (.csv) *
         </label>
         <div style="border:2px dashed #b9ddf5;background:#f8fbff;border-radius:12px;padding:24px;text-align:center">
-          <div style="font-size:36px;margin-bottom:8px;color:var(--primary);display:flex;justify-content:center"><iconify-icon icon="lucide:file-spreadsheet"></iconify-icon></div>
+          <div style="font-size:36px;margin-bottom:8px">📄</div>
           <div style="font-weight:700;font-size:13px;color:var(--text-main);margin-bottom:4px">Pilih file template yang sudah diisi</div>
           <div style="font-size:11px;color:var(--text-muted);margin-bottom:14px">Format .csv (pemisah titik koma ';' atau koma ',') · Maksimal 5 MB</div>
           <input type="file" name="file" id="inputFile" required accept=".csv,.txt" 
@@ -98,12 +98,12 @@
       </div>
 
       <div style="display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--border)">
-        <a href="{{ route('portal.siswa.import.template') }}" style="font-size:12px;color:#0288d1;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:5px">
-          <iconify-icon icon="lucide:download"></iconify-icon> Unduh Format Template (.csv)
+        <a href="{{ route('portal.siswa.import.template') }}" style="font-size:12px;color:#0288d1;font-weight:700;text-decoration:none">
+          ⬇️ Unduh Format Template (.csv)
         </a>
         <button type="submit" 
-                style="background:#0288d1;color:#fff;border:none;border-radius:8px;padding:11px 24px;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 2px 8px rgba(2,136,209,0.3);display:inline-flex;align-items:center;gap:6px">
-          <iconify-icon icon="lucide:upload"></iconify-icon> Mulai Import Siswa
+                style="background:#0288d1;color:#fff;border:none;border-radius:8px;padding:11px 24px;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 2px 8px rgba(2,136,209,0.3)">
+          🚀 Mulai Import Siswa
         </button>
       </div>
     </form>
@@ -112,12 +112,12 @@
   {{-- PETUNJUK & FORMAT TEMPLATE --}}
   <div class="card" style="border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,0.04)">
     <div class="card-header">
-      <h3 style="margin:0;font-size:16px;display:flex;align-items:center;gap:8px"><iconify-icon icon="lucide:lightbulb" style="color:#f59e0b"></iconify-icon> Panduan Pengisian Awal Hosting</h3>
+      <h3 style="margin:0;font-size:16px">💡 Panduan Pengisian Awal Hosting</h3>
     </div>
 
     <div style="font-size:13px;line-height:1.6;color:var(--text-main)">
       <div style="background:#eef7ff;border:1px solid #cce5ff;padding:12px 14px;border-radius:10px;margin-bottom:14px;font-size:12px">
-        <strong style="display:inline-flex;align-items:center;gap:5px"><iconify-icon icon="lucide:pin" style="color:var(--primary)"></iconify-icon> Langkah Cepat Guru Wali Kelas:</strong>
+        <strong>📌 Langkah Cepat Guru Wali Kelas:</strong>
         <ol style="margin:6px 0 0 16px;padding:0">
           <li>Unduh file template melalui tombol <strong>"Unduh Template CSV"</strong> di atas.</li>
           <li>Buka file dengan Microsoft Excel, WPS Office, atau Notepad.</li>
@@ -138,7 +138,7 @@
             </tr>
           </thead>
           <tbody>
-            <tr style="background:#eef6ff"><td colspan="4" style="font-weight:800;color:var(--primary);padding:6px 10px"><iconify-icon icon="lucide:user" style="margin-right:5px"></iconify-icon>DATA PRIBADI SISWA</td></tr>
+            <tr style="background:#eef6ff"><td colspan="4" style="font-weight:800;color:var(--primary);padding:6px 10px">🧒 DATA PRIBADI SISWA</td></tr>
             <tr>
               <td><code>nama_lengkap</code></td>
               <td><span style="color:#1a7a4a;font-weight:700">Wajib *</span></td>
@@ -194,7 +194,7 @@
               <td>Alamat domisili tempat tinggal</td>
             </tr>
 
-            <tr style="background:#eef6ff"><td colspan="4" style="font-weight:800;color:var(--primary);padding:6px 10px"><iconify-icon icon="lucide:school" style="margin-right:5px"></iconify-icon>PENEMPATAN & STATUS SISWA</td></tr>
+            <tr style="background:#eef6ff"><td colspan="4" style="font-weight:800;color:var(--primary);padding:6px 10px">🏫 PENEMPATAN & STATUS SISWA</td></tr>
             <tr>
               <td><code>kelas</code></td>
               <td>Opsional</td>
@@ -214,7 +214,7 @@
               <td>Status penerima bantuan GAMIS (Keluarga Miskin)</td>
             </tr>
 
-            <tr style="background:#eef6ff"><td colspan="4" style="font-weight:800;color:var(--primary);padding:6px 10px"><iconify-icon icon="lucide:users" style="margin-right:5px"></iconify-icon>DATA WALI MURID</td></tr>
+            <tr style="background:#eef6ff"><td colspan="4" style="font-weight:800;color:var(--primary);padding:6px 10px">👨‍👩‍👦 DATA WALI MURID</td></tr>
             <tr>
               <td><code>nama_wali</code></td>
               <td>Opsional</td>
@@ -261,9 +261,8 @@
         </table>
       </div>
 
-      <div style="margin-top:14px;font-size:11px;color:var(--text-muted);display:flex;align-items:flex-start;gap:6px">
-        <iconify-icon icon="lucide:info" style="color:var(--primary);font-size:14px;margin-top:2px"></iconify-icon>
-        <em>Jika siswa dengan NIS yang sama sudah terdaftar di sistem, data profilnya akan diperbarui secara otomatis tanpa membuat data duplikat.</em>
+      <div style="margin-top:14px;font-size:11px;color:var(--text-muted)">
+        ℹ️ <em>Jika siswa dengan NIS yang sama sudah terdaftar di sistem, data profilnya akan diperbarui secara otomatis tanpa membuat data duplikat.</em>
       </div>
     </div>
   </div>

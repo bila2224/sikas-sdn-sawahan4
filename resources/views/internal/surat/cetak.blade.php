@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $surat->no_surat }} — Cetak Naskah Dinas</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet"/>
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+    <script src="https://code.iconify.design/iconify-icon/3.0.5/iconify-icon.min.js"></script>
     @php
         $ukuranKertas = strtoupper($surat->isi_data['ukuran_kertas'] ?? 'A4');
         $pageSize = match($ukuranKertas) {
@@ -170,28 +170,28 @@
     <div class="toolbar">
         <div class="toolbar-group">
             <button onclick="window.print()">
-                <span class="material-symbols-outlined" style="font-size:18px">print</span>
+                <iconify-icon icon="lucide:printer" style="font-size:18px"></iconify-icon>
                 Cetak / Unduh PDF
             </button>
             <a href="{{ route('portal.surat.download-word', $surat->id) }}" class="word">
-                <span class="material-symbols-outlined" style="font-size:18px">download</span>
+                <iconify-icon icon="lucide:download" style="font-size:18px"></iconify-icon>
                 Unduh Word (.doc)
             </a>
             <a href="{{ route('portal.surat.edit-isi', $surat->id) }}" class="secondary">
-                <span class="material-symbols-outlined" style="font-size:18px">edit</span>
+                <iconify-icon icon="lucide:pencil" style="font-size:18px"></iconify-icon>
                 Edit di Editor Naskah
             </a>
         </div>
         <div class="toolbar-group">
             <a href="{{ route('portal.surat.index') }}" class="secondary">
-                <span class="material-symbols-outlined" style="font-size:18px">arrow_back</span>
+                <iconify-icon icon="lucide:arrow-left" style="font-size:18px"></iconify-icon>
                 Kembali ke Arsip
             </a>
         </div>
     </div>
     
     <p class="toolbar-note">
-        <span class="material-symbols-outlined" style="font-size:16px; color:#0288d1">lightbulb</span>
+        <iconify-icon icon="lucide:lightbulb" style="font-size:16px; color:#0288d1"></iconify-icon>
         Tips: Pada kotak dialog cetak browser, pilih tujuan <strong>"Save as PDF"</strong> / <strong>"Simpan sebagai PDF"</strong> untuk mengunduh dokumen digital.
     </p>
 

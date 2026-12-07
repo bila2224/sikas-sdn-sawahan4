@@ -14,7 +14,7 @@
 
 <div class="card" style="max-width:580px">
   <div class="card-header" style="display:flex;align-items:center;gap:8px">
-    <span class="material-symbols-outlined text-primary text-xl">analytics</span>
+    <iconify-icon icon="lucide:bar-chart-3" class="text-primary text-xl"></iconify-icon>
     <h3 style="margin:0;font-size:15px;font-weight:700">Ringkasan Keputusan</h3>
   </div>
 
@@ -41,7 +41,7 @@
 
   @if($jumlahLulus > 0)
     <div style="background:#e0f2fe;color:#0369a1;padding:12px 16px;border-radius:8px;font-size:12px;margin-bottom:20px;display:flex;align-items:center;gap:8px;border:1px solid #bae6fd">
-      <span class="material-symbols-outlined text-sky-700 text-lg">info</span>
+      <iconify-icon icon="lucide:info" class="text-sky-700 text-lg"></iconify-icon>
       <span><strong>{{ $jumlahLulus }} siswa</strong> kelas 6 akan otomatis dibuatkan data alumni dan langsung tampil di halaman publik Alumni.</span>
     </div>
   @endif
@@ -55,7 +55,7 @@
     @endforeach
 
     <div style="background:#fffbeb;color:#92400e;padding:12px 16px;border-radius:8px;font-size:12px;margin-bottom:16px;display:flex;align-items:flex-start;gap:8px;border:1px solid #fde68a">
-      <span class="material-symbols-outlined text-amber-600 text-lg">warning</span>
+      <iconify-icon icon="lucide:alert-triangle" class="text-amber-600 text-lg"></iconify-icon>
       <div>Tindakan ini <strong>tidak dapat dibatalkan</strong>. Ketik <strong>{{ $teksKonfirmasi }}</strong> di bawah untuk memproses kenaikan kelas secara permanen.</div>
     </div>
 
@@ -67,13 +67,13 @@
 
     <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
       <button type="submit" style="background:var(--danger);color:#fff;border:none;border-radius:8px;padding:10px 22px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px">
-        <span class="material-symbols-outlined text-base">task_alt</span>
+        <iconify-icon icon="lucide:check-circle-2" class="text-base"></iconify-icon>
         Proses Kenaikan Kelas Sekarang
       </button>
 
       <a href="{{ route('portal.kenaikan-kelas.verifikasi') }}" 
          style="background:#f1f5f9;color:var(--text-main);border-radius:8px;padding:10px 16px;font-size:13px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:4px;border:1px solid #e2e8f0">
-        <span class="material-symbols-outlined text-base">edit_note</span>
+        <iconify-icon icon="lucide:file-pen-line" class="text-base"></iconify-icon>
         Ubah Verifikasi
       </a>
 

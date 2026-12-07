@@ -18,7 +18,7 @@
 
     {{-- ================= BAGIAN 1: DATA AKUN & LOGIN ================= --}}
     <div style="font-size:14px;font-weight:800;margin-bottom:14px;color:var(--primary);display:flex;align-items:center;gap:8px">
-      <iconify-icon icon="lucide:shield-check"></iconify-icon>
+      <span>🔐</span>
       <span>1. Informasi Akun &amp; Kredensial Login</span>
     </div>
 
@@ -75,7 +75,7 @@
 
     {{-- ================= BAGIAN 2: DATA KEPEGAWAIAN & PROFIL ================= --}}
     <div style="font-size:14px;font-weight:800;margin-bottom:14px;color:var(--primary);display:flex;align-items:center;gap:8px">
-      <iconify-icon icon="lucide:user-check"></iconify-icon>
+      <span>👩‍🏫</span>
       <span>2. Data Kepegawaian &amp; Tampilan Profil</span>
     </div>
 
@@ -143,8 +143,8 @@
     </div>
 
     <div style="display:flex;gap:10px;align-items:center">
-      <button type="submit" style="background:var(--primary);color:#fff;border:none;border-radius:8px;padding:11px 28px;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 2px 6px rgba(2,136,209,0.3);display:inline-flex;align-items:center;gap:6px">
-        <iconify-icon icon="lucide:save"></iconify-icon> Simpan Data Guru
+      <button type="submit" style="background:var(--primary);color:#fff;border:none;border-radius:8px;padding:11px 28px;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 2px 6px rgba(2,136,209,0.3)">
+        💾 Simpan Data Guru
       </button>
       <a href="{{ route('portal.cms.guru.index') }}" style="background:#eee;color:var(--text-main);border-radius:8px;padding:11px 24px;font-size:13px;font-weight:700;text-decoration:none">
         Batal

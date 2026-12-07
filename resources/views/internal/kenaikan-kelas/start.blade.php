@@ -6,7 +6,7 @@
 <div class="page-header">
   <div class="ph-row">
     <div>
-      <h1 style="display:flex;align-items:center;gap:8px"><iconify-icon icon="lucide:users" style="color:var(--primary)"></iconify-icon> Data Siswa</h1>
+      <h1>👥 Data Siswa</h1>
       <p>Kelola data siswa, riwayat kelas, dan proses kenaikan kelas — SDN Sawahan 4</p>
     </div>
   </div>

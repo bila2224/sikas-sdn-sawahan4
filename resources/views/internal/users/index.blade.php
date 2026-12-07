@@ -21,7 +21,7 @@
 
 <div class="card">
   <div class="card-header">
-    <h3 style="display:flex;align-items:center;gap:8px"><iconify-icon icon="lucide:users" style="color:var(--primary)"></iconify-icon> Daftar Pengguna</h3>
+    <h3>👥 Daftar Pengguna</h3>
     <a class="card-link" href="{{ route('portal.users.create') }}">+ Tambah Pengguna</a>
   </div>
 

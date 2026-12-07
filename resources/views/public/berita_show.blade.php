@@ -25,7 +25,7 @@
         {{ $berita->kategori }}
       </span>
       <span class="text-xs text-slate-500 flex items-center gap-1">
-        <span class="material-symbols-outlined text-[14px]">calendar_today</span>
+        <iconify-icon icon="lucide:calendar" class="text-[14px]"></iconify-icon>
         {{ $berita->created_at->translatedFormat('l, d F Y') }}
       </span>
     </div>
@@ -58,7 +58,7 @@
     <!-- Article Footer / Navigation -->
     <div class="pt-8 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <a href="{{ route('berita.index') }}" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-surface-ice-soft hover:bg-surface-ice-light text-primary font-bold text-xs transition-colors border border-border-ice-subtle">
-        <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+        <iconify-icon icon="lucide:arrow-left" class="text-[16px]"></iconify-icon>
         <span>Kembali ke Semua Warta</span>
       </a>
 

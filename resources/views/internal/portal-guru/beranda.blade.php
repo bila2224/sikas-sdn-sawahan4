@@ -34,9 +34,8 @@
             </span>
           @endif
         </div>
-        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight flex items-center gap-2">
-          <span>Selamat {{ now()->hour < 11 ? 'Pagi' : (now()->hour < 15 ? 'Siang' : 'Sore') }}, {{ $guru->nama_lengkap }}</span>
-          <iconify-icon icon="lucide:hand" class="text-[#fde047] text-2xl sm:text-3xl"></iconify-icon>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+          Selamat {{ now()->hour < 11 ? 'Pagi' : (now()->hour < 15 ? 'Siang' : 'Sore') }}, {{ $guru->nama_lengkap }} 👋
         </h1>
         <p class="text-xs sm:text-sm text-sky-100">
           {{ now()->translatedFormat('l, d F Y') }} @if($tahunAjaranAktif) &bull; Tahun Ajaran <strong>{{ $tahunAjaranAktif->nama }} (Semester {{ $tahunAjaranAktif->semester }})</strong> @endif
@@ -163,12 +162,7 @@
               <div class="flex justify-between items-center text-xs font-semibold mb-2">
                 <span class="text-slate-800 font-bold">{{ $jenis }}</span>
                 <span class="inline-flex items-center gap-1 {{ $sudah ? 'text-emerald-700 bg-emerald-100/70' : 'text-amber-800 bg-amber-100/70' }} px-2.5 py-0.5 rounded-full text-[11px] font-bold">
-                  @if($sudah)
-                    <span>Sudah Terunggah</span>
-                    <iconify-icon icon="lucide:check" class="text-xs"></iconify-icon>
-                  @else
-                    <span>Belum Terunggah</span>
-                  @endif
+                  {{ $sudah ? 'Sudah Terunggah ✓' : 'Belum Terunggah' }}
                 </span>
               </div>
               <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">

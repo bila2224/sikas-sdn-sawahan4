@@ -6,7 +6,7 @@
 <div class="page-header">
   <div class="ph-row">
     <div>
-      <h1 style="display:flex;align-items:center;gap:8px"><iconify-icon icon="lucide:trophy" style="color:#f59e0b"></iconify-icon> Data Prestasi Siswa</h1>
+      <h1>🏆 Data Prestasi Siswa</h1>
       <p>Kelola catatan prestasi akademik dan non-akademik siswa</p>
     </div>
   </div>
@@ -20,9 +20,9 @@
 @endif
 
 <div style="display:flex;gap:8px;margin-bottom:16px">
-  <a href="{{ route('portal.prestasi.import.form') }}" class="ph-tag" style="text-decoration:none;display:inline-flex;align-items:center;gap:5px"><iconify-icon icon="lucide:upload"></iconify-icon> Import Excel</a>
-  <button type="button" onclick="document.getElementById('modalExportPrestasi').style.display='flex'" class="ph-tag" style="border:none;cursor:pointer;display:inline-flex;align-items:center;gap:5px"><iconify-icon icon="lucide:download"></iconify-icon> Export Excel</button>
-  <a href="{{ route('portal.prestasi.create') }}" class="ph-tag" style="text-decoration:none;background:var(--primary);color:#fff;display:inline-flex;align-items:center;gap:5px"><iconify-icon icon="lucide:plus"></iconify-icon> Tambah Prestasi</a>
+  <a href="{{ route('portal.prestasi.import.form') }}" class="ph-tag" style="text-decoration:none">⬆️ Import Excel</a>
+  <button type="button" onclick="document.getElementById('modalExportPrestasi').style.display='flex'" class="ph-tag" style="border:none;cursor:pointer">⬇️ Export Excel</button>
+  <a href="{{ route('portal.prestasi.create') }}" class="ph-tag" style="text-decoration:none;background:var(--primary);color:#fff">+ Tambah Prestasi</a>
 </div>
 
 <div class="card">
@@ -47,11 +47,8 @@
         @endforeach
       </select>
     </div>
-    <div style="position:relative">
-      <iconify-icon icon="lucide:search" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:15px;pointer-events:none"></iconify-icon>
-      <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari nama siswa..." onkeyup="if(event.key==='Enter')this.form.submit()"
-             style="width:100%;border:1px solid var(--border);border-radius:8px;padding:9px 12px 9px 36px;font-family:inherit;font-size:13px">
-    </div>
+    <input type="text" name="q" value="{{ request('q') }}" placeholder="🔍 Cari nama siswa..." onkeyup="if(event.key==='Enter')this.form.submit()"
+           style="width:100%;border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-family:inherit;font-size:13px">
   </form>
 </div>
 
@@ -79,7 +76,7 @@
       @forelse($prestasi as $p)
         @php
           $warnaJenis = ['Akademik' => ['#fef3e2','#c0782e'], 'Non-Akademik' => ['#e8f8f0','#1a7a4a'], 'Olahraga' => ['#f3e8fd','#6a3d9a']][$p->jenis] ?? ['#eee','#666'];
-          $medaliIcon = ['Juara 1' => ['lucide:medal', '#eab308'], 'Juara 2' => ['lucide:medal', '#94a3b8'], 'Juara 3' => ['lucide:medal', '#b45309']][$p->peringkat] ?? ['lucide:award', '#0288d1'];
+          $medali = ['Juara 1' => '🥇', 'Juara 2' => '🥈', 'Juara 3' => '🥉'][$p->peringkat] ?? '🎗️';
         @endphp
         <tr>
           <td>{{ $p->siswa->nama_lengkap ?? '-' }}</td>
@@ -87,7 +84,7 @@
           <td>{{ $p->nama_prestasi }}</td>
           <td><span class="pill" style="background:{{ $warnaJenis[0] }};color:{{ $warnaJenis[1] }}">{{ $p->jenis }}</span></td>
           <td>{{ $p->tingkat }}</td>
-          <td><span style="display:inline-flex;align-items:center;gap:5px"><iconify-icon icon="{{ $medaliIcon[0] }}" style="color:{{ $medaliIcon[1] }}"></iconify-icon> {{ $p->peringkat }}</span></td>
+          <td>{{ $medali }} {{ $p->peringkat }}</td>
           <td>{{ optional($p->tanggal)->format('Y') ?: '-' }}</td>
           <td>
             @if(! empty($p->foto_piala) || ! empty($p->foto_sertifikat))
@@ -108,10 +105,10 @@
             @endif
           </td>
           <td>
-            <a href="{{ route('portal.prestasi.edit', $p->id) }}" title="Edit" style="margin-right:8px;text-decoration:none;color:var(--primary);display:inline-flex"><iconify-icon icon="lucide:pencil"></iconify-icon></a>
+            <a href="{{ route('portal.prestasi.edit', $p->id) }}" title="Edit" style="margin-right:6px;text-decoration:none">✏️</a>
             <form method="POST" action="{{ route('portal.prestasi.destroy', $p->id) }}" style="display:inline" onsubmit="return confirm('Hapus data prestasi ini?')">
               @csrf @method('DELETE')
-              <button type="submit" title="Hapus" style="background:none;border:none;cursor:pointer;padding:0;color:var(--danger);display:inline-flex"><iconify-icon icon="lucide:trash-2"></iconify-icon></button>
+              <button type="submit" title="Hapus" style="background:none;border:none;cursor:pointer;padding:0">🗑️</button>
             </form>
           </td>
         </tr>
@@ -125,7 +122,7 @@
 {{-- ============ MODAL EXPORT ============ --}}
 <div id="modalExportPrestasi" style="display:none;position:fixed;inset:0;background:rgba(11,31,54,.55);z-index:999;align-items:center;justify-content:center;padding:20px">
   <div style="background:#fff;border-radius:14px;max-width:460px;width:100%;padding:28px;position:relative">
-    <div style="font-size:16px;font-weight:800;margin-bottom:4px;display:flex;align-items:center;gap:8px"><iconify-icon icon="lucide:trophy" style="color:#f59e0b"></iconify-icon> Export Prestasi ke Excel</div>
+    <div style="font-size:16px;font-weight:800;margin-bottom:4px">🏆 Export Prestasi ke Excel</div>
     <p style="font-size:12px;color:var(--text-muted);margin-bottom:20px">Pilih kolom yang ingin disertakan dalam file Excel:</p>
 
     <form method="GET" action="{{ route('portal.prestasi.export') }}">
@@ -143,7 +140,7 @@
 
       <div style="display:flex;justify-content:flex-end;gap:10px">
         <button type="button" onclick="document.getElementById('modalExportPrestasi').style.display='none'" style="background:#eee;color:var(--text-main);border:none;border-radius:8px;padding:10px 20px;font-size:13px;font-weight:600;cursor:pointer">Batal</button>
-        <button type="submit" style="background:var(--primary);color:#fff;border:none;border-radius:8px;padding:10px 20px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px"><iconify-icon icon="lucide:file-down"></iconify-icon> Download Excel</button>
+        <button type="submit" style="background:var(--primary);color:#fff;border:none;border-radius:8px;padding:10px 20px;font-size:13px;font-weight:700;cursor:pointer">📥 Download Excel</button>
       </div>
     </form>
   </div>

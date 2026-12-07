@@ -12,7 +12,7 @@
 @endif
 
 <div class="page-header">
-  <div class="ph-row"><div><h1 style="display:flex;align-items:center;gap:8px"><iconify-icon icon="lucide:user-circle" style="color:var(--primary)"></iconify-icon> Profil Saya</h1><p>Kelola informasi pribadi dan password</p></div></div>
+  <div class="ph-row"><div><h1>👤 Profil Saya</h1><p>Kelola informasi pribadi dan password</p></div></div>
 </div>
 
 @if(! $guru)
@@ -32,7 +32,7 @@
 
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
     <div class="card">
-      <div class="card-header"><h3 style="display:flex;align-items:center;gap:8px"><iconify-icon icon="lucide:pencil" style="color:var(--primary)"></iconify-icon> Update Foto & Kontak</h3></div>
+      <div class="card-header"><h3>✏️ Update Foto & Kontak</h3></div>
       <form method="POST" action="{{ route('portal.cms.profil-saya.update') }}" enctype="multipart/form-data">
         @csrf @method('PUT')
         <div style="margin-bottom:14px">
@@ -43,12 +43,12 @@
           <label style="font-size:12px;font-weight:600;display:block;margin-bottom:6px">No. Telepon</label>
           <input type="text" name="no_telepon" value="{{ old('no_telepon', $guru->no_telepon) }}" placeholder="08xxxxxxxxxx" style="width:100%;border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-family:inherit;font-size:13px">
         </div>
-        <button type="submit" style="background:var(--primary-deep);color:#fff;border:none;border-radius:8px;padding:10px 20px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px"><iconify-icon icon="lucide:save"></iconify-icon> Simpan Perubahan</button>
+        <button type="submit" style="background:var(--primary-deep);color:#fff;border:none;border-radius:8px;padding:10px 20px;font-size:13px;font-weight:700;cursor:pointer">💾 Simpan Perubahan</button>
       </form>
     </div>
 
     <div class="card">
-      <div class="card-header"><h3 style="display:flex;align-items:center;gap:8px"><iconify-icon icon="lucide:lock" style="color:var(--primary)"></iconify-icon> Ganti Password</h3></div>
+      <div class="card-header"><h3>🔒 Ganti Password</h3></div>
       <form method="POST" action="{{ route('portal.cms.profil-saya.password') }}">
         @csrf
         <div style="margin-bottom:12px">
@@ -64,7 +64,7 @@
           <label style="font-size:12px;font-weight:600;display:block;margin-bottom:6px">Konfirmasi Password Baru</label>
           <input type="password" name="password_baru_confirmation" required style="width:100%;border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-size:13px">
         </div>
-        <button type="submit" style="background:var(--primary-deep);color:#fff;border:none;border-radius:8px;padding:10px 20px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px"><iconify-icon icon="lucide:lock"></iconify-icon> Update Password</button>
+        <button type="submit" style="background:var(--primary-deep);color:#fff;border:none;border-radius:8px;padding:10px 20px;font-size:13px;font-weight:700;cursor:pointer">🔒 Update Password</button>
       </form>
     </div>
   </div>

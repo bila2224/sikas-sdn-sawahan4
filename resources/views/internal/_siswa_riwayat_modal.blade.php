@@ -6,7 +6,7 @@
     {{-- Header --}}
     <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 20px;border-bottom:1px solid var(--border);background:#f8fbff">
       <div style="display:flex;align-items:center;gap:12px;min-width:0">
-        <div style="width:42px;height:42px;border-radius:10px;background:var(--primary-light);display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--primary);flex-shrink:0"><iconify-icon icon="lucide:history"></iconify-icon></div>
+        <div style="width:42px;height:42px;border-radius:10px;background:var(--primary-light);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">📜</div>
         <div style="min-width:0">
           <div id="rkNama" style="font-weight:800;font-size:15px;color:var(--text-main);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">-</div>
           <div id="rkSub" style="font-size:11px;color:var(--text-muted);margin-top:2px">-</div>
@@ -18,7 +18,7 @@
       </div>
       <button type="button" onclick="tutupModalRiwayatKelas()" aria-label="Tutup"
               style="background:#fff;border:1px solid var(--border);border-radius:8px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-muted);font-size:16px;flex-shrink:0">
-        <iconify-icon icon="lucide:x"></iconify-icon>
+        ✕
       </button>
     </div>
 
@@ -32,7 +32,7 @@
       @if($showDetailLink ?? true)
         <a id="rkDetailLink" href="#"
            style="font-size:12px;font-weight:700;color:var(--primary);text-decoration:none;display:inline-flex;align-items:center;gap:4px">
-          <iconify-icon icon="lucide:eye"></iconify-icon> Lihat Profil Lengkap
+          👁️ Lihat Profil Lengkap
         </a>
       @else
         <span></span>

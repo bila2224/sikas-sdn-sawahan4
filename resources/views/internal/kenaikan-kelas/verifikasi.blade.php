@@ -20,7 +20,7 @@
 </div>
 
 <div style="background:#e0f2fe;color:#0369a1;padding:12px 16px;border-radius:8px;font-size:12px;margin-bottom:16px;display:flex;align-items:center;gap:8px;border:1px solid #bae6fd">
-  <span class="material-symbols-outlined text-sky-700 text-lg">info</span>
+  <iconify-icon icon="lucide:info" class="text-sky-700 text-lg"></iconify-icon>
   <span>Siswa kelas 6 yang <strong>naik</strong> akan otomatis dinyatakan <strong>lulus</strong> dan tercatat sebagai data alumni yang tampil di halaman publik.</span>
 </div>
 
@@ -82,7 +82,7 @@
   <div style="display:flex;align-items:center;gap:12px;margin-top:20px;padding-bottom:30px">
     <a href="{{ route('portal.kenaikan-kelas.start') }}" 
        style="background:#f1f5f9;color:var(--text-main);border-radius:8px;padding:10px 20px;font-size:13px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px;border:1px solid #e2e8f0">
-      <span class="material-symbols-outlined text-base">arrow_back</span>
+      <iconify-icon icon="lucide:arrow-left" class="text-base"></iconify-icon>
       Kembali ke Pemilihan Tahun
     </a>
 
@@ -90,7 +90,7 @@
       <button type="submit" 
               style="background:var(--primary);color:#fff;border:none;border-radius:8px;padding:10px 24px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px">
         Lanjut: Lihat Ringkasan
-        <span class="material-symbols-outlined text-base">arrow_forward</span>
+        <iconify-icon icon="lucide:arrow-right" class="text-base"></iconify-icon>
       </button>
     @endif
   </div>

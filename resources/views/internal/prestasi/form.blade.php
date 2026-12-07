@@ -6,7 +6,7 @@
 <div class="page-header">
   <div class="ph-row">
     <div>
-      <h1 style="display:flex;align-items:center;gap:8px"><iconify-icon icon="{{ isset($prestasi) ? 'lucide:pencil' : 'lucide:plus-circle' }}" style="color:var(--primary)"></iconify-icon> {{ isset($prestasi) ? 'Edit Prestasi' : 'Tambah Prestasi' }}</h1>
+      <h1>{{ isset($prestasi) ? '✏️ Edit Prestasi' : '+ Tambah Prestasi' }}</h1>
       <p>Isi formulir data prestasi siswa</p>
     </div>
     <a href="{{ route('portal.prestasi.index') }}" class="ph-tag" style="text-decoration:none">← Kembali</a>
@@ -111,7 +111,7 @@
         {{-- Slot 1: Foto Murid + Bawa Piala --}}
         <div>
           <label for="inputFotoPiala" style="display:block;border:2px dashed var(--border);border-radius:10px;padding:24px 16px;text-align:center;cursor:pointer;height:100%">
-            <div style="font-size:26px;margin-bottom:6px;color:#f59e0b;display:flex;justify-content:center"><iconify-icon icon="lucide:trophy"></iconify-icon></div>
+            <div style="font-size:26px;margin-bottom:6px">🏆</div>
             <div style="font-size:13px;font-weight:600">Foto Murid + Bawa Piala</div>
             <div id="labelFotoPiala" style="font-size:11px;color:var(--text-muted);margin-top:4px">Klik untuk upload foto</div>
             <img id="previewFotoPiala" src="" alt="" style="display:none;width:88px;height:88px;border-radius:8px;object-fit:cover;margin:10px auto 0">
@@ -131,7 +131,7 @@
         {{-- Slot 2: Foto Sertifikat --}}
         <div>
           <label for="inputFotoSertifikat" style="display:block;border:2px dashed var(--border);border-radius:10px;padding:24px 16px;text-align:center;cursor:pointer;height:100%">
-            <div style="font-size:26px;margin-bottom:6px;color:var(--primary);display:flex;justify-content:center"><iconify-icon icon="lucide:scroll-text"></iconify-icon></div>
+            <div style="font-size:26px;margin-bottom:6px">📜</div>
             <div style="font-size:13px;font-weight:600">Foto Sertifikat</div>
             <div id="labelFotoSertifikat" style="font-size:11px;color:var(--text-muted);margin-top:4px">Klik untuk upload foto sertifikat</div>
             <img id="previewFotoSertifikat" src="" alt="" style="display:none;width:88px;height:88px;border-radius:8px;object-fit:cover;margin:10px auto 0">
@@ -152,7 +152,7 @@
 
     <div style="display:flex;gap:10px">
       <a href="{{ route('portal.prestasi.index') }}" style="background:#eee;color:var(--text-main);border-radius:8px;padding:10px 24px;font-size:13px;font-weight:700;text-decoration:none">Batal</a>
-      <button type="submit" style="background:var(--primary);color:#fff;border:none;border-radius:8px;padding:10px 24px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px"><iconify-icon icon="lucide:save"></iconify-icon> Simpan Prestasi</button>
+      <button type="submit" style="background:var(--primary);color:#fff;border:none;border-radius:8px;padding:10px 24px;font-size:13px;font-weight:700;cursor:pointer">💾 Simpan Prestasi</button>
     </div>
   </form>
 </div>

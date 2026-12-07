@@ -23,7 +23,7 @@
 
     <div style="margin-bottom:16px">
       <label style="font-size:12px;font-weight:600;display:block;margin-bottom:6px">Badge Kecil (di atas judul)</label>
-      <input type="text" name="hero_badge" value="{{ old('hero_badge', $hero_badge ?: 'SDN Sawahan 4 — Akreditasi A · NPSN 20553954') }}"
+      <input type="text" name="hero_badge" value="{{ old('hero_badge', $hero_badge ?: '🏫 SDN Sawahan 4 — Akreditasi A · NPSN 20553954') }}"
              style="width:100%;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-family:inherit;font-size:13px">
       @error('hero_badge') <small style="color:var(--danger)">{{ $message }}</small> @enderror
     </div>

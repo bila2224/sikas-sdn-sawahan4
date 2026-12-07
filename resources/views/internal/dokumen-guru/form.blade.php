@@ -45,7 +45,7 @@
       @error('file') <small style="color:var(--danger)">{{ $message }}</small> @enderror
     </div>
 
-    <button type="submit" style="background:var(--primary);color:#fff;border:none;border-radius:8px;padding:10px 24px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px"><iconify-icon icon="lucide:upload"></iconify-icon> Unggah Dokumen</button>
+    <button type="submit" style="background:var(--primary);color:#fff;border:none;border-radius:8px;padding:10px 24px;font-size:13px;font-weight:700;cursor:pointer">⬆️ Unggah Dokumen</button>
     <a href="{{ route('portal.dokumen-guru.index') }}" style="margin-left:8px;color:var(--text-muted);font-size:13px;text-decoration:none">Batal</a>
   </form>
 </div>

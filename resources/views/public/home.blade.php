@@ -85,7 +85,7 @@
               <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-star-gold opacity-75"></span>
               <span class="relative inline-flex rounded-full h-2 w-2 bg-accent-star-gold"></span>
             </span>
-            <span class="inline-flex items-center gap-1.5"><iconify-icon icon="lucide:sparkles" class="text-accent-star-gold text-sm"></iconify-icon>{{ ltrim(preg_replace('/[\x{1F300}-\x{1FAFF}\x{2600}-\x{27BF}]/u', '', $heroBadge ?? 'SDN Sawahan IV/343 Surabaya — Akreditasi A · NPSN 20553954')) }}</span>
+            <span>✨ {{ $heroBadge ?? 'SDN Sawahan IV/343 Surabaya — Akreditasi A · NPSN 20553954' }}</span>
           </div>
 
           <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15] drop-shadow-[0_2px_8px_rgba(0,0,0,0.7)]">
@@ -110,15 +110,15 @@
           <!-- Micro Highlights -->
           <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs text-white/90 font-medium">
             <div class="flex items-center gap-1.5">
-              <span class="w-5 h-5 rounded-full bg-tertiary flex items-center justify-center text-white text-[11px]"><iconify-icon icon="lucide:check"></iconify-icon></span>
+              <span class="w-5 h-5 rounded-full bg-tertiary flex items-center justify-center text-white text-[10px] font-bold">✓</span>
               <span><strong>{{ number_format($totalSiswa) }}</strong> Peserta Didik Aktif</span>
             </div>
             <div class="flex items-center gap-1.5">
-              <span class="w-5 h-5 rounded-full bg-tertiary flex items-center justify-center text-white text-[11px]"><iconify-icon icon="lucide:check"></iconify-icon></span>
+              <span class="w-5 h-5 rounded-full bg-tertiary flex items-center justify-center text-white text-[10px] font-bold">✓</span>
               <span><strong>{{ $totalGuru }}</strong> Pendidik &amp; Tenaga Kependidikan</span>
             </div>
             <div class="flex items-center gap-1.5">
-              <span class="w-5 h-5 rounded-full bg-tertiary flex items-center justify-center text-white text-[11px]"><iconify-icon icon="lucide:check"></iconify-icon></span>
+              <span class="w-5 h-5 rounded-full bg-tertiary flex items-center justify-center text-white text-[10px] font-bold">✓</span>
               <span>Sekolah Adiwiyata Mandiri</span>
             </div>
           </div>
@@ -164,16 +164,16 @@
 
               <!-- Nilai Sekolah -->
               <div class="grid grid-cols-3 gap-2 text-center text-[10px] font-bold">
-                <div class="p-2 rounded-xl bg-surface-ice-soft border border-border-ice-subtle flex flex-col items-center gap-0.5">
-                  <iconify-icon icon="lucide:sprout" class="text-base text-primary"></iconify-icon>
+                <div class="p-2 rounded-xl bg-surface-ice-soft border border-border-ice-subtle">
+                  <span class="text-base block">🌱</span>
                   <span class="text-on-surface">Berbudi</span>
                 </div>
-                <div class="p-2 rounded-xl bg-adiwiyata-light border border-green-200 flex flex-col items-center gap-0.5">
-                  <iconify-icon icon="lucide:leaf" class="text-base text-tertiary"></iconify-icon>
+                <div class="p-2 rounded-xl bg-adiwiyata-light border border-green-200">
+                  <span class="text-base block">🌿</span>
                   <span class="text-tertiary">Berbudaya</span>
                 </div>
-                <div class="p-2 rounded-xl bg-amber-50 border border-amber-200 flex flex-col items-center gap-0.5">
-                  <iconify-icon icon="lucide:trophy" class="text-base text-amber-600"></iconify-icon>
+                <div class="p-2 rounded-xl bg-amber-50 border border-amber-200">
+                  <span class="text-base block">🏆</span>
                   <span class="text-amber-700">Berprestasi</span>
                 </div>
               </div>
@@ -431,17 +431,17 @@
       <!-- Tiga Pilar Karakter -->
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div class="p-4 rounded-2xl bg-white border border-border-ice-subtle shadow-xs flex flex-col items-center text-center">
-          <iconify-icon icon="lucide:sprout" class="text-3xl mb-1 text-primary"></iconify-icon>
+          <span class="text-3xl mb-1">🌱</span>
           <h4 class="font-bold text-xs text-on-surface">Berbudi</h4>
           <p class="text-[11px] text-slate-500 mt-1">Santun, religius, berakhlak mulia &amp; ramah anak.</p>
         </div>
         <div class="p-4 rounded-2xl bg-white border border-border-ice-subtle shadow-xs flex flex-col items-center text-center">
-          <iconify-icon icon="lucide:leaf" class="text-3xl mb-1 text-tertiary"></iconify-icon>
+          <span class="text-3xl mb-1">🌿</span>
           <h4 class="font-bold text-xs text-tertiary">Berbudaya</h4>
           <p class="text-[11px] text-slate-500 mt-1">Adiwiyata, pilah sampah, hijau &amp; asri.</p>
         </div>
         <div class="p-4 rounded-2xl bg-white border border-border-ice-subtle shadow-xs flex flex-col items-center text-center">
-          <iconify-icon icon="lucide:trophy" class="text-3xl mb-1 text-amber-500"></iconify-icon>
+          <span class="text-3xl mb-1">🏆</span>
           <h4 class="font-bold text-xs text-primary">Berprestasi</h4>
           <p class="text-[11px] text-slate-500 mt-1">Juara akademik, seni, pramuka, dan olahraga.</p>
         </div>
@@ -486,7 +486,7 @@
         </div>
         <div class="pt-6 border-t border-white/20 mt-6 flex items-center justify-between text-xs text-white/90">
           <span>Profil Pelajar Pancasila</span>
-          <span class="font-bold text-accent-star-gold inline-flex items-center gap-1">Berbudaya Lingkungan <iconify-icon icon="lucide:check-circle-2" class="text-sm"></iconify-icon></span>
+          <span class="font-bold text-accent-star-gold">Berbudaya Lingkungan ✓</span>
         </div>
       </div>
 
@@ -681,9 +681,8 @@
                     <p class="text-[11px] text-slate-500 font-mono mt-0.5 truncate">
                       NIS: {{ $siswa->nis ?? '-' }} • NISN: {{ $siswa->nisn ?? '-' }}
                     </p>
-                    <p class="text-[10px] text-slate-500 mt-0.5 inline-flex items-center gap-1">
-                      <iconify-icon icon="{{ optional($siswa)->jenis_kelamin == 'L' ? 'lucide:user' : 'lucide:user-round' }}" class="{{ optional($siswa)->jenis_kelamin == 'L' ? 'text-sky-600' : 'text-pink-600' }}"></iconify-icon>
-                      <span>{{ optional($siswa)->jenis_kelamin == 'L' ? 'Laki-laki' : 'Perempuan' }}</span>
+                    <p class="text-[10px] text-slate-500 mt-0.5">
+                      {{ optional($siswa)->jenis_kelamin == 'L' ? '👦 Laki-laki' : '👧 Perempuan' }}
                     </p>
                   </div>
                 </div>
