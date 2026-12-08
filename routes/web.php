@@ -81,7 +81,6 @@ Route::middleware('auth')->prefix('portal')->name('portal.')->group(function () 
         Route::get('/guru', [PortalGuruController::class, 'beranda'])->name('guru.index');
         Route::get('/guru/dokumen', [PortalGuruController::class, 'dokumen'])->name('guru.dokumen');
         Route::get('/guru/kehadiran', [PortalGuruController::class, 'kehadiran'])->name('guru.kehadiran');
-        Route::get('/guru/laporan-izin', [PortalGuruController::class, 'laporanIzin'])->name('guru.laporan-izin');
     });
 
     Route::middleware('role:Admin, Guru Biasa, Kepala Sekolah')->group(function (){
@@ -130,7 +129,7 @@ Route::middleware('auth')->prefix('portal')->name('portal.')->group(function () 
     | PRESENSI GURU + VALIDASI GPS
     |----------------------------------------------------------------
     */
-    Route::middleware('role:Admin,Guru Biasa,Kepala Sekolah, security')->prefix('presensi-guru')->name('presensi-guru.')->group(function () {
+    Route::middleware('role:Admin,Guru Biasa,Kepala Sekolah, Security')->prefix('presensi-guru')->name('presensi-guru.')->group(function () {
         Route::get('/', [PresensiGuruController::class, 'index'])->name('index');
         Route::post('/absen', [PresensiGuruController::class, 'absen'])->name('absen');
         Route::post('/manual', [PresensiGuruController::class, 'manualStore'])->name('manual');
@@ -147,7 +146,7 @@ Route::middleware('auth')->prefix('portal')->name('portal.')->group(function () 
     | PENGAJUAN IZIN GURU (disetujui Admin atau Kepala Sekolah)
     |----------------------------------------------------------------
     */
-    Route::middleware('role:Admin,Guru Biasa,Kepala Sekolah, security')->prefix('izin-guru')->name('izin-guru.')->group(function () {
+    Route::middleware('role:Admin,Guru Biasa,Kepala Sekolah, Security')->prefix('izin-guru')->name('izin-guru.')->group(function () {
         Route::get('/', [IzinGuruController::class, 'index'])->name('index');
         Route::get('/ajukan', [IzinGuruController::class, 'create'])->name('create');
         Route::post('/', [IzinGuruController::class, 'store'])->name('store');

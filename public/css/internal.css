@@ -553,7 +553,9 @@
     ============================== */
     .progress-list { display: flex; flex-direction: column; gap: 14px; }
 
-    .pr-item {}
+    .pr-item {
+      margin-bottom: 10px;
+    }
 
     .pr-label {
       display: flex;

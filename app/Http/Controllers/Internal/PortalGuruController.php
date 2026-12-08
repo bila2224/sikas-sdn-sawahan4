@@ -14,13 +14,6 @@ use App\Models\TahunAjaran;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 
-/**
- * Controller "wadah" untuk Portal Guru bergaya tab (Beranda, Dokumen, Modul Ajar,
- * Kehadiran, Laporan & Izin, Profil) — semua dalam 1 halaman, bukan menu sidebar
- * terpisah. Aksi simpan/upload/absen tetap diproses controller aslinya
- * (DokumenGuruController, PresensiGuruController, IzinGuruController, ModulAjarController)
- * supaya tidak ada logic bisnis yang didobel.
- */
 class PortalGuruController extends Controller
 {
     private const JENIS_DOKUMEN_WAJIB = ['SKP', 'P3K', 'Kontrak Tahunan'];
@@ -30,9 +23,6 @@ class PortalGuruController extends Controller
         return auth()->user()->guru;
     }
 
-    /**
-     * TAB "Beranda" — ringkasan pribadi guru yang login.
-     */
     public function beranda()
     {
         $guru = $this->guruAktif();
@@ -96,9 +86,6 @@ class PortalGuruController extends Controller
         ]);
     }
 
-    /**
-     * TAB "Dokumen" — daftar & upload dokumen pribadi guru (form submit ke DokumenGuruController::store).
-     */
     public function dokumen(Request $request)
     {
         $guru = $this->guruAktif();
@@ -116,9 +103,6 @@ class PortalGuruController extends Controller
         ]);
     }
 
-    /**
-     * TAB "Modul Ajar" — daftar & upload modul ajar (form submit ke ModulAjarController::store).
-     */
     public function modulAjar(Request $request)
     {
         $guru = $this->guruAktif();
@@ -136,9 +120,6 @@ class PortalGuruController extends Controller
         ]);
     }
 
-    /**
-     * TAB "Kehadiran"
-     */
     public function kehadiran(Request $request)
     {
         $user = auth()->user();
@@ -218,63 +199,11 @@ class PortalGuruController extends Controller
         ]);
     }
 
-    /**
-     * TAB "Laporan & Izin"
-     */
     public function laporanIzin(Request $request)
     {
-        /** $user = auth()->user();
-        $bisaApprove = in_array($user->role->nama_role, ['Admin', 'Kepala Sekolah']);
-        $tanggal = $request->filled('tanggal') ? Carbon::parse($request->tanggal) : now();
-
-        if ($bisaApprove) {
-            $daftarGuru = Guru::where('aktif', true)->orderBy('nama_lengkap')->get();
-            $kehadiranHariIni = KehadiranGuru::where('tanggal', $tanggal->toDateString())->get()->keyBy('guru_id');
-
-            $tahunSekarang = now()->year;
-            $bulan = max(1, min(12, $request->integer('bulan') ?: now()->month));
-            $tahun = max(2000, min($tahunSekarang, $request->integer('tahun') ?: $tahunSekarang));
-            $kehadiranBulan = KehadiranGuru::whereYear('tanggal', $tahun)->whereMonth('tanggal', $bulan)->get()->groupBy('guru_id');
-
-            $rekapGuru = $daftarGuru->map(function ($g) use ($kehadiranBulan) {
-                $data = $kehadiranBulan->get($g->id, collect());
-                $totalHari = $data->count();
-                return (object) [
-                    'guru' => $g, 'hadir' => $data->where('status', 'Hadir')->count(),
-                    'izin' => $data->where('status', 'Izin')->count(), 'alpa' => $data->where('status', 'Alpa')->count(),
-                    'persen' => $totalHari > 0 ? round($data->where('status', 'Hadir')->count() / $totalHari * 100) : 0,
-                ];
-            });
-
-            $izinPending = IzinGuru::with('guru')->where('status_approval', 'menunggu')->latest()->get();
-
-            return view('internal.portal-guru.laporan-izin', [
-                'bisaApprove'      => true,
-                'tanggal'          => $tanggal,
-                'daftarGuru'       => $daftarGuru,
-                'kehadiranHariIni' => $kehadiranHariIni,
-                'rekapGuru'        => $rekapGuru,
-                'izinPending'      => $izinPending,
-                'bulan'            => $bulan,
-                'tahun'            => $tahun,
-            ]);
-        }
-
-        $guru = $this->guruAktif();
-        abort_unless($guru, 404, 'Data kepegawaian Anda tidak ditemukan.');
-
-        return view('internal.portal-guru.laporan-izin', [
-            'bisaApprove' => false,
-            'izinSaya'    => IzinGuru::where('guru_id', $guru->id)->latest()->get(),
-        ]);
-        */
-
         return redirect()->route('portal.guru.kehadiran');
     }
 
-    /**
-     * TAB "Profil" — profil diri + ganti password sendiri.
-     */
     public function updatePassword(Request $request)
     {
         $request->validate([

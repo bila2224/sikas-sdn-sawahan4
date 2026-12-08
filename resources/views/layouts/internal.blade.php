@@ -344,30 +344,7 @@
           </div>
         </div>
         @endif
-
-        <!-- PROFIL SAYA (Semua Pengguna) -->
-        <a href="{{ route('portal.cms.profil-saya.edit') }}" 
-           class="flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all font-semibold text-sm {{ request()->routeIs('portal.cms.profil-saya.*') ? 'bg-[#0288d1] text-white shadow-[0_4px_12px_rgba(2,136,209,0.3)]' : 'text-on-surface-variant hover:bg-surface-container-high/60 hover:text-primary' }}">
-          <span class="material-symbols-outlined text-xl {{ request()->routeIs('portal.cms.profil-saya.*') ? 'text-white' : 'text-sky-600' }}">account_circle</span>
-          <span>Profil Saya</span>
-        </a>
-
       </nav>
-
-      <!-- Sidebar Bottom Logout -->
-      <div class="p-4 border-t border-[#b9ddf5]/60 bg-surface-container-lowest/80 shrink-0">
-        <!-- Logout Action -->
-        <form method="POST" action="{{ route('logout') }}" onsubmit="return confirm('Apakah Anda yakin ingin keluar dari Portal SIKAS?')">
-          @csrf
-          <button type="submit" 
-                  class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-red-600 hover:bg-red-50 hover:text-red-700 transition-colors text-xs font-bold border border-red-200/60 cursor-pointer">
-            <span class="material-symbols-outlined text-base">logout</span>
-            <span>Keluar dari SIKAS</span>
-          </button>
-        </form>
-
-      </div>
-
     </div>
   </aside>
 
@@ -431,19 +408,42 @@
 
         <div class="h-8 w-px bg-outline-variant/40 hidden sm:block"></div>
 
-        <!-- User Profile Capsule -->
-        <div class="flex items-center gap-2 sm:gap-3 pl-1">
-          <div class="hidden sm:flex flex-col text-right">
-            <span class="font-bold text-xs sm:text-sm text-on-surface truncate max-w-[140px]">
-              {{ auth()->user()->nama }}
-            </span>
-            <span class="text-[11px] text-tertiary font-semibold flex items-center gap-1 justify-end">
-              <span class="w-1.5 h-1.5 rounded-full bg-adiwiyata-leaf"></span>
-              {{ auth()->user()->role->nama_role }}
-            </span>
-          </div>
-          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#0288d1] text-white flex items-center justify-center shadow-xs font-bold text-sm uppercase ring-2 ring-sky-200">
-            {{ strtoupper(substr(auth()->user()->nama, 0, 2)) }}
+        <!-- User Profile Dropdown -->
+        <div class="relative" id="userMenuWrap">
+          <button type="button" onclick="toggleUserMenu(event)"
+                  class="flex items-center gap-2 sm:gap-3 pl-1 pr-2 py-1 rounded-2xl hover:bg-white/70 transition-colors cursor-pointer">
+            <div class="hidden sm:flex flex-col text-right">
+              <span class="font-bold text-xs sm:text-sm text-on-surface truncate max-w-[140px]">{{ auth()->user()->nama }}</span>
+              <span class="text-[11px] text-tertiary font-semibold flex items-center gap-1 justify-end">
+                <span class="w-1.5 h-1.5 rounded-full bg-adiwiyata-leaf"></span>
+                {{ auth()->user()->role->nama_role }}
+              </span>
+            </div>
+            <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#0288d1] text-white flex items-center justify-center shadow-xs font-bold text-sm uppercase ring-2 ring-sky-200">
+              {{ strtoupper(substr(auth()->user()->nama, 0, 2)) }}
+            </div>
+            <span id="userMenuArrow" class="material-symbols-outlined text-base text-slate-500 transition-transform">expand_more</span>
+          </button>
+
+          <div id="userMenu"
+               class="hidden absolute right-0 mt-2 w-60 bg-white border border-[#b9ddf5] rounded-2xl shadow-xl overflow-hidden z-50">
+            <div class="px-4 py-3 bg-[#eef4ff] border-b border-[#b9ddf5]/60">
+              <div class="font-bold text-sm text-on-surface truncate">{{ auth()->user()->nama }}</div>
+              <div class="text-[11px] text-tertiary font-semibold">{{ auth()->user()->role->nama_role }}</div>
+            </div>
+            <a href="{{ route('portal.cms.profil-saya.edit') }}"
+               class="flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-on-surface-variant hover:bg-sky-50 hover:text-primary transition-colors">
+              <span class="material-symbols-outlined text-xl text-sky-600">account_circle</span>
+              <span>Profil Saya</span>
+            </a>
+            <form method="POST" action="{{ route('logout') }}" onsubmit="return confirm('Apakah Anda yakin ingin keluar dari Portal SIKAS?')">
+              @csrf
+              <button type="submit"
+                      class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-red-600 hover:bg-red-50 transition-colors border-t border-slate-100 cursor-pointer">
+                <span class="material-symbols-outlined text-xl">logout</span>
+                <span>Keluar</span>
+              </button>
+            </form>
           </div>
         </div>
 
@@ -496,6 +496,18 @@
         if (icon) icon.classList.remove('rotate-90');
       }
     }
+
+    function toggleUserMenu(e) {
+      e.stopPropagation();
+      document.getElementById('userMenu').classList.toggle('hidden');
+      document.getElementById('userMenuArrow').classList.toggle('rotate-180');
+    }
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('#userMenuWrap')) {
+        document.getElementById('userMenu').classList.add('hidden');
+        document.getElementById('userMenuArrow').classList.remove('rotate-180');
+      }
+    });
   </script>
 
   @stack('scripts')

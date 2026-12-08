@@ -3,12 +3,12 @@
     $isSecurity = auth()->user()->hasRole('Security');
 
     $tabs = [
-      ['route' => 'portal.guru.index', 'icon' => 'lucide:home', 'label' => 'Beranda Guru'],
-      ['route' => 'portal.guru.dokumen', 'icon' => 'lucide:file-text', 'label' => 'Dokumen Kepegawaian'],
+      ['route' => 'portal.guru.index', 'icon' => 'home', 'label' => 'Beranda Guru'],
+      ['route' => 'portal.guru.dokumen', 'icon' => 'description', 'label' => 'Dokumen Kepegawaian'],
       ...($isSecurity ? [] : [
-      ['route' => 'portal.guru.modul-ajar', 'icon' => 'lucide:book-open', 'label' => 'Modul Ajar'],
+        ['route' => 'portal.guru.modul-ajar', 'icon' => 'menu_book', 'label' => 'Modul Ajar'],
       ]),
-      ['route' => 'portal.guru.kehadiran', 'icon' => 'lucide:calendar-check', 'label' => 'Kehadiran & Laporan Izin'],
+      ['route' => 'portal.guru.kehadiran', 'icon' => 'event_available', 'label' => 'Kehadiran & Laporan Izin'],
     ];
   @endphp
   @foreach($tabs as $tab)

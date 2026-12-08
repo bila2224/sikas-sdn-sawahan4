@@ -82,10 +82,6 @@
                     <span class="material-symbols-outlined text-sm">arrow_back</span>
                     <span>Kembali ke Beranda Sekolah</span>
                 </a>
-                <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 border border-border-ice-subtle text-on-surface-variant font-mono text-xs shadow-sm backdrop-blur-sm">
-                    <span class="w-2 h-2 rounded-full bg-[#0288d1] animate-pulse"></span>
-                    <span class="font-semibold text-primary">SIKAS v2.4 Online</span>
-                </div>
             </div>
 
             <!-- Login Card -->
@@ -109,10 +105,6 @@
                         Sistem Informasi Akademik & Administrasi SDN Sawahan IV/343 Surabaya
                     </p>
                     <div class="mt-3 flex flex-wrap items-center justify-center gap-2">
-                        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low text-primary font-bold text-xs border border-border-ice-subtle">
-                            <span class="material-symbols-outlined text-xs">shield_person</span>
-                            <span>Khusus Guru, Tenaga Pendidik & Staf TU</span>
-                        </div>
                         <div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-adiwiyata-light text-tertiary font-bold text-xs border border-green-200 shadow-xs" title="Sekolah Berbudaya Lingkungan">
                             <span class="material-symbols-outlined text-adiwiyata-leaf text-xs" style="font-variation-settings: 'FILL' 1;">eco</span>
                             <span>Sekolah Adiwiyata Mandiri</span>
@@ -193,10 +185,6 @@
                                    value="1"/>
                             <span class="text-xs text-on-surface-variant font-medium">Ingat Saya di Perangkat Ini</span>
                         </label>
-                        <span class="text-tertiary font-bold text-xs flex items-center gap-1">
-                            <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">lock_open</span>
-                            <span>SSL 256-bit</span>
-                        </span>
                     </div>
 
                     <!-- Submit Button -->
@@ -207,65 +195,6 @@
                         <span class="material-symbols-outlined text-base transition-transform group-hover:translate-x-1">arrow_forward</span>
                     </button>
                 </form>
-
-                <!-- Security Advisory Banner -->
-                <div class="mt-5 pt-3 flex items-start gap-2.5 bg-red-50/80 border border-red-100 text-red-900 p-3 rounded-xl">
-                    <span class="material-symbols-outlined text-red-600 text-lg mt-0.5 shrink-0">warning</span>
-                    <div class="text-xs leading-relaxed">
-                        <span class="font-bold">Peringatan Keamanan:</span> 5x percobaan gagal akan membekukan akses akun selama 15 menit secara otomatis. Hubungi admin sekolah jika memerlukan reset kredensial.
-                    </div>
-                </div>
-            </div>
-
-            <!-- Quick Demo Credentials Box -->
-            <div class="w-full bg-surface-container/70 shadow-sm rounded-2xl p-5 mt-4 border border-border-ice-subtle/50 backdrop-blur-sm">
-                <div class="flex items-center justify-between mb-3 pb-2 border-b border-border-ice-subtle/40">
-                    <div class="flex items-center gap-2">
-                        <span class="material-symbols-outlined text-primary text-lg">key</span>
-                        <span class="font-bold text-xs text-on-surface uppercase tracking-wider">Akses Cepat Pengujian (Demo Akun)</span>
-                    </div>
-                    <span class="text-[10px] uppercase bg-primary-fixed text-on-primary-fixed px-2.5 py-0.5 rounded-full font-bold">Lingkungan Uji Coba</span>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
-                    <button class="flex flex-col text-left p-3 rounded-xl bg-white hover:bg-surface-ice-soft transition-all shadow-xs cursor-pointer border border-border-ice-subtle/50 hover:border-primary group" 
-                            onclick="fillDemo('198001012020121001', 'Admin@123')" 
-                            type="button">
-                        <div class="flex items-center justify-between w-full mb-1">
-                            <span class="font-bold text-xs text-primary group-hover:underline">Bendahara & TU</span>
-                            <span class="material-symbols-outlined text-sm text-primary/70">account_balance_wallet</span>
-                        </div>
-                        <span class="font-mono text-xs text-on-surface truncate w-full font-semibold">198001012020121001</span>
-                        <span class="font-mono text-[11px] text-on-surface-variant">Pass: Admin@123</span>
-                    </button>
-                    
-                    <button class="flex flex-col text-left p-3 rounded-xl bg-white hover:bg-surface-ice-soft transition-all shadow-xs cursor-pointer border border-border-ice-subtle/50 hover:border-green-500 group" 
-                            onclick="fillDemo('199203152019032001', 'Guru@123')" 
-                            type="button">
-                        <div class="flex items-center justify-between w-full mb-1">
-                            <span class="font-bold text-xs text-tertiary group-hover:underline">Wali Kelas</span>
-                            <span class="material-symbols-outlined text-sm text-tertiary/70">school</span>
-                        </div>
-                        <span class="font-mono text-xs text-on-surface truncate w-full font-semibold">199203152019032001</span>
-                        <span class="font-mono text-[11px] text-on-surface-variant">Pass: Guru@123</span>
-                    </button>
-                    
-                    <button class="flex flex-col text-left p-3 rounded-xl bg-white hover:bg-surface-ice-soft transition-all shadow-xs cursor-pointer border border-border-ice-subtle/50 hover:border-sky-600 group" 
-                            onclick="fillDemo('197005101995122001', 'Kepsek@123')" 
-                            type="button">
-                        <div class="flex items-center justify-between w-full mb-1">
-                            <span class="font-bold text-xs text-secondary group-hover:underline">Kepala Sekolah</span>
-                            <span class="material-symbols-outlined text-sm text-secondary/70">supervisor_account</span>
-                        </div>
-                        <span class="font-mono text-xs text-on-surface truncate w-full font-semibold">197005101995122001</span>
-                        <span class="font-mono text-[11px] text-on-surface-variant">Pass: Kepsek@123</span>
-                    </button>
-                </div>
-                <div class="mt-3 pt-2 text-center flex items-center justify-center gap-1.5 text-on-surface-variant text-xs">
-                    <span class="material-symbols-outlined text-sm text-primary">verified_user</span>
-                    <span>Sistem diawasi dan terintegrasi dengan administrasi SDN Sawahan IV/343 Surabaya.</span>
-                </div>
-            </div>
-
             <!-- Footer Note -->
             <div class="w-full mt-4 text-center">
                 <p class="text-xs text-outline">
