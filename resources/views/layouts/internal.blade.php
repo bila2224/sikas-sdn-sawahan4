@@ -144,7 +144,7 @@
       </div>
 
       <!-- Navigation Links (Scrollable Container) -->
-      <nav class="flex-1 overflow-y-auto px-4 space-y-1.5 sidebar-scroll pb-4">
+      <nav class="flex-1 overflow-y-auto px-4 space-y-1.5 sidebar-scroll pb-6">
         
         <!-- Home / Dashboard Kas (Disembunyikan untuk Security) -->
         @if(!$isSecuritySidebar)
