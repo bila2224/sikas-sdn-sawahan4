@@ -22,50 +22,7 @@ class SiswaController extends Controller
             'riwayatKelas.pemroses',
         ]);
 
-        if ($request->filled('q')) {
-            $query->where(function ($q) use ($request) {
-                $q->where('nama_lengkap', 'like', '%' . $request->q . '%')
-                  ->orWhere('nis', 'like', '%' . $request->q . '%')
-                  ->orWhere('nisn', 'like', '%' . $request->q . '%');
-            });
-        }
-
-        if ($request->filled('kelas_id')) {
-            $query->where('kelas_id', $request->kelas_id);
-        }
-
-        if ($request->filled('status')) {
-            if ($request->status === 'tinggal_kelas') {
-                $query->whereHas('riwayatKelas', function ($r) {
-                    $r->where('status_naik', 'tinggal')
-                      ->whereHas('tahunAjaran', fn ($t) => $t->where('status', 'aktif'));
-                });
-            } elseif ($request->status === 'aktif') {
-                if (! $request->filled('mutasi')) {
-                    $query->whereIn('status', ['aktif', 'mutasi_masuk']);
-                }
-            } else {
-                $query->where('status', $request->status);
-            }
-        }
-
-        if ($request->filled('mutasi')) {
-            $query->where('status', $request->mutasi);
-        }
-
-        if ($request->filled('gamis')) {
-            if ($request->gamis === 'ya') {
-                $query->where('is_gamis', true);
-            } elseif ($request->gamis === 'tidak') {
-                $query->where(function ($sub) {
-                    $sub->where('is_gamis', false)->orWhereNull('is_gamis');
-                });
-            }
-        }
-
-        if ($request->filled('jk')) {
-            $query->where('jenis_kelamin', $request->jk);
-        }
+        [$sort, $dir] = $this->applyFiltersAndSorting($query, $request);
 
         // ID siswa yang sedang tinggal kelas di tahun ajaran aktif — dipakai untuk kasih badge tambahan di tabel
         $idSiswaTinggalKelas = RiwayatKelas::where('status_naik', 'tinggal')
@@ -91,18 +48,96 @@ class SiswaController extends Controller
         $totalKelas = $daftarKelas->count();
 
         return view('internal.siswa_index', [
-            'siswa'             => $query->orderBy('nama_lengkap')->paginate(15)->withQueryString(),
-            'daftarKelas'       => $daftarKelas,
-            'totalAktif'        => $totalSiswaAktif,
-            'siswaBaruTahunIni' => Siswa::whereIn('status', ['aktif', 'mutasi_masuk'])->whereYear('created_at', now()->year)->count(),
-            'totalKelas'        => $totalKelas,
-            'kelasRentang'      => $this->rentangKelas(),
-            'totalPunyaWa'      => $totalPunyaWa,
-            'totalBelumWa'      => max($totalSiswaAktif - $totalPunyaWa, 0),
-            'totalTinggalKelas' => $totalTinggalKelas,
-            'totalGamis'        => $totalGamis,
+            'siswa'               => $query->paginate(15)->withQueryString(),
+            'sort'                => $sort,
+            'dir'                 => $dir,
+            'daftarKelas'         => $daftarKelas,
+            'totalAktif'          => $totalSiswaAktif,
+            'siswaBaruTahunIni'   => Siswa::whereIn('status', ['aktif', 'mutasi_masuk'])->whereYear('created_at', now()->year)->count(),
+            'totalKelas'          => $totalKelas,
+            'kelasRentang'        => $this->rentangKelas(),
+            'totalPunyaWa'        => $totalPunyaWa,
+            'totalBelumWa'        => max($totalSiswaAktif - $totalPunyaWa, 0),
+            'totalTinggalKelas'   => $totalTinggalKelas,
+            'totalGamis'          => $totalGamis,
             'idSiswaTinggalKelas' => $idSiswaTinggalKelas,
         ]);
+    }
+
+    /**
+     * Terapkan filter pencarian dan pengurutan ASC/DESC (berdasarkan kelas atau nama) pada query siswa.
+     *
+     * @return array{0: string, 1: string} [sort, dir]
+     */
+    private function applyFiltersAndSorting($query, Request $request): array
+    {
+        if ($request->filled('q')) {
+            $query->where(function ($q) use ($request) {
+                $q->where('siswa.nama_lengkap', 'like', '%' . $request->q . '%')
+                  ->orWhere('siswa.nis', 'like', '%' . $request->q . '%')
+                  ->orWhere('siswa.nisn', 'like', '%' . $request->q . '%');
+            });
+        }
+
+        if ($request->filled('kelas_id')) {
+            $query->where('siswa.kelas_id', $request->kelas_id);
+        }
+
+        if ($request->filled('status')) {
+            if ($request->status === 'tinggal_kelas') {
+                $query->whereHas('riwayatKelas', function ($r) {
+                    $r->where('status_naik', 'tinggal')
+                      ->whereHas('tahunAjaran', fn ($t) => $t->where('status', 'aktif'));
+                });
+            } elseif ($request->status === 'aktif') {
+                if (! $request->filled('mutasi')) {
+                    $query->whereIn('siswa.status', ['aktif', 'mutasi_masuk']);
+                }
+            } else {
+                $query->where('siswa.status', $request->status);
+            }
+        }
+
+        if ($request->filled('mutasi')) {
+            $query->where('siswa.status', $request->mutasi);
+        }
+
+        if ($request->filled('gamis')) {
+            if ($request->gamis === 'ya') {
+                $query->where('siswa.is_gamis', true);
+            } elseif ($request->gamis === 'tidak') {
+                $query->where(function ($sub) {
+                    $sub->where('siswa.is_gamis', false)->orWhereNull('siswa.is_gamis');
+                });
+            }
+        }
+
+        if ($request->filled('jk')) {
+            $query->where('siswa.jenis_kelamin', $request->jk);
+        }
+
+        $sort = in_array($request->get('sort'), ['nama', 'kelas'], true)
+            ? $request->get('sort')
+            : 'kelas';
+        $dir = $request->get('dir') === 'desc' ? 'desc' : 'asc';
+
+        $query->leftJoin('kelas', 'siswa.kelas_id', '=', 'kelas.id')
+              ->select('siswa.*');
+
+        if ($sort === 'nama') {
+            $query->orderByRaw('LOWER(siswa.nama_lengkap) ' . $dir)
+                  ->orderByRaw('CASE WHEN kelas.tingkat IS NULL THEN 1 ELSE 0 END ASC')
+                  ->orderBy('kelas.tingkat', 'asc')
+                  ->orderBy('kelas.rombel', 'asc');
+        } else {
+            // Siswa tanpa kelas ditaruh di bawah agar urutan kelas tetap rapi baik ASC maupun DESC
+            $query->orderByRaw('CASE WHEN kelas.tingkat IS NULL THEN 1 ELSE 0 END ASC')
+                  ->orderBy('kelas.tingkat', $dir)
+                  ->orderBy('kelas.rombel', $dir)
+                  ->orderByRaw('LOWER(siswa.nama_lengkap) asc');
+        }
+
+        return [$sort, $dir];
     }
 
     /**
@@ -376,31 +411,9 @@ class SiswaController extends Controller
     public function export(Request $request)
     {
         $query = Siswa::with('kelas', 'waliMurid');
+        $this->applyFiltersAndSorting($query, $request);
 
-        if ($request->filled('q')) {
-            $query->where('nama_lengkap', 'like', '%' . $request->q . '%');
-        }
-        if ($request->filled('kelas_id')) {
-            $query->where('kelas_id', $request->kelas_id);
-        }
-        if ($request->filled('status')) {
-            if ($request->status === 'aktif') {
-                $query->whereIn('status', ['aktif', 'mutasi_masuk']);
-            } else {
-                $query->where('status', $request->status);
-            }
-        }
-        if ($request->filled('gamis')) {
-            if ($request->gamis === 'ya') {
-                $query->where('is_gamis', true);
-            } elseif ($request->gamis === 'tidak') {
-                $query->where(function ($sub) {
-                    $sub->where('is_gamis', false)->orWhereNull('is_gamis');
-                });
-            }
-        }
-
-        $daftarSiswa = $query->orderBy('nama_lengkap')->get();
+        $daftarSiswa = $query->get();
 
         return response()->streamDownload(function () use ($daftarSiswa) {
             $out = fopen('php://output', 'w');

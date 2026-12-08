@@ -47,11 +47,6 @@
           <span class="text-[10px] text-sky-100 uppercase tracking-wider font-bold">Terakhir Diperbarui</span>
           <span class="font-mono text-xs font-bold">{{ now()->format('H:i') }} WIB</span>
         </div>
-        <a href="{{ route('portal.presensi.index') }}" 
-           class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-[#0288d1] text-xs sm:text-sm font-bold shadow-md hover:bg-sky-50 transition-all">
-          <span class="material-symbols-outlined text-base">how_to_reg</span>
-          <span>Presensi Siswa</span>
-        </a>
       </div>
     </div>
   </div>
@@ -163,13 +158,22 @@
             <span class="text-[10px] text-slate-500 mt-0.5">{{ $totalSiswa }} Siswa</span>
           </a>
 
-          <a href="{{ route('portal.presensi.index') }}" 
+          <a href="{{ route('portal.presensi-guru.index') }}" 
              class="flex flex-col items-center text-center p-3.5 rounded-xl bg-surface-container-low border border-[#b9ddf5]/60 hover:bg-sky-50 hover:border-primary transition-all group shadow-2xs">
             <div class="w-10 h-10 rounded-lg bg-white text-emerald-600 flex items-center justify-center mb-2 shadow-xs group-hover:scale-105 transition-transform">
+              <span class="material-symbols-outlined text-xl">where_to_vote</span>
+            </div>
+            <span class="text-xs font-bold text-on-surface group-hover:text-emerald-600">Presensi Guru</span>
+            <span class="text-[10px] text-slate-500 mt-0.5">GPS Geofence</span>
+          </a>
+
+          <a href="{{ route('portal.presensi.index') }}" 
+             class="flex flex-col items-center text-center p-3.5 rounded-xl bg-surface-container-low border border-[#b9ddf5]/60 hover:bg-sky-50 hover:border-primary transition-all group shadow-2xs">
+            <div class="w-10 h-10 rounded-lg bg-white text-teal-600 flex items-center justify-center mb-2 shadow-xs group-hover:scale-105 transition-transform">
               <span class="material-symbols-outlined text-xl">how_to_reg</span>
             </div>
-            <span class="text-xs font-bold text-on-surface group-hover:text-emerald-600">Presensi</span>
-            <span class="text-[10px] text-slate-500 mt-0.5">GPS Geofence</span>
+            <span class="text-xs font-bold text-on-surface group-hover:text-teal-600">Presensi Siswa</span>
+            <span class="text-[10px] text-slate-500 mt-0.5">Absensi Harian</span>
           </a>
 
           <a href="{{ route('portal.guru.index') }}" 

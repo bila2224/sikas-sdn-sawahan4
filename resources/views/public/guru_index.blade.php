@@ -15,7 +15,7 @@
     <!-- Breadcrumb -->
     <div class="flex items-center gap-2 text-on-surface-variant text-xs font-bold uppercase tracking-wider mb-3">
       <span class="inline-flex items-center gap-1 text-[#0288d1]">
-        <span class="material-symbols-outlined text-[16px]">school</span>
+        <iconify-icon icon="lucide:graduation-cap" class="text-[16px]"></iconify-icon>
         Pendidik
       </span>
       <span>•</span>
@@ -36,12 +36,12 @@
           <div class="mt-4 flex flex-wrap items-center gap-2.5">
             <a href="{{ route('portal.cms.guru.create') }}" 
                class="inline-flex items-center gap-2 px-4 py-2 bg-[#0288d1] hover:bg-[#0277bd] text-white rounded-xl text-xs font-extrabold shadow-md hover:shadow-lg transition-all">
-              <span class="material-symbols-outlined text-[18px]">person_add</span>
+              <iconify-icon icon="lucide:user-plus" class="text-[18px]"></iconify-icon>
               <span>+ Tambah Guru Baru</span>
             </a>
             <a href="{{ route('portal.cms.guru.index') }}" 
                class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white/90 hover:bg-white text-slate-700 rounded-xl text-xs font-bold border border-slate-200 shadow-2xs transition-all">
-              <span class="material-symbols-outlined text-[16px]">edit_note</span>
+              <iconify-icon icon="lucide:file-pen-line" class="text-[16px]"></iconify-icon>
               <span>Kelola di CMS</span>
             </a>
           </div>
@@ -59,7 +59,7 @@
     
     <div class="flex items-center gap-3">
       <div class="w-10 h-10 rounded-xl bg-surface-ice-soft text-primary flex items-center justify-center border border-border-ice-subtle shrink-0">
-        <span class="material-symbols-outlined text-[20px]">groups</span>
+        <iconify-icon icon="lucide:users" class="text-[20px]"></iconify-icon>
       </div>
       <div>
         <h3 class="text-xs font-bold text-on-surface">Daftar Dewan Guru &amp; Tenaga Kependidikan</h3>
@@ -73,7 +73,7 @@
           <a href="{{ route('portal.cms.guru.create') }}" 
              class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition-all shadow-xs shrink-0"
              title="Tambah Tenaga Pendidik & Guru Baru">
-            <span class="material-symbols-outlined text-[17px]">person_add</span>
+            <iconify-icon icon="lucide:user-plus" class="text-[17px]"></iconify-icon>
             <span>+ Tambah Guru</span>
           </a>
         @endif
@@ -82,7 +82,7 @@
       <!-- Search Form -->
       <form method="GET" action="{{ route('guru.index') }}" class="flex items-center gap-2 w-full md:w-80">
         <div class="relative flex-1">
-          <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">search</span>
+          <iconify-icon icon="lucide:search" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]"></iconify-icon>
           <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari nama guru atau NIP..."
                  class="w-full pl-9 pr-4 py-2 bg-surface-ice-soft border border-border-ice-subtle rounded-xl text-xs text-on-surface placeholder:text-slate-400 focus:outline-none focus:border-primary focus:bg-white transition-all"/>
         </div>
@@ -145,7 +145,7 @@
       </div>
     @empty
       <div class="col-span-4 p-12 text-center bg-white rounded-3xl border border-dashed border-slate-300">
-        <span class="material-symbols-outlined text-4xl text-slate-400 mb-2 block">person_search</span>
+        <iconify-icon icon="lucide:user-search" class="text-4xl text-slate-400 mb-2 block"></iconify-icon>
         <p class="font-bold text-sm text-slate-600">Tidak ada data guru yang cocok dengan kriteria pencarian.</p>
         <p class="text-xs text-slate-400 mt-1">Coba gunakan kata kunci pencarian nama atau NIP lainnya.</p>
       </div>

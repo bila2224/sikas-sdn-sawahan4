@@ -10,9 +10,14 @@
       <p>Kelola data siswa, riwayat kelas, dan proses kenaikan kelas — SDN Sawahan 4</p>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <a href="{{ route('portal.siswa.import.form') }}" class="ph-tag" style="text-decoration:none;background:#eef4ff;color:#0b4d8c;border:1px solid #b9ddf5;font-weight:700">📥 Import Siswa (CSV/Excel)</a>
-      <a href="{{ route('portal.siswa.export', request()->query()) }}" class="ph-tag" style="text-decoration:none">⬇️ Export</a>
-      <a href="{{ route('portal.siswa.create') }}" class="ph-tag" style="text-decoration:none;background:var(--primary);color:#fff">+ Tambah Siswa</a>
+      <a href="{{ route('portal.siswa.import.form') }}" class="ph-tag" style="text-decoration:none;background:var(--primary);color:#fff;border-color:var(--primary);font-weight:700;display:inline-flex;align-items:center;gap:5px">
+        <span class="material-symbols-outlined" style="font-size:15px">upload_file</span>
+        <span>Import</span>
+      </a>
+      <a href="{{ route('portal.siswa.export', request()->query()) }}" class="ph-tag" style="text-decoration:none;background:var(--primary);color:#fff;border-color:var(--primary);font-weight:700;display:inline-flex;align-items:center;gap:5px">
+        <span class="material-symbols-outlined" style="font-size:15px">download</span>
+        <span>Export</span>
+      </a>
     </div>
   </div>
 </div>
@@ -58,12 +63,31 @@
   </div>
 </div>
 
+@php
+  $sortAktif = $sort ?? 'kelas';
+  $dirAktif = $dir ?? 'asc';
+  $nextDirNama  = ($sortAktif === 'nama'  && $dirAktif === 'asc') ? 'desc' : 'asc';
+  $nextDirKelas = ($sortAktif === 'kelas' && $dirAktif === 'asc') ? 'desc' : 'asc';
+@endphp
+
 <div class="card">
-  <div class="card-header">
+  <div class="card-header" style="flex-wrap:wrap;gap:10px">
     <h3>📋 Daftar Semua Siswa</h3>
+    <div style="display:flex;align-items:center;gap:8px">
+      <span style="font-size:12px;color:var(--text-muted);font-weight:600">Urutkan:</span>
+      <select onchange="ubahUrutanSiswa(this.value)"
+              style="border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:12px;font-weight:600;background:#fff;color:var(--text-main)">
+        <option value="kelas:asc"  {{ $sortAktif === 'kelas' && $dirAktif === 'asc'  ? 'selected' : '' }}>Kelas (1A → 6F) · ASC</option>
+        <option value="kelas:desc" {{ $sortAktif === 'kelas' && $dirAktif === 'desc' ? 'selected' : '' }}>Kelas (6F → 1A) · DESC</option>
+        <option value="nama:asc"   {{ $sortAktif === 'nama'  && $dirAktif === 'asc'  ? 'selected' : '' }}>Nama Siswa (A → Z) · ASC</option>
+        <option value="nama:desc"  {{ $sortAktif === 'nama'  && $dirAktif === 'desc' ? 'selected' : '' }}>Nama Siswa (Z → A) · DESC</option>
+      </select>
+    </div>
   </div>
 
-  <form method="GET" action="{{ route('portal.siswa.index') }}" style="margin-bottom:16px">
+  <form id="formFilterSiswa" method="GET" action="{{ route('portal.siswa.index') }}" style="margin-bottom:16px">
+    <input type="hidden" name="sort" value="{{ $sortAktif }}">
+    <input type="hidden" name="dir" value="{{ $dirAktif }}">
     <input type="text" name="q" value="{{ request('q') }}" placeholder="🔍 Cari nama atau NIS..."
            style="width:100%;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-family:inherit;font-size:13px;margin-bottom:10px">
 
@@ -108,9 +132,55 @@
     </div>
   </form>
 
-  <table class="mini-table">
+  <style>
+    .mini-table.siswa-table th,
+    .mini-table.siswa-table td {
+      padding: 11px 16px;
+    }
+    .mini-table.siswa-table th:first-child,
+    .mini-table.siswa-table td:first-child {
+      padding-left: 6px;
+    }
+    .mini-table.siswa-table th:last-child,
+    .mini-table.siswa-table td:last-child {
+      padding-right: 6px;
+    }
+    .mini-table.siswa-table tbody tr:hover {
+      background: #f8fbff;
+    }
+  </style>
+
+  <div style="overflow-x:auto">
+  <table class="mini-table siswa-table">
     <thead>
-      <tr><th>Nama Siswa</th><th>NIS / NISN</th><th>Kelas</th><th>JK</th><th>No. WhatsApp Walmur</th><th>Status</th><th>Bantuan GAMIS</th><th>Aksi</th></tr>
+      <tr>
+        <th>
+          <a href="{{ route('portal.siswa.index', array_merge(request()->except('page'), ['sort' => 'nama', 'dir' => $nextDirNama])) }}"
+             title="Urutkan berdasarkan Nama Siswa (ASC/DESC)"
+             style="color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:4px">
+            <span>Nama Siswa</span>
+            <span style="font-size:12px;font-weight:800;color:{{ $sortAktif === 'nama' ? 'var(--primary)' : 'var(--text-muted)' }}">
+              {{ $sortAktif === 'nama' ? ($dirAktif === 'asc' ? '↑' : '↓') : '↕' }}
+            </span>
+          </a>
+        </th>
+        <th>NIS / NISN</th>
+        <th style="text-align:center">
+          <a href="{{ route('portal.siswa.index', array_merge(request()->except('page'), ['sort' => 'kelas', 'dir' => $nextDirKelas])) }}"
+             title="Urutkan berdasarkan Kelas (ASC/DESC)"
+             style="color:inherit;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:4px">
+            <span>Kelas</span>
+            <span style="font-size:12px;font-weight:800;color:{{ $sortAktif === 'kelas' ? 'var(--primary)' : 'var(--text-muted)' }}">
+              {{ $sortAktif === 'kelas' ? ($dirAktif === 'asc' ? '↑' : '↓') : '↕' }}
+            </span>
+          </a>
+        </th>
+        <th style="text-align:center">JK</th>
+        <th style="white-space:nowrap">No. WhatsApp Walmur</th>
+        <th>Status</th>
+        <th style="white-space:nowrap">Bantuan GAMIS</th>
+        <th style="text-align:center">Aksi</th>
+      </tr>
     </thead>
     <tbody>
       @forelse($siswa as $s)
@@ -139,10 +209,10 @@
               </div>
             </div>
           </td>
-          <td>{{ $s->nis }}<br><small style="color:var(--text-muted)">{{ $s->nisn }}</small></td>
-          <td>{{ $s->kelas ? $s->kelas->tingkat . $s->kelas->rombel : '-' }}</td>
-          <td>{{ $s->jenis_kelamin }}</td>
-          <td>{{ optional($s->waliMurid->first())->no_wa ?? '-' }}</td>
+          <td style="white-space:nowrap">{{ $s->nis }}<br><small style="color:var(--text-muted)">{{ $s->nisn }}</small></td>
+          <td style="text-align:center;font-weight:600;white-space:nowrap">{{ $s->kelas ? $s->kelas->tingkat . $s->kelas->rombel : '-' }}</td>
+          <td style="text-align:center;font-weight:600">{{ $s->jenis_kelamin }}</td>
+          <td style="white-space:nowrap">{{ optional($s->waliMurid->first())->no_wa ?? '-' }}</td>
           <td>
             <span class="pill" style="background:{{ $warnaStatus[0] }};color:{{ $warnaStatus[1] }}">{{ \App\Http\Controllers\Internal\SiswaController::labelStatus($s->status) }}</span>
             @if(in_array($s->id, $idSiswaTinggalKelas))
@@ -160,17 +230,28 @@
               </span>
             @endif
           </td>
-          <td>
-            <a href="{{ route('portal.siswa.edit', $s->id) }}" title="Edit" style="margin-right:6px;text-decoration:none">✏️</a>
-            <a href="{{ route('portal.siswa.show', $s->id) }}" title="Detail" style="margin-right:6px;text-decoration:none">👁️</a>
-            <button type="button"
-                    onclick="bukaModalRiwayatKelas({{ \Illuminate\Support\Js::from(\App\Http\Controllers\Internal\SiswaController::riwayatModalData($s)) }})"
-                    title="Riwayat Kelas"
-                    style="background:none;border:none;cursor:pointer;padding:0;margin-right:6px">🕒</button>
-            <form method="POST" action="{{ route('portal.siswa.destroy', $s->id) }}" style="display:inline" onsubmit="return confirm('Hapus data siswa ini?')">
-              @csrf @method('DELETE')
-              <button type="submit" title="Hapus" style="background:none;border:none;cursor:pointer;padding:0">🗑️</button>
-            </form>
+          <td style="text-align:center;white-space:nowrap">
+            <div style="display:inline-flex;align-items:center;gap:6px">
+              <a href="{{ route('portal.siswa.show', $s->id) }}"
+                 title="Detail & Edit Siswa"
+                 style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:7px;background:#e6f1fb;color:#0288d1;text-decoration:none">
+                <span class="material-symbols-outlined" style="font-size:17px">manage_accounts</span>
+              </a>
+              <button type="button"
+                      onclick="bukaModalRiwayatKelas({{ \Illuminate\Support\Js::from(\App\Http\Controllers\Internal\SiswaController::riwayatModalData($s)) }})"
+                      title="Riwayat Kelas"
+                      style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:7px;background:#eef2ff;color:#4f46e5;border:none;cursor:pointer;padding:0">
+                <span class="material-symbols-outlined" style="font-size:17px">timeline</span>
+              </button>
+              <form method="POST" action="{{ route('portal.siswa.destroy', $s->id) }}" style="display:inline-flex;margin:0" onsubmit="return confirm('Hapus data siswa ini?')">
+                @csrf @method('DELETE')
+                <button type="submit"
+                        title="Hapus Siswa"
+                        style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:7px;background:#fde8e8;color:#dc2626;border:none;cursor:pointer;padding:0">
+                  <span class="material-symbols-outlined" style="font-size:17px">delete</span>
+                </button>
+              </form>
+            </div>
           </td>
         </tr>
       @empty
@@ -178,9 +259,21 @@
       @endforelse
     </tbody>
   </table>
+  </div>
 
   <div style="margin-top:16px">{{ $siswa->links() }}</div>
 </div>
 
 @include('internal._siswa_riwayat_modal', ['showDetailLink' => true])
+
+<script>
+  function ubahUrutanSiswa(val) {
+    const parts = val.split(':');
+    const form = document.getElementById('formFilterSiswa');
+    if (!form || parts.length !== 2) return;
+    form.querySelector('input[name="sort"]').value = parts[0];
+    form.querySelector('input[name="dir"]').value = parts[1];
+    form.submit();
+  }
+</script>
 @endsection

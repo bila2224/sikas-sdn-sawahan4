@@ -49,14 +49,14 @@
   @if(! $tahunAjaranAsal)
     <div style="background:#fef2f2;color:#991b1b;padding:14px 18px;border-radius:8px;font-size:13px;display:flex;align-items:center;gap:8px;border:1px solid #fecaca">
       <span class="material-symbols-outlined text-rose-600 text-lg">warning</span>
-      <span>Belum ada tahun ajaran aktif. Aktifkan dulu di <a href="{{ route('portal.tahun-ajaran.index') }}" style="font-weight:700;text-decoration:underline">Kelola Tahun Ajaran</a>.</span>
+      <span>Belum ada tahun ajaran aktif. Aktifkan dulu di <a href="{{ route('portal.kelas.index', ['tab' => 'tahun-ajaran']) }}" style="font-weight:700;text-decoration:underline">Kelas &amp; Tahun Ajaran</a>.</span>
     </div>
   @elseif($pilihanTujuan->isEmpty())
     <div style="background:#fef2f2;color:#991b1b;padding:14px 18px;border-radius:8px;font-size:13px;display:flex;align-items:flex-start;gap:8px;border:1px solid #fecaca">
       <span class="material-symbols-outlined text-rose-600 text-lg">warning</span>
       <div>
         Belum ada tahun ajaran tujuan. Buat dulu tahun ajaran baru (misalnya tahun ajaran berikutnya) di
-        <a href="{{ route('portal.tahun-ajaran.index') }}" style="font-weight:700;text-decoration:underline">Kelola Tahun Ajaran</a> sebelum memproses kenaikan kelas &mdash;
+        <a href="{{ route('portal.kelas.index', ['tab' => 'tahun-ajaran']) }}" style="font-weight:700;text-decoration:underline">Kelas &amp; Tahun Ajaran</a> sebelum memproses kenaikan kelas &mdash;
         siswa yang naik/tinggal kelas akan ditempatkan di tahun ajaran tersebut.
       </div>
     </div>

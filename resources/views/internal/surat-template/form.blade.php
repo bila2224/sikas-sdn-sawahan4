@@ -10,7 +10,7 @@
     <div>
       <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Tata Naskah Dinas &bull; Template</div>
       <h1 class="text-xl sm:text-2xl font-black tracking-tight text-slate-800 flex items-center gap-2">
-        <span class="material-symbols-outlined text-primary text-2xl sm:text-3xl">edit_document</span>
+        <iconify-icon icon="lucide:file-edit" class="text-primary text-2xl sm:text-3xl"></iconify-icon>
         {{ isset($template) ? 'Edit Template Surat' : 'Tambah Template Surat' }}
       </h1>
       <p class="text-xs text-slate-500 mt-1">Susun isi template dokumen resmi dan tentukan ukuran kertas standar yang digunakan.</p>
@@ -18,7 +18,7 @@
     <div class="flex items-center gap-2">
       <a href="{{ route('portal.surat-template.index') }}" 
          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:border-slate-300 shadow-2xs transition-colors">
-        <span class="material-symbols-outlined text-base">arrow_back</span>
+        <iconify-icon icon="lucide:arrow-left" class="text-base"></iconify-icon>
         Kembali
       </a>
     </div>
@@ -26,14 +26,14 @@
 
   @if(session('info'))
     <div class="p-4 rounded-xl bg-sky-50 border border-sky-200 text-sky-800 text-xs font-semibold flex items-center gap-2.5">
-      <span class="material-symbols-outlined text-sky-600 text-lg">info</span>
+      <iconify-icon icon="lucide:info" class="text-sky-600 text-lg"></iconify-icon>
       <span>{{ session('info') }}</span>
     </div>
   @endif
 
   @if(session('success'))
     <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-2.5">
-      <span class="material-symbols-outlined text-emerald-600 text-lg">check_circle</span>
+      <iconify-icon icon="lucide:check-circle-2" class="text-emerald-600 text-lg"></iconify-icon>
       <span>{{ session('success') }}</span>
     </div>
   @endif
@@ -71,7 +71,7 @@
       <div class="md:col-span-1">
         <div class="flex items-center justify-between mb-1.5">
           <label class="block text-xs font-bold text-slate-700 flex items-center gap-1.5">
-            <span class="material-symbols-outlined text-primary text-base">aspect_ratio</span>
+            <iconify-icon icon="tabler:dimensions" class="text-primary text-base"></iconify-icon>
             Ukuran Kertas Dokumen *
           </label>
           <span class="text-[10px] text-slate-400 font-mono" id="labelDimensiKertas">210 &times; 297 mm</span>
@@ -91,13 +91,13 @@
     <!-- Upload Word Helper -->
     <div class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
       <div class="flex items-center gap-2 text-slate-500">
-        <span class="material-symbols-outlined text-slate-400 text-base">description</span>
+        <iconify-icon icon="lucide:file-text" class="text-slate-400 text-base"></iconify-icon>
         <span>Atau ekstrak naskah dari file Word:</span>
       </div>
       <div>
         <label for="uploadDocx" 
                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-50 text-sky-700 hover:bg-sky-100 border border-sky-200 cursor-pointer transition-colors shadow-2xs">
-          <span class="material-symbols-outlined text-base">upload_file</span>
+          <iconify-icon icon="lucide:file-up" class="text-base"></iconify-icon>
           Upload Dokumen Word (.docx)
         </label>
         <input type="file" form="formTemplate" name="file_docx" id="uploadDocx" accept=".docx" class="hidden" onchange="this.form.submit()">
@@ -113,10 +113,10 @@
       
       <!-- History -->
       <button type="button" onclick="formatDoc('undo')" title="Undo" class="p-1.5 hover:bg-white hover:text-primary rounded-lg border border-transparent hover:border-slate-200 transition-colors flex items-center">
-        <span class="material-symbols-outlined text-lg">undo</span>
+        <iconify-icon icon="lucide:undo-2" class="text-lg"></iconify-icon>
       </button>
       <button type="button" onclick="formatDoc('redo')" title="Redo" class="p-1.5 hover:bg-white hover:text-primary rounded-lg border border-transparent hover:border-slate-200 transition-colors flex items-center">
-        <span class="material-symbols-outlined text-lg">redo</span>
+        <iconify-icon icon="lucide:redo-2" class="text-lg"></iconify-icon>
       </button>
 
       <div class="h-5 w-px bg-slate-200 mx-1"></div>
@@ -136,26 +136,26 @@
 
       <!-- Alignment (Material Symbols) -->
       <button type="button" onclick="formatDoc('justifyLeft')" title="Rata Kiri" class="p-1.5 hover:bg-white hover:text-primary rounded-lg border border-transparent hover:border-slate-200 transition-colors flex items-center">
-        <span class="material-symbols-outlined text-lg">format_align_left</span>
+        <iconify-icon icon="lucide:align-left" class="text-lg"></iconify-icon>
       </button>
       <button type="button" onclick="formatDoc('justifyCenter')" title="Rata Tengah" class="p-1.5 hover:bg-white hover:text-primary rounded-lg border border-transparent hover:border-slate-200 transition-colors flex items-center">
-        <span class="material-symbols-outlined text-lg">format_align_center</span>
+        <iconify-icon icon="lucide:align-center" class="text-lg"></iconify-icon>
       </button>
       <button type="button" onclick="formatDoc('justifyRight')" title="Rata Kanan" class="p-1.5 hover:bg-white hover:text-primary rounded-lg border border-transparent hover:border-slate-200 transition-colors flex items-center">
-        <span class="material-symbols-outlined text-lg">format_align_right</span>
+        <iconify-icon icon="lucide:align-right" class="text-lg"></iconify-icon>
       </button>
       <button type="button" onclick="formatDoc('justifyFull')" title="Rata Kiri-Kanan" class="p-1.5 hover:bg-white hover:text-primary rounded-lg border border-transparent hover:border-slate-200 transition-colors flex items-center">
-        <span class="material-symbols-outlined text-lg">format_align_justify</span>
+        <iconify-icon icon="lucide:align-justify" class="text-lg"></iconify-icon>
       </button>
 
       <div class="h-5 w-px bg-slate-200 mx-1"></div>
 
       <!-- Lists (Material Symbols) -->
       <button type="button" onclick="formatDoc('insertOrderedList')" title="Daftar Nomor" class="p-1.5 hover:bg-white hover:text-primary rounded-lg border border-transparent hover:border-slate-200 transition-colors flex items-center">
-        <span class="material-symbols-outlined text-lg">format_list_numbered</span>
+        <iconify-icon icon="lucide:list-ordered" class="text-lg"></iconify-icon>
       </button>
       <button type="button" onclick="formatDoc('insertUnorderedList')" title="Daftar Poin" class="p-1.5 hover:bg-white hover:text-primary rounded-lg border border-transparent hover:border-slate-200 transition-colors flex items-center">
-        <span class="material-symbols-outlined text-lg">format_list_bulleted</span>
+        <iconify-icon icon="lucide:list" class="text-lg"></iconify-icon>
       </button>
 
       <div class="h-5 w-px bg-slate-200 mx-1"></div>
@@ -175,15 +175,15 @@
 
       <!-- Insert Elements -->
       <button type="button" onclick="sisipkanTabel()" title="Sisip Tabel" class="p-1.5 hover:bg-white hover:text-primary rounded-lg border border-transparent hover:border-slate-200 transition-colors flex items-center">
-        <span class="material-symbols-outlined text-lg">table_chart</span>
+        <iconify-icon icon="lucide:table" class="text-lg"></iconify-icon>
       </button>
       <button type="button" onclick="document.getElementById('inGambarTemplate').click()" title="Sisip Gambar / Logo" class="p-1.5 hover:bg-white hover:text-primary rounded-lg border border-transparent hover:border-slate-200 transition-colors flex items-center">
-        <span class="material-symbols-outlined text-lg">image</span>
+        <iconify-icon icon="lucide:image" class="text-lg"></iconify-icon>
       </button>
       <input type="file" id="inGambarTemplate" accept="image/*" class="hidden" onchange="sisipkanGambarTemplate(this)">
 
       <button type="button" onclick="formatDoc('removeFormat')" title="Bersihkan Format" class="p-1.5 hover:bg-white hover:text-primary rounded-lg border border-transparent hover:border-slate-200 transition-colors flex items-center">
-        <span class="material-symbols-outlined text-lg">format_clear</span>
+        <iconify-icon icon="lucide:remove-formatting" class="text-lg"></iconify-icon>
       </button>
 
     </div>
@@ -200,7 +200,7 @@
         <div id="badgePaperSizeTemplateLive" 
              class="no-print absolute top-3 right-4 z-10 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100/90 border border-slate-200 text-[11px] font-mono font-bold text-slate-600 shadow-2xs transition-all duration-300 select-none cursor-default"
              title="Ukuran kertas template dokumen saat ini">
-          <span class="material-symbols-outlined text-[13px] text-primary">aspect_ratio</span>
+          <iconify-icon icon="tabler:dimensions" class="text-[13px] text-primary"></iconify-icon>
           <span id="badgePaperSizeTemplateText">{{ old('ukuran_kertas', $template->ukuran_kertas ?? 'A4') }} &bull; 210 &times; 297 mm</span>
         </div>
 
@@ -242,7 +242,7 @@
     <div class="flex items-center justify-between gap-3 pt-2">
       <a href="{{ route('portal.surat-template.index') }}" 
          class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition-colors shadow-2xs">
-        <span class="material-symbols-outlined text-base">close</span>
+        <iconify-icon icon="lucide:x" class="text-base"></iconify-icon>
         Batal
       </a>
 
@@ -250,13 +250,13 @@
         <a href="{{ isset($template) ? route('portal.surat-template.download', $template->id) : '#' }}" 
            onclick="{{ isset($template) ? '' : 'alert(\'Simpan template terlebih dahulu sebelum dapat diunduh.\');return false;' }}"
            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-sky-700 text-white hover:bg-sky-800 transition-colors shadow-xs">
-          <span class="material-symbols-outlined text-base">download</span>
+          <iconify-icon icon="lucide:download" class="text-base"></iconify-icon>
           Unduh .doc
         </a>
 
         <button type="submit" 
                 class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-xs font-bold bg-primary text-white hover:bg-primary-dark transition-colors shadow-sm">
-          <span class="material-symbols-outlined text-base">save</span>
+          <iconify-icon icon="lucide:save" class="text-base"></iconify-icon>
           Simpan Template
         </button>
       </div>

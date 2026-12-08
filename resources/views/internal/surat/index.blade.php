@@ -10,7 +10,7 @@
     <div>
       <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Tata Naskah Dinas Elektronik</div>
       <h1 class="text-2xl font-black tracking-tight text-slate-800 flex items-center gap-2">
-        <span class="material-symbols-outlined text-primary text-3xl">mark_email_read</span>
+        <iconify-icon icon="lucide:mail-check" class="text-primary text-3xl"></iconify-icon>
         ARSIP PERSURATAN
       </h1>
       <p class="text-xs text-slate-500 mt-1">Daftar agenda naskah dinas, surat keluar resmi, dan arsip dokumen fisik sekolah</p>
@@ -18,12 +18,12 @@
     <div class="flex items-center gap-2 flex-wrap">
       <button type="button" onclick="document.getElementById('modalUploadLama').style.display='flex'" 
               class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:border-primary hover:text-primary shadow-xs transition-all cursor-pointer">
-        <span class="material-symbols-outlined text-base">upload_file</span>
+        <iconify-icon icon="lucide:file-up" class="text-base"></iconify-icon>
         Upload Surat Fisik/Lama
       </button>
       <a href="{{ route('portal.surat.pilih-template') }}" 
          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-primary text-white hover:bg-primary-dark shadow-sm transition-all">
-        <span class="material-symbols-outlined text-base">edit_document</span>
+        <iconify-icon icon="lucide:file-edit" class="text-base"></iconify-icon>
         + Buat Naskah Baru
       </a>
     </div>
@@ -31,7 +31,7 @@
 
   @if(session('success'))
     <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-2">
-      <span class="material-symbols-outlined text-emerald-600 text-base">check_circle</span>
+      <iconify-icon icon="lucide:check-circle-2" class="text-emerald-600 text-base"></iconify-icon>
       {{ session('success') }}
     </div>
   @endif
@@ -43,7 +43,7 @@
       <!-- Search Input -->
       <div>
         <div class="relative">
-          <span class="material-symbols-outlined absolute left-3 top-2.5 text-slate-400 text-lg">search</span>
+          <iconify-icon icon="lucide:search" class="absolute left-3 top-2.5 text-slate-400 text-lg"></iconify-icon>
           <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari nomor naskah, perihal, atau nama penerima/ditujukan..."
                  class="w-full rounded-xl border-slate-200 text-xs pl-9 pr-4 py-2 text-slate-800 focus:ring-primary focus:border-primary shadow-2xs">
         </div>
@@ -90,13 +90,13 @@
           @if(request()->anyFilled(['q', 'kategori', 'status', 'tgl_awal', 'tgl_akhir']))
             <a href="{{ route('portal.surat.index') }}" title="Reset Filter" 
                class="p-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl text-xs shrink-0 flex items-center justify-center">
-              <span class="material-symbols-outlined text-base">clear</span>
+              <iconify-icon icon="lucide:x" class="text-base"></iconify-icon>
             </a>
           @endif
 
           <a href="{{ route('portal.surat.export', request()->query()) }}" title="Export ke CSV Excel" 
              class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition-colors shrink-0 flex items-center gap-1">
-            <span class="material-symbols-outlined text-sm">download</span>
+            <iconify-icon icon="lucide:download" class="text-sm"></iconify-icon>
             Excel
           </a>
         </div>
@@ -167,7 +167,7 @@
 
                 @if($s->sumber === 'upload')
                   <span class="inline-flex items-center gap-1 text-[10px] text-slate-400 mt-1">
-                    <span class="material-symbols-outlined text-xs">upload_file</span>
+                    <iconify-icon icon="lucide:file-up" class="text-xs"></iconify-icon>
                     Upload Fisik
                   </span>
                 @endif
@@ -180,20 +180,20 @@
                   @if($s->sumber === 'upload')
                     <a href="{{ route('portal.surat.download-upload', $s->id) }}" 
                        class="p-1.5 text-slate-600 hover:text-primary hover:bg-sky-50 rounded-lg transition-colors" title="Download Berkas Fisik">
-                      <span class="material-symbols-outlined text-lg">download</span>
+                      <iconify-icon icon="lucide:download" class="text-lg"></iconify-icon>
                     </a>
                   @else
                     <a href="{{ route('portal.surat.cetak', $s->id) }}" target="_blank"
                        class="p-1.5 text-slate-600 hover:text-primary hover:bg-sky-50 rounded-lg transition-colors" title="Cetak / Pratinjau PDF">
-                      <span class="material-symbols-outlined text-lg">print</span>
+                      <iconify-icon icon="lucide:printer" class="text-lg"></iconify-icon>
                     </a>
                     <a href="{{ route('portal.surat.download-word', $s->id) }}" 
                        class="p-1.5 text-slate-600 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors" title="Unduh File Word (.doc)">
-                      <span class="material-symbols-outlined text-lg">description</span>
+                      <iconify-icon icon="lucide:file-text" class="text-lg"></iconify-icon>
                     </a>
                     <a href="{{ route('portal.surat.edit-isi', $s->id) }}" 
                        class="p-1.5 text-slate-600 hover:text-amber-600 hover:bg-amber-50 rounded-lg transition-colors" title="Buka di Editor Naskah">
-                      <span class="material-symbols-outlined text-lg">edit</span>
+                      <iconify-icon icon="lucide:pencil" class="text-lg"></iconify-icon>
                     </a>
                   @endif
 
@@ -202,7 +202,7 @@
                     @csrf
                     @method('DELETE')
                     <button type="submit" class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer" title="Hapus Arsip">
-                      <span class="material-symbols-outlined text-lg">delete</span>
+                      <iconify-icon icon="lucide:trash-2" class="text-lg"></iconify-icon>
                     </button>
                   </form>
 
@@ -213,7 +213,7 @@
           @empty
             <tr>
               <td colspan="7" class="px-5 py-12 text-center text-slate-400">
-                <span class="material-symbols-outlined text-4xl mb-1 text-slate-300">folder_off</span>
+                <iconify-icon icon="lucide:folder-x" class="text-4xl mb-1 text-slate-300"></iconify-icon>
                 <p>Belum ada rekapan naskah dinas atau surat di arsip.</p>
               </td>
             </tr>
@@ -237,11 +237,11 @@
     
     <div class="flex items-center justify-between pb-3 border-b border-slate-100">
       <div class="flex items-center gap-2">
-        <span class="material-symbols-outlined text-primary text-xl">upload_file</span>
+        <iconify-icon icon="lucide:file-up" class="text-primary text-xl"></iconify-icon>
         <h3 class="font-bold text-slate-800 text-sm">Upload Surat Fisik / Lama</h3>
       </div>
       <button type="button" onclick="document.getElementById('modalUploadLama').style.display='none'" class="text-slate-400 hover:text-slate-600">
-        <span class="material-symbols-outlined text-base">close</span>
+        <iconify-icon icon="lucide:x" class="text-base"></iconify-icon>
       </button>
     </div>
 

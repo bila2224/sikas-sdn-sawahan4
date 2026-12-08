@@ -12,17 +12,17 @@
   <div id="kopBar_{{ $uid }}"
        class="no-print mb-2 flex flex-wrap items-center justify-between gap-2 bg-slate-800 text-white text-[11px] px-3 py-1.5 rounded-lg shadow-md select-none transition-all opacity-0 group-hover:opacity-100 focus-within:opacity-100">
     <div class="flex items-center gap-1.5 font-semibold text-slate-200">
-      <span class="material-symbols-outlined text-sm text-sky-400">edit_note</span>
+      <iconify-icon icon="lucide:file-pen-line" class="text-sm text-sky-400"></iconify-icon>
       <span>Kop Surat <span class="hidden sm:inline font-normal text-slate-400">&mdash; klik teks untuk edit, klik gambar untuk atur posisi &amp; ukuran</span></span>
     </div>
     <div class="flex items-center gap-1.5 flex-wrap">
       <button type="button" onclick="window['kopEditor_{{ $uid }}'].togglePanel(true, 0)"
               class="px-2 py-0.5 rounded bg-slate-700 hover:bg-sky-600 text-slate-100 flex items-center gap-1 cursor-pointer transition-colors">
-        <span class="material-symbols-outlined text-xs">tune</span> Atur Gambar &amp; Kop
+        <iconify-icon icon="lucide:sliders-horizontal" class="text-xs"></iconify-icon> Atur Gambar &amp; Kop
       </button>
       <button type="button" onclick="window['kopEditor_{{ $uid }}'].resetDefault()"
               class="px-2 py-0.5 rounded hover:bg-amber-600/80 text-amber-300 hover:text-white flex items-center gap-1 cursor-pointer transition-colors">
-        <span class="material-symbols-outlined text-xs">restart_alt</span> Reset Default
+        <iconify-icon icon="lucide:rotate-ccw" class="text-xs"></iconify-icon> Reset Default
       </button>
     </div>
   </div>
@@ -45,18 +45,18 @@
         </button>
         <button type="button" onclick="window['kopEditor_{{ $uid }}'].swapLogos()" title="Tukar posisi Logo Kiri & Logo Kanan"
                 class="px-2 py-1 rounded-md font-semibold text-[11px] bg-white border border-slate-200 text-slate-600 hover:text-primary hover:border-primary/40 flex items-center gap-1 cursor-pointer transition-colors">
-          <span class="material-symbols-outlined text-sm">swap_horiz</span> Tukar
+          <iconify-icon icon="lucide:arrow-left-right" class="text-sm"></iconify-icon> Tukar
         </button>
       </div>
 
       <div class="flex items-center gap-2">
         <button type="button" onclick="window['kopEditor_{{ $uid }}'].triggerUpload()"
                 class="px-2.5 py-1 rounded-md font-bold text-[11px] bg-sky-600 hover:bg-sky-700 text-white flex items-center gap-1 cursor-pointer transition-colors">
-          <span class="material-symbols-outlined text-sm">upload</span> Ganti Gambar
+          <iconify-icon icon="lucide:upload" class="text-sm"></iconify-icon> Ganti Gambar
         </button>
         <button type="button" onclick="window['kopEditor_{{ $uid }}'].togglePanel(false)" title="Tutup panel pengaturan kop"
                 class="p-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-200 cursor-pointer transition-colors">
-          <span class="material-symbols-outlined text-base">close</span>
+          <iconify-icon icon="lucide:x" class="text-base"></iconify-icon>
         </button>
       </div>
     </div>
@@ -122,19 +122,19 @@
           <div class="flex items-center gap-1">
             <button type="button" onclick="window['kopEditor_{{ $uid }}'].nudge(-4, 0)" title="Geser Kiri"
                     class="w-7 h-7 rounded border border-slate-200 bg-slate-50 hover:bg-sky-50 hover:border-sky-300 flex items-center justify-center cursor-pointer">
-              <span class="material-symbols-outlined text-base">arrow_back</span>
+              <iconify-icon icon="lucide:arrow-left" class="text-base"></iconify-icon>
             </button>
             <button type="button" onclick="window['kopEditor_{{ $uid }}'].nudge(0, -4)" title="Geser Atas"
                     class="w-7 h-7 rounded border border-slate-200 bg-slate-50 hover:bg-sky-50 hover:border-sky-300 flex items-center justify-center cursor-pointer">
-              <span class="material-symbols-outlined text-base">arrow_upward</span>
+              <iconify-icon icon="lucide:arrow-up" class="text-base"></iconify-icon>
             </button>
             <button type="button" onclick="window['kopEditor_{{ $uid }}'].nudge(0, 4)" title="Geser Bawah"
                     class="w-7 h-7 rounded border border-slate-200 bg-slate-50 hover:bg-sky-50 hover:border-sky-300 flex items-center justify-center cursor-pointer">
-              <span class="material-symbols-outlined text-base">arrow_downward</span>
+              <iconify-icon icon="lucide:arrow-down" class="text-base"></iconify-icon>
             </button>
             <button type="button" onclick="window['kopEditor_{{ $uid }}'].nudge(4, 0)" title="Geser Kanan"
                     class="w-7 h-7 rounded border border-slate-200 bg-slate-50 hover:bg-sky-50 hover:border-sky-300 flex items-center justify-center cursor-pointer">
-              <span class="material-symbols-outlined text-base">arrow_forward</span>
+              <iconify-icon icon="lucide:arrow-right" class="text-base"></iconify-icon>
             </button>
           </div>
           <button type="button" onclick="window['kopEditor_{{ $uid }}'].resetOffset()"

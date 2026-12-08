@@ -22,11 +22,11 @@
     </div>
     <div class="flex items-center gap-2">
       <a href="{{ route('portal.surat.pilih-template') }}" class="text-xs font-semibold text-slate-500 hover:text-slate-800 flex items-center gap-1 transition-colors">
-        <span class="material-symbols-outlined text-base">arrow_back</span>
+        <iconify-icon icon="lucide:arrow-left" class="text-base"></iconify-icon>
         Ganti Naskah
       </a>
       <a href="{{ route('portal.surat.index') }}" class="text-xs font-semibold text-slate-500 hover:text-primary flex items-center gap-1 transition-colors ml-3">
-        <span class="material-symbols-outlined text-base">folder</span>
+        <iconify-icon icon="lucide:folder" class="text-base"></iconify-icon>
         Arsip Surat
       </a>
     </div>
@@ -34,7 +34,7 @@
 
   @if(session('success'))
     <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-2">
-      <span class="material-symbols-outlined text-emerald-600 text-base">check_circle</span>
+      <iconify-icon icon="lucide:check-circle-2" class="text-emerald-600 text-base"></iconify-icon>
       {{ session('success') }}
     </div>
   @endif
@@ -48,12 +48,12 @@
     <div class="px-5 py-3.5 bg-slate-50/70 border-b border-slate-200/70 flex items-center justify-between cursor-pointer select-none hover:bg-slate-100/60 transition-colors"
          onclick="toggleAccordionForm()">
       <div class="flex items-center gap-2.5">
-        <span class="material-symbols-outlined text-primary text-xl">assignment</span>
+        <iconify-icon icon="lucide:clipboard-list" class="text-primary text-xl"></iconify-icon>
         <h2 class="text-sm font-bold text-slate-800 tracking-tight">Form</h2>
         <span class="text-[11px] text-slate-400 font-normal ml-2">Data arsip dan metadata naskah surat dinas</span>
       </div>
       <button type="button" class="text-slate-400 hover:text-slate-600 p-1 rounded-md transition-transform" id="btnToggleFormIcon">
-        <span class="material-symbols-outlined text-lg" id="iconChevronForm">expand_less</span>
+        <iconify-icon icon="lucide:chevron-up" class="text-lg" id="iconChevronForm"></iconify-icon>
       </button>
     </div>
 
@@ -185,7 +185,7 @@
         <div>
           <label class="block text-xs font-semibold text-slate-600 mb-1">Lampiran</label>
           <div class="flex items-center gap-2">
-            <span class="material-symbols-outlined text-slate-400 text-lg">attach_file</span>
+            <iconify-icon icon="lucide:paperclip" class="text-slate-400 text-lg"></iconify-icon>
             <input type="text" id="inputLampiran" 
                    value="{{ old('lampiran', $surat->isi_data['lampiran'] ?? '-') }}"
                    placeholder="cth: 1 (satu) Berkas / -"
@@ -196,7 +196,7 @@
         <div>
           <div class="flex items-center justify-between mb-1">
             <label class="block text-xs font-bold text-slate-700 flex items-center gap-1.5">
-              <span class="material-symbols-outlined text-primary text-base">aspect_ratio</span>
+              <iconify-icon icon="tabler:dimensions" class="text-primary text-base"></iconify-icon>
               Ukuran Kertas Dokumen *
             </label>
             <span class="text-[10px] text-slate-500 font-mono font-medium bg-slate-100 px-2 py-0.5 rounded border border-slate-200" id="labelDimensiKertasForm">210 &times; 297 mm</span>
@@ -226,13 +226,13 @@
     <div class="px-5 py-3.5 bg-slate-50/70 border-b border-slate-200/70 flex items-center justify-between cursor-pointer select-none hover:bg-slate-100/60 transition-colors"
          onclick="toggleAccordionEditor()">
       <div class="flex items-center gap-2.5">
-        <span class="material-symbols-outlined text-primary text-xl">description</span>
+        <iconify-icon icon="lucide:file-text" class="text-primary text-xl"></iconify-icon>
         <h2 class="text-sm font-bold text-slate-800 tracking-tight">Editor Naskah</h2>
         <span class="text-[11px] text-slate-400 font-normal ml-2">Ketik dan sunting naskah langsung di atas kertas A4 (WYSIWYG)</span>
       </div>
       <div class="flex items-center gap-2">
         <button type="button" class="text-slate-400 hover:text-slate-600 p-1 rounded-md transition-transform" id="btnToggleEditorIcon">
-          <span class="material-symbols-outlined text-lg" id="iconChevronEditor">expand_less</span>
+          <iconify-icon icon="lucide:chevron-up" class="text-lg" id="iconChevronEditor"></iconify-icon>
         </button>
       </div>
     </div>
@@ -242,11 +242,11 @@
       
       <!-- Undo / Redo -->
       <button type="button" onclick="formatDoc('undo')" title="Undo (Ctrl+Z)" class="toolbar-btn">
-        <span class="material-symbols-outlined text-base">undo</span>
+        <iconify-icon icon="lucide:undo-2" class="text-base"></iconify-icon>
         <span>Undo</span>
       </button>
       <button type="button" onclick="formatDoc('redo')" title="Redo (Ctrl+Y)" class="toolbar-btn">
-        <span class="material-symbols-outlined text-base">redo</span>
+        <iconify-icon icon="lucide:redo-2" class="text-base"></iconify-icon>
         <span>Redo</span>
       </button>
 
@@ -254,26 +254,26 @@
 
       <!-- Image -->
       <button type="button" onclick="document.getElementById('inputInsertImage').click()" title="Sisip Gambar / Logo / Stempel" class="toolbar-btn">
-        <span class="material-symbols-outlined text-base">image</span>
+        <iconify-icon icon="lucide:image" class="text-base"></iconify-icon>
         <span>Image</span>
       </button>
       <input type="file" id="inputInsertImage" accept="image/*" class="hidden" onchange="handleInsertImage(this)">
 
       <!-- Table -->
       <button type="button" onclick="sisipTabelEditor()" title="Sisip Tabel" class="toolbar-btn">
-        <span class="material-symbols-outlined text-base">table_chart</span>
+        <iconify-icon icon="lucide:table" class="text-base"></iconify-icon>
         <span>Table</span>
       </button>
 
       <!-- Link -->
       <button type="button" onclick="sisipLinkEditor()" title="Sisip Tautan" class="toolbar-btn">
-        <span class="material-symbols-outlined text-base">link</span>
+        <iconify-icon icon="lucide:link" class="text-base"></iconify-icon>
         <span>Link</span>
       </button>
 
       <!-- Pembatas Baris -->
       <button type="button" onclick="formatDoc('insertHorizontalRule')" title="Garis Pembatas" class="toolbar-btn">
-        <span class="material-symbols-outlined text-base">horizontal_rule</span>
+        <iconify-icon icon="lucide:minus" class="text-base"></iconify-icon>
         <span>Garis</span>
       </button>
 
@@ -281,23 +281,23 @@
 
       <!-- Header & Footer Quick Scroll -->
       <button type="button" onclick="fokusKeKopSurat()" title="Ke Kop Surat" class="toolbar-btn">
-        <span class="material-symbols-outlined text-base">vertical_align_top</span>
+        <iconify-icon icon="lucide:arrow-up-to-line" class="text-base"></iconify-icon>
         <span>Header</span>
       </button>
       <button type="button" onclick="fokusKeFooter()" title="Ke Tanda Tangan" class="toolbar-btn">
-        <span class="material-symbols-outlined text-base">vertical_align_bottom</span>
+        <iconify-icon icon="lucide:arrow-down-to-line" class="text-base"></iconify-icon>
         <span>Footer</span>
       </button>
 
       <!-- Page Break -->
       <button type="button" onclick="sisipPageBreak()" title="Pemisah Halaman" class="toolbar-btn">
-        <span class="material-symbols-outlined text-base">insert_page_break</span>
+        <iconify-icon icon="lucide:separator-horizontal" class="text-base"></iconify-icon>
         <span>Break</span>
       </button>
 
       <!-- Clear Formatting -->
       <button type="button" onclick="formatDoc('removeFormat')" title="Bersihkan Format" class="toolbar-btn">
-        <span class="material-symbols-outlined text-base">format_clear</span>
+        <iconify-icon icon="lucide:remove-formatting" class="text-base"></iconify-icon>
         <span>Bersihkan</span>
       </button>
 
@@ -305,7 +305,7 @@
 
       <!-- Fullscreen Toggle -->
       <button type="button" onclick="toggleFullscreenEditor()" title="Fokus Layar Penuh" class="toolbar-btn text-slate-500 hover:text-primary">
-        <span class="material-symbols-outlined text-lg" id="iconFullscreen">fullscreen</span>
+        <iconify-icon icon="lucide:maximize-2" class="text-lg" id="iconFullscreen"></iconify-icon>
       </button>
 
     </div>
@@ -325,7 +325,7 @@
           <div id="badgePaperSizeLive" 
                class="no-print absolute top-3 right-4 z-10 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100/90 border border-slate-200 text-[11px] font-mono font-bold text-slate-600 shadow-2xs transition-all duration-300 select-none cursor-default"
                title="Ukuran kertas dokumen saat ini">
-            <span class="material-symbols-outlined text-[13px] text-primary">aspect_ratio</span>
+            <iconify-icon icon="tabler:dimensions" class="text-[13px] text-primary"></iconify-icon>
             <span id="badgePaperSizeLiveText">{{ $currentPaperSize }} &bull; {!! $currentPaperSize === 'F4' ? '215 &times; 330 mm' : ($currentPaperSize === 'LETTER' ? '216 &times; 279 mm' : ($currentPaperSize === 'LEGAL' ? '216 &times; 356 mm' : '210 &times; 297 mm')) !!}</span>
           </div>
 
@@ -427,7 +427,7 @@
 
             <!-- Highlight Color -->
             <label class="format-btn relative cursor-pointer text-amber-500" title="Warna Highlight (Stabilo)">
-              <span class="material-symbols-outlined text-sm">ink_highlighter</span>
+              <iconify-icon icon="lucide:highlighter" class="text-sm"></iconify-icon>
               <input type="color" value="#fef08a" onchange="formatDoc('hiliteColor', this.value)" class="absolute inset-0 opacity-0 cursor-pointer w-full h-full">
             </label>
 
@@ -452,32 +452,32 @@
             <!-- Alignment Buttons -->
             <div class="grid grid-cols-4 gap-1 p-1 border border-slate-200 rounded-lg bg-slate-50/70">
               <button type="button" onclick="formatDoc('justifyLeft')" title="Rata Kiri" class="format-btn">
-                <span class="material-symbols-outlined text-base">format_align_left</span>
+                <iconify-icon icon="lucide:align-left" class="text-base"></iconify-icon>
               </button>
               <button type="button" onclick="formatDoc('justifyCenter')" title="Rata Tengah" class="format-btn">
-                <span class="material-symbols-outlined text-base">format_align_center</span>
+                <iconify-icon icon="lucide:align-center" class="text-base"></iconify-icon>
               </button>
               <button type="button" onclick="formatDoc('justifyRight')" title="Rata Kanan" class="format-btn">
-                <span class="material-symbols-outlined text-base">format_align_right</span>
+                <iconify-icon icon="lucide:align-right" class="text-base"></iconify-icon>
               </button>
               <button type="button" onclick="formatDoc('justifyFull')" title="Rata Kiri-Kanan" class="format-btn">
-                <span class="material-symbols-outlined text-base">format_align_justify</span>
+                <iconify-icon icon="lucide:align-justify" class="text-base"></iconify-icon>
               </button>
             </div>
 
             <!-- Indent & Lists Buttons -->
             <div class="grid grid-cols-4 gap-1 p-1 border border-slate-200 rounded-lg bg-slate-50/70">
               <button type="button" onclick="formatDoc('outdent')" title="Kurangi Indent" class="format-btn">
-                <span class="material-symbols-outlined text-base">format_indent_decrease</span>
+                <iconify-icon icon="lucide:outdent" class="text-base"></iconify-icon>
               </button>
               <button type="button" onclick="formatDoc('indent')" title="Tambah Indent" class="format-btn">
-                <span class="material-symbols-outlined text-base">format_indent_increase</span>
+                <iconify-icon icon="lucide:indent" class="text-base"></iconify-icon>
               </button>
               <button type="button" onclick="formatDoc('insertOrderedList')" title="Daftar Nomor" class="format-btn">
-                <span class="material-symbols-outlined text-base">format_list_numbered</span>
+                <iconify-icon icon="lucide:list-ordered" class="text-base"></iconify-icon>
               </button>
               <button type="button" onclick="formatDoc('insertUnorderedList')" title="Daftar Poin" class="format-btn">
-                <span class="material-symbols-outlined text-base">format_list_bulleted</span>
+                <iconify-icon icon="lucide:list" class="text-base"></iconify-icon>
               </button>
             </div>
           </div>
@@ -494,7 +494,7 @@
           <div class="space-y-1.5">
             <div class="flex items-center justify-between">
               <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1">
-                <span class="material-symbols-outlined text-xs">aspect_ratio</span>
+                <iconify-icon icon="tabler:dimensions" class="text-xs"></iconify-icon>
                 Ukuran Kertas
               </label>
               <span class="text-[10px] text-slate-400 font-mono" id="labelDimensiKertasEditor">210 &times; 297 mm</span>
@@ -548,11 +548,11 @@
             <div class="flex items-center gap-2 pt-1">
               <button type="button" onclick="document.getElementById('inGantiLogoKop').click()" 
                       class="flex-1 py-1.5 px-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-md text-[11px] font-semibold transition-colors flex items-center justify-center gap-1 cursor-pointer">
-                <span class="material-symbols-outlined text-xs">image</span> Ganti Logo
+                <iconify-icon icon="lucide:image" class="text-xs"></iconify-icon> Ganti Logo
               </button>
               <button type="button" onclick="resetKopSuratDefault()" 
                       class="flex-1 py-1.5 px-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-md text-[11px] font-semibold transition-colors flex items-center justify-center gap-1 cursor-pointer">
-                <span class="material-symbols-outlined text-xs">restart_alt</span> Reset Kop
+                <iconify-icon icon="lucide:rotate-ccw" class="text-xs"></iconify-icon> Reset Kop
               </button>
             </div>
             <p class="text-[10px] text-slate-400 leading-normal">
@@ -578,7 +578,7 @@
         <span class="text-slate-400 text-[11px]" id="docWordCount">0 kata</span>
         <span class="text-slate-300">|</span>
         <span class="text-slate-600 text-[11px] flex items-center gap-1 font-medium" id="footerPaperSizeStatus">
-          <span class="material-symbols-outlined text-xs text-primary">aspect_ratio</span>
+          <iconify-icon icon="tabler:dimensions" class="text-xs text-primary"></iconify-icon>
           Format: <strong class="text-slate-800 font-mono">{{ $currentPaperSize }}</strong>
         </span>
       </div>
@@ -602,19 +602,19 @@
         <!-- ACTION BUTTONS -->
         <button type="button" onclick="handlePreviewPdf()" 
                 class="px-4 py-2 bg-slate-200 text-slate-700 hover:bg-slate-300 rounded-lg font-bold text-xs shadow-2xs transition-colors flex items-center gap-1.5 cursor-pointer">
-          <span class="material-symbols-outlined text-base">visibility</span>
+          <iconify-icon icon="lucide:eye" class="text-base"></iconify-icon>
           PREVIEW PDF
         </button>
 
         <button type="button" onclick="submitSimpanNaskah('draft')" id="btnSimpanDraft"
                 class="px-4 py-2 bg-slate-200 text-slate-700 hover:bg-slate-300 rounded-lg font-bold text-xs shadow-2xs transition-colors flex items-center gap-1.5 cursor-pointer">
-          <span class="material-symbols-outlined text-base">save_as</span>
+          <iconify-icon icon="lucide:save" class="text-base"></iconify-icon>
           SIMPAN DRAFT
         </button>
 
         <button type="button" onclick="submitSimpanNaskah('terbit')" id="btnTerbitkan"
                 class="px-5 py-2 bg-primary text-white hover:bg-primary-dark rounded-lg font-bold text-xs shadow-sm transition-colors flex items-center gap-1.5 cursor-pointer">
-          <span class="material-symbols-outlined text-base">send</span>
+          <iconify-icon icon="lucide:send" class="text-base"></iconify-icon>
           {{ isset($surat) ? 'SIMPAN PERUBAHAN' : 'TERBITKAN' }}
         </button>
 
@@ -711,7 +711,7 @@ function toggleAccordionForm() {
   const body = document.getElementById('contentFormBody');
   const icon = document.getElementById('iconChevronForm');
   body.style.display = isFormOpen ? 'block' : 'none';
-  icon.textContent = isFormOpen ? 'expand_less' : 'expand_more';
+  icon.setAttribute('icon', isFormOpen ? 'lucide:chevron-up' : 'lucide:chevron-down');
 }
 
 function toggleAccordionEditor() {
@@ -721,7 +721,7 @@ function toggleAccordionEditor() {
   const icon = document.getElementById('iconChevronEditor');
   container.style.display = isEditorOpen ? 'flex' : 'none';
   toolbar.style.display = isEditorOpen ? 'flex' : 'none';
-  icon.textContent = isEditorOpen ? 'expand_less' : 'expand_more';
+  icon.setAttribute('icon', isEditorOpen ? 'lucide:chevron-up' : 'lucide:chevron-down');
 }
 
 // ==========================================
@@ -843,10 +843,10 @@ function toggleFullscreenEditor() {
     elem.requestFullscreen().catch(err => {
       alert(`Error fullscreen: ${err.message}`);
     });
-    document.getElementById('iconFullscreen').textContent = 'fullscreen_exit';
+    document.getElementById('iconFullscreen').setAttribute('icon', 'lucide:minimize-2');
   } else {
     document.exitFullscreen();
-    document.getElementById('iconFullscreen').textContent = 'fullscreen';
+    document.getElementById('iconFullscreen').setAttribute('icon', 'lucide:maximize-2');
   }
 }
 
@@ -972,7 +972,7 @@ function changePaperSize(ukuran) {
   // 6. Update Status Bar di Footer
   const statusFooter = document.getElementById('footerPaperSizeStatus');
   if (statusFooter) {
-    statusFooter.innerHTML = `<span class="material-symbols-outlined text-xs text-primary">aspect_ratio</span> Format: <strong class="text-slate-800 font-mono">${ukuran}</strong> (${config.label})`;
+    statusFooter.innerHTML = `<iconify-icon icon="tabler:dimensions" class="text-xs text-primary"></iconify-icon> Format: <strong class="text-slate-800 font-mono">${ukuran}</strong> (${config.label})`;
   }
 }
 
@@ -1016,7 +1016,7 @@ function submitSimpanNaskah(status) {
   const btn = status === 'draft' ? document.getElementById('btnSimpanDraft') : document.getElementById('btnTerbitkan');
   const originalText = btn.innerHTML;
   btn.disabled = true;
-  btn.innerHTML = `<span class="material-symbols-outlined text-sm animate-spin">refresh</span> Menyimpan...`;
+  btn.innerHTML = `<iconify-icon icon="lucide:refresh-cw" class="text-sm animate-spin"></iconify-icon> Menyimpan...`;
 
   fetch(form.action, {
     method: 'POST',

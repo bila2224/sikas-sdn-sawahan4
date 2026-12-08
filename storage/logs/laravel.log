@@ -2333,7 +2333,6 @@ LINE 1: select * from \"kelas\" where \"guru_id\" = $1 and \"tahun_ajaran...
 #9 C:/Users/ASUS/.gemini/antigravity/brain/568fc922-42a6-484b-bc36-d5da52700985/scratch/test_siswa_nav.php(20): Illuminate/View/View->render()
 #10 {main}
 "} 
-<<<<<<< HEAD
 [2026-11-17 01:39:06] local.ERROR: Undefined variable $videoEmbedUrl (View: C:\Dhani\Kuliah\Proyek Akhir Kuliah\Full ver 1\sikas-sdn-sawahan4\resources\views\public\home.blade.php) {"exception":"[object] (Illuminate\\View\\ViewException(code: 0): Undefined variable $videoEmbedUrl (View: C:\\Dhani\\Kuliah\\Proyek Akhir Kuliah\\Full ver 1\\sikas-sdn-sawahan4\\resources\\views\\public\\home.blade.php) at C:/Dhani/Kuliah/Proyek Akhir Kuliah/Full ver 1/sikas-sdn-sawahan4/storage/framework/views/6e5bbbf09661579166fc06b357bd950a.php:838)
 [stacktrace]
 #0 C:/Dhani/Kuliah/Proyek Akhir Kuliah/Full ver 1/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/View/Engines/PhpEngine.php(60): Illuminate/View/Engines/CompilerEngine->handleViewException(Object(ErrorException), 1)
@@ -2687,7 +2686,6 @@ LINE 1: select * from \"kelas\" where \"guru_id\" = $1 and \"tahun_ajaran...
 #55 C:/Dhani/Kuliah/Proyek Akhir Kuliah/Full ver 1/sikas-sdn-sawahan4/public/index.php(20): Illuminate/Foundation/Application->handleRequest(Object(Illuminate/Http/Request))
 #56 C:/Dhani/Kuliah/Proyek Akhir Kuliah/Full ver 1/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php(23): require_once('C://Dhani//Kuliah...')
 #57 {main}
-=======
 [2026-11-15 20:12:55] local.ERROR: PHP Parse error: Syntax error, unexpected T_NS_SEPARATOR on line 1 {"exception":"[object] (Psy\\Exception\\ParseErrorException(code: 0): PHP Parse error: Syntax error, unexpected T_NS_SEPARATOR on line 1 at E:/PA KU/sikas-sdn-sawahan4/vendor/psy/psysh/src/Exception/ParseErrorException.php:44)
 [stacktrace]
 #0 E:/PA KU/sikas-sdn-sawahan4/vendor/psy/psysh/src/CodeCleaner.php(657): Psy/Exception/ParseErrorException::fromParseError(Object(PhpParser/Error))
@@ -2912,7 +2910,6 @@ LINE 1: select * from \"tahun_ajaran\" where \"aktif\" = $1 limit 1
 #8 E:/PA KU/sikas-sdn-sawahan4/vendor/laravel/framework/src/Illuminate/View/View.php(161): Illuminate/View/View->renderContents()
 #9 C:/Users/ASUS/.gemini/antigravity/brain/156e4347-612a-4c5d-902d-2ebdec85383e/scratch/test_calendars.php(27): Illuminate/View/View->render()
 #10 {main}
->>>>>>> 9239363adfe16a8eeae464fe9639e33e192a9a52
 "} 
 [2026-11-30 23:18:46] local.ERROR: Writing to C:/Users/ASUS/AppData/Roaming/PsySH/psysh_history is not allowed. {"exception":"[object] (ErrorException(code: 0): Writing to C:/Users/ASUS/AppData/Roaming/PsySH/psysh_history is not allowed. at E:/PA KU/sikas-sdn-sawahan4/vendor/psy/psysh/src/ConfigPaths.php:480)
 [stacktrace]

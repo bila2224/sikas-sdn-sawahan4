@@ -205,17 +205,9 @@
             <span id="icon-accAkademik" class="material-symbols-outlined text-base transition-transform duration-200 {{ $aktifAkademik ? 'rotate-90' : '' }}">chevron_right</span>
           </button>
           <div id="content-accAkademik" class="pl-8 pr-1 mt-1 space-y-1 {{ $aktifAkademik ? '' : 'hidden' }}">
-            <a href="{{ route('portal.siswa.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium {{ request()->routeIs('portal.siswa.index', 'portal.siswa.show') ? 'bg-primary text-white font-bold' : 'text-on-surface-variant hover:text-primary hover:bg-sky-50' }}">
+            <a href="{{ route('portal.siswa.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium {{ request()->routeIs('portal.siswa.*') ? 'bg-primary text-white font-bold' : 'text-on-surface-variant hover:text-primary hover:bg-sky-50' }}">
               <span class="material-symbols-outlined text-base">badge</span>
               <span>Daftar Siswa</span>
-            </a>
-            <a href="{{ route('portal.siswa.create') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium {{ request()->routeIs('portal.siswa.create', 'portal.siswa.edit') ? 'bg-primary text-white font-bold' : 'text-on-surface-variant hover:text-primary hover:bg-sky-50' }}">
-              <span class="material-symbols-outlined text-base">person_add</span>
-              <span>+ Tambah Siswa</span>
-            </a>
-            <a href="{{ route('portal.siswa.import.form') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium {{ request()->routeIs('portal.siswa.import.*') ? 'bg-primary text-white font-bold' : 'text-on-surface-variant hover:text-primary hover:bg-sky-50' }}">
-              <span class="material-symbols-outlined text-base">upload_file</span>
-              <span>📥 Import Siswa (CSV)</span>
             </a>
             <a href="{{ route('portal.presensi.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium {{ request()->routeIs('portal.presensi.*') ? 'bg-primary text-white font-bold' : 'text-on-surface-variant hover:text-primary hover:bg-sky-50' }}">
               <span class="material-symbols-outlined text-base">how_to_reg</span>
@@ -295,13 +287,9 @@
             <span id="icon-accPengaturan" class="material-symbols-outlined text-base transition-transform duration-200 {{ $aktifPengaturan ? 'rotate-90' : '' }}">chevron_right</span>
           </button>
           <div id="content-accPengaturan" class="pl-8 pr-1 mt-1 space-y-1 {{ $aktifPengaturan ? '' : 'hidden' }}">
-            <a href="{{ route('portal.kelas.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium {{ request()->routeIs('portal.kelas.*') ? 'bg-primary text-white font-bold' : 'text-on-surface-variant hover:text-primary hover:bg-sky-50' }}">
+            <a href="{{ route('portal.kelas.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium {{ request()->routeIs('portal.kelas.*', 'portal.tahun-ajaran.*') ? 'bg-primary text-white font-bold' : 'text-on-surface-variant hover:text-primary hover:bg-sky-50' }}">
               <span class="material-symbols-outlined text-base">meeting_room</span>
-              <span>Kelola Kelas</span>
-            </a>
-            <a href="{{ route('portal.tahun-ajaran.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium {{ request()->routeIs('portal.tahun-ajaran.*') ? 'bg-primary text-white font-bold' : 'text-on-surface-variant hover:text-primary hover:bg-sky-50' }}">
-              <span class="material-symbols-outlined text-base">calendar_month</span>
-              <span>Tahun Ajaran</span>
+              <span>Kelas & Tahun Ajaran</span>
             </a>
             <a href="{{ route('portal.pengaturan-sekolah.edit') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium {{ request()->routeIs('portal.pengaturan-sekolah.*') ? 'bg-primary text-white font-bold' : 'text-on-surface-variant hover:text-primary hover:bg-sky-50' }}">
               <span class="material-symbols-outlined text-base">location_on</span>
