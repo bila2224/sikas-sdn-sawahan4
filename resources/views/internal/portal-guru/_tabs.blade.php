@@ -1,9 +1,13 @@
 <div class="flex items-center gap-2 p-1.5 bg-white border border-[#b9ddf5]/70 rounded-2xl shadow-xs overflow-x-auto mb-6">
   @php
+    $isSecurity = auth()->user()->hasRole('Security');
+
     $tabs = [
       ['route' => 'portal.guru.index', 'icon' => 'home', 'label' => 'Beranda Guru'],
       ['route' => 'portal.guru.dokumen', 'icon' => 'description', 'label' => 'Dokumen Kepegawaian'],
-      ['route' => 'portal.guru.modul-ajar', 'icon' => 'menu_book', 'label' => 'Modul Ajar'],
+      ...($isSecurity ? [] : [
+        ['route' => 'portal.guru.modul-ajar', 'icon' => 'menu_book', 'label' => 'Modul Ajar'],
+      ]),
       ['route' => 'portal.guru.kehadiran', 'icon' => 'event_available', 'label' => 'Kehadiran & Laporan Izin'],
     ];
   @endphp

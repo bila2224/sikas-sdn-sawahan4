@@ -80,12 +80,15 @@ Route::middleware('auth')->prefix('portal')->name('portal.')->group(function () 
     Route::middleware('role:Admin,Guru Biasa,Kepala Sekolah,Security')->group(function () {
         Route::get('/guru', [PortalGuruController::class, 'beranda'])->name('guru.index');
         Route::get('/guru/dokumen', [PortalGuruController::class, 'dokumen'])->name('guru.dokumen');
+        Route::get('/guru/kehadiran', [PortalGuruController::class, 'kehadiran'])->name('guru.kehadiran');
+        Route::get('/guru/laporan-izin', [PortalGuruController::class, 'laporanIzin'])->name('guru.laporan-izin');
+    });
+
+    Route::middleware('role:Admin, Guru Biasa, Kepala Sekolah')->group(function (){
         Route::get('/guru/modul-ajar', [PortalGuruController::class, 'modulAjar'])->name('guru.modul-ajar');
         Route::post('/guru/modul-ajar', [ModulAjarController::class, 'store'])->name('guru.modul-ajar.store');
         Route::get('/guru/modul-ajar/{modulAjar}/download', [ModulAjarController::class, 'download'])->name('guru.modul-ajar.download');
         Route::delete('/guru/modul-ajar/{modulAjar}', [ModulAjarController::class, 'destroy'])->name('guru.modul-ajar.destroy');
-        Route::get('/guru/kehadiran', [PortalGuruController::class, 'kehadiran'])->name('guru.kehadiran');
-        Route::get('/guru/laporan-izin', [PortalGuruController::class, 'laporanIzin'])->name('guru.laporan-izin');
     });
 
     Route::middleware('role:Admin,Guru Sarpras')->group(function () {

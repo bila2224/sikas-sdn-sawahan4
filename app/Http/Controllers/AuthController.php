@@ -98,7 +98,7 @@ class AuthController extends Controller
             'Admin'          => route('portal.dashboard'),
             'Kepala Sekolah' => route('portal.dashboard'),
             'Guru Biasa', 'Guru Sarpras' => route('portal.dashboard'),
-            'Security'       => route('portal.guru.dashboard'),
+            'Security'       => route('portal.dashboard'),
             default          => route('portal.dashboard'),
         };
     }
