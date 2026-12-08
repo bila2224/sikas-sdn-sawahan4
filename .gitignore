@@ -1,6 +1,3 @@
-# Created by https://www.toptal.com/developers/gitignore/api/laravel
-# Edit at https://www.toptal.com/developers/gitignore?templates=laravel
-
 ### Laravel ###
 /vendor/
 node_modules/
@@ -32,3 +29,4 @@ Homestead.json
 /storage/framework/cache/*
 /storage/framework/sessions/*
 /storage/logs/*
+/storage/logs/*.log

@@ -20,8 +20,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        // Badge notifikasi di sidebar (Dokumen Guru & Pengajuan Izin menunggu),
-        // otomatis tersedia di semua halaman yang pakai layouts.internal.
+        if ($this->app->environment('production')) {
+            \Illuminate\Support\Facades\URL::forceScheme('https');    
+        }
+        
         View::composer('layouts.internal', function ($view) {
             if (! auth()->check()) {
                 return;
