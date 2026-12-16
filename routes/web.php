@@ -58,7 +58,7 @@ Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->n
 Route::middleware('auth')->prefix('portal')->name('portal.')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    Route::middleware('role:Admin,Guru Biasa')->group(function () {
+    Route::middleware('role:Admin,Guru Kelas')->group(function () {
         Route::get('/siswa', [SiswaController::class, 'index'])->name('siswa.index');
         Route::get('/siswa/export', [SiswaController::class, 'export'])->name('siswa.export');
         Route::get('/siswa/import/form', [SiswaController::class, 'importForm'])->name('siswa.import.form');
@@ -77,13 +77,13 @@ Route::middleware('auth')->prefix('portal')->name('portal.')->group(function () 
         Route::delete('/siswa/{siswa}/wali-murid/{waliMurid}', [WaliMuridController::class, 'destroy'])->name('siswa.wali-murid.destroy');
     });
 
-    Route::middleware('role:Admin,Guru Biasa,Kepala Sekolah,Security')->group(function () {
+    Route::middleware('role:Admin,Guru Kelas,Kepala Sekolah,Security')->group(function () {
         Route::get('/guru', [PortalGuruController::class, 'beranda'])->name('guru.index');
         Route::get('/guru/dokumen', [PortalGuruController::class, 'dokumen'])->name('guru.dokumen');
         Route::get('/guru/kehadiran', [PortalGuruController::class, 'kehadiran'])->name('guru.kehadiran');
     });
 
-    Route::middleware('role:Admin, Guru Biasa, Kepala Sekolah')->group(function (){
+    Route::middleware('role:Admin,Guru Kelas,Kepala Sekolah')->group(function (){
         Route::get('/guru/modul-ajar', [PortalGuruController::class, 'modulAjar'])->name('guru.modul-ajar');
         Route::post('/guru/modul-ajar', [ModulAjarController::class, 'store'])->name('guru.modul-ajar.store');
         Route::get('/guru/modul-ajar/{modulAjar}/download', [ModulAjarController::class, 'download'])->name('guru.modul-ajar.download');
@@ -129,7 +129,7 @@ Route::middleware('auth')->prefix('portal')->name('portal.')->group(function () 
     | PRESENSI GURU + VALIDASI GPS
     |----------------------------------------------------------------
     */
-    Route::middleware('role:Admin,Guru Biasa,Kepala Sekolah, Security')->prefix('presensi-guru')->name('presensi-guru.')->group(function () {
+    Route::middleware('role:Admin,Guru Kelas,Kepala Sekolah,Security')->prefix('presensi-guru')->name('presensi-guru.')->group(function () {
         Route::get('/', [PresensiGuruController::class, 'index'])->name('index');
         Route::post('/absen', [PresensiGuruController::class, 'absen'])->name('absen');
         Route::post('/manual', [PresensiGuruController::class, 'manualStore'])->name('manual');
@@ -146,7 +146,7 @@ Route::middleware('auth')->prefix('portal')->name('portal.')->group(function () 
     | PENGAJUAN IZIN GURU (disetujui Admin atau Kepala Sekolah)
     |----------------------------------------------------------------
     */
-    Route::middleware('role:Admin,Guru Biasa,Kepala Sekolah, Security')->prefix('izin-guru')->name('izin-guru.')->group(function () {
+    Route::middleware('role:Admin,Guru Kelas,Kepala Sekolah,Security')->prefix('izin-guru')->name('izin-guru.')->group(function () {
         Route::get('/', [IzinGuruController::class, 'index'])->name('index');
         Route::get('/ajukan', [IzinGuruController::class, 'create'])->name('create');
         Route::post('/', [IzinGuruController::class, 'store'])->name('store');
@@ -161,7 +161,7 @@ Route::middleware('auth')->prefix('portal')->name('portal.')->group(function () 
     | DOKUMEN GURU
     |----------------------------------------------------------------
     */
-    Route::middleware('role:Admin,Guru Biasa,Kepala Sekolah, security')->prefix('dokumen-guru')->name('dokumen-guru.')->group(function () {
+    Route::middleware('role:Admin,Guru Kelas,Kepala Sekolah,Security')->prefix('dokumen-guru')->name('dokumen-guru.')->group(function () {
         Route::get('/', [DokumenGuruController::class, 'index'])->name('index');
         Route::get('/unggah', [DokumenGuruController::class, 'create'])->name('create');
         Route::post('/', [DokumenGuruController::class, 'store'])->name('store');
@@ -210,7 +210,7 @@ Route::middleware('auth')->prefix('portal')->name('portal.')->group(function () 
     | IJAZAH DIGITAL
     |----------------------------------------------------------------
     */
-    Route::middleware('role:Admin,Guru Biasa')->prefix('ijazah')->name('ijazah.')->group(function () {
+    Route::middleware('role:Admin,Guru Kelas')->prefix('ijazah')->name('ijazah.')->group(function () {
         Route::get('/', [IjazahController::class, 'index'])->name('index');
         Route::get('/download-zip', [IjazahController::class, 'downloadZip'])->name('download-zip');
         Route::get('/{siswa}/unggah', [IjazahController::class, 'uploadForm'])->name('upload.form');
@@ -225,7 +225,7 @@ Route::middleware('auth')->prefix('portal')->name('portal.')->group(function () 
     | PROSES KENAIKAN KELAS (4 tahap)
     |----------------------------------------------------------------
     */
-    Route::middleware('role:Admin,Guru Biasa')->prefix('kenaikan-kelas')->name('kenaikan-kelas.')->group(function () {
+    Route::middleware('role:Admin,Guru Kelas')->prefix('kenaikan-kelas')->name('kenaikan-kelas.')->group(function () {
         Route::get('/', [KenaikanKelasController::class, 'start'])->name('start');
         Route::match(['GET', 'POST'], '/verifikasi', [KenaikanKelasController::class, 'verifikasi'])->name('verifikasi');
         Route::match(['GET', 'POST'], '/konfirmasi', [KenaikanKelasController::class, 'konfirmasi'])->name('konfirmasi');
@@ -238,7 +238,7 @@ Route::middleware('auth')->prefix('portal')->name('portal.')->group(function () 
     | PRESTASI SISWA
     |----------------------------------------------------------------
     */
-    Route::middleware('role:Admin,Guru Biasa')->prefix('prestasi')->name('prestasi.')->group(function () {
+    Route::middleware('role:Admin,Guru Kelas')->prefix('prestasi')->name('prestasi.')->group(function () {
         Route::get('/', [PrestasiController::class, 'index'])->name('index');
         Route::get('/tambah', [PrestasiController::class, 'create'])->name('create');
         Route::post('/', [PrestasiController::class, 'store'])->name('store');
@@ -256,7 +256,7 @@ Route::middleware('auth')->prefix('portal')->name('portal.')->group(function () 
     | PRESENSI SISWA (Admin & Guru boleh input; export tersedia untuk semua)
     |----------------------------------------------------------------
     */
-    Route::middleware('role:Admin,Guru Biasa')->prefix('presensi')->name('presensi.')->group(function () {
+    Route::middleware('role:Admin,Guru Kelas')->prefix('presensi')->name('presensi.')->group(function () {
         Route::get('/', [PresensiController::class, 'index'])->name('index');
         Route::post('/', [PresensiController::class, 'store'])->name('store');
         Route::get('/rekap', [PresensiController::class, 'rekap'])->name('rekap');

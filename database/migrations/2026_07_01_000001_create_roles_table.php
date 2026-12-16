@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create('roles', function (Blueprint $table) {
             $table->id();
-            $table->string('nama_role', 50)->unique(); // Admin, Guru Biasa, Guru Sarpras, Kepala Sekolah
+            $table->string('nama_role', 50)->unique(); // Admin, Guru Kelas, Guru Sarpras, Kepala Sekolah
             $table->string('deskripsi', 255)->nullable();
             $table->timestamps();
         });

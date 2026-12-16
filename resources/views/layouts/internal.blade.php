@@ -86,7 +86,7 @@
   @php
     $isAdminSidebar = auth()->user()->role->nama_role === 'Admin';
     $isKepsekSidebar = auth()->user()->role->nama_role === 'Kepala Sekolah';
-    $isGuruBiasaSidebar = auth()->user()->role->nama_role === 'Guru Biasa';
+    $isGuruBiasaSidebar = auth()->user()->role->nama_role === 'Guru Kelas';
     $isGuruSarprasSidebar = auth()->user()->role->nama_role === 'Guru Sarpras';
     $isSecuritySidebar = auth()->user()->role->nama_role === 'Security';
 
@@ -192,7 +192,7 @@
         </div>
         @endif
 
-        <!-- DATA SISWA & AKADEMIK (Admin & Guru Biasa) -->
+        <!-- DATA SISWA & AKADEMIK (Admin & Guru Kelas) -->
         @if($isAdminSidebar || $isGuruBiasaSidebar)
         <div class="accordion-group">
           <button type="button" 
@@ -229,7 +229,7 @@
         </div>
         @endif
 
-        <!-- PORTAL GURU (Admin, Guru Biasa, Kepsek) -->
+        <!-- PORTAL GURU (Admin, Guru Kelas, Kepsek) -->
         @if($isAdminSidebar || $isGuruBiasaSidebar || $isKepsekSidebar || $isSecuritySidebar)
         <a href="{{ route('portal.guru.index') }}" 
            class="flex items-center justify-between px-4 py-2.5 rounded-xl transition-all font-semibold text-sm {{ $aktifGuru ? 'bg-[#0288d1] text-white shadow-[0_4px_12px_rgba(2,136,209,0.3)]' : 'text-on-surface-variant hover:bg-surface-container-high/60 hover:text-primary' }}">
@@ -349,32 +349,32 @@
   </aside>
 
   <!-- MAIN APP CONTAINER -->
-  <div class="lg:pl-72 flex flex-col min-h-screen">
+  <div class="lg:pl-72 flex flex-col min-h-screen w-full overflow-x-hidden">
     
     <!-- TOPBAR HEADER (Lentera Sawahan IV) -->
-    <header class="fixed top-0 left-0 right-0 lg:left-72 h-20 bg-[#eef4ff]/90 backdrop-blur-xl border-b border-[#b9ddf5]/70 shadow-[0_1px_10px_rgba(2,136,209,0.05)] z-30 flex items-center justify-between px-4 sm:px-6 md:px-8">
+    <header class="fixed top-0 left-0 right-0 lg:left-72 h-20 bg-[#eef4ff]/90 backdrop-blur-xl border-b border-[#b9ddf5]/70 shadow-[0_1px_10px_rgba(2,136,209,0.05)] z-30 flex items-center justify-between gap-2 px-3 sm:px-6 md:px-8">
       
       <!-- Left: Mobile Toggle & School Title -->
-      <div class="flex items-center gap-3 md:gap-4">
+      <div class="flex items-center gap-2 sm:gap-4 min-w-0 flex-1">
         
         <!-- Hamburger Menu Toggle (Mobile) -->
         <button type="button" 
-                class="lg:hidden w-10 h-10 rounded-xl bg-white border border-[#b9ddf5] flex items-center justify-center text-primary shadow-xs hover:bg-sky-50 transition-colors"
+                class="lg:hidden shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white border border-[#b9ddf5] flex items-center justify-center text-primary shadow-xs hover:bg-sky-50 transition-colors"
                 onclick="toggleSidebar()"
                 aria-label="Toggle menu">
           <span class="material-symbols-outlined text-2xl">menu</span>
         </button>
 
-        <div class="flex flex-col">
-          <span class="font-extrabold text-xs sm:text-sm md:text-base text-[#071d31] tracking-tight truncate max-w-[200px] sm:max-w-none">
+        <div class="flex flex-col min-w-0 flex-1">
+          <span class="font-extrabold text-xs sm:text-sm md:text-base text-[#071d31] tracking-tight truncate">
             SDN SAWAHAN IV/343 SURABAYA
           </span>
-          <div class="flex items-center gap-2">
-            <span class="text-[11px] text-on-surface-variant hidden sm:inline">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-[11px] text-on-surface-variant hidden sm:inline truncate">
               Sistem Informasi Akademik & Administrasi Sekolah
             </span>
-            <span class="w-1.5 h-1.5 rounded-full bg-outline-variant hidden sm:inline"></span>
-            <span class="text-[10px] sm:text-[11px] px-2.5 py-0.5 rounded-full bg-surface-container-high text-[#0288d1] font-bold border border-[#b9ddf5]">
+            <span class="w-1.5 h-1.5 rounded-full bg-outline-variant hidden sm:inline shrink-0"></span>
+            <span class="text-[10px] sm:text-[11px] px-2 py-0.5 rounded-full bg-surface-container-high text-[#0288d1] font-bold border border-[#b9ddf5] truncate max-w-full inline-block">
               TA {{ $tahunAjaranAktif->nama ?? '2024/2025' }} Semester {{ $tahunAjaranAktif->semester ?? 'Genap' }}
             </span>
           </div>
@@ -383,7 +383,7 @@
       </div>
 
       <!-- Right: Actions & User Capsule -->
-      <div class="flex items-center gap-2 sm:gap-4">
+      <div class="flex items-center gap-1.5 sm:gap-4 shrink-0">
         
         <!-- Link Website Publik -->
         <a href="{{ route('home') }}" 
@@ -452,7 +452,7 @@
     </header>
 
     <!-- CONTENT WRAPPER -->
-    <main class="w-full pt-20 px-4 sm:px-6 md:px-8 pb-12 flex-1">
+    <main class="w-full max-w-full overflow-x-hidden pt-24 px-3 sm:px-6 md:px-8 pb-12 flex-1">
       @yield('content')
     </main>
 
@@ -507,6 +507,17 @@
         document.getElementById('userMenu').classList.add('hidden');
         document.getElementById('userMenuArrow').classList.remove('rotate-180');
       }
+    });
+        // Otomatis bungkus semua tabel internal agar bisa di-swipe kiri-kanan di HP tanpa offside
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('main table.mini-table').forEach(function (tbl) {
+        if (!tbl.closest('.table-responsive') && !tbl.closest('.overflow-x-auto')) {
+          const wrap = document.createElement('div');
+          wrap.className = 'table-responsive';
+          tbl.parentNode.insertBefore(wrap, tbl);
+          wrap.appendChild(tbl);
+        }
+      });
     });
   </script>
 

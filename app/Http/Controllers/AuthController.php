@@ -97,7 +97,7 @@ class AuthController extends Controller
         return match ($user->role->nama_role) {
             'Admin'          => route('portal.dashboard'),
             'Kepala Sekolah' => route('portal.dashboard'),
-            'Guru Biasa', 'Guru Sarpras' => route('portal.dashboard'),
+            'Guru Kelas', 'Guru Sarpras' => route('portal.dashboard'),
             'Security'       => route('portal.dashboard'),
             default          => route('portal.dashboard'),
         };

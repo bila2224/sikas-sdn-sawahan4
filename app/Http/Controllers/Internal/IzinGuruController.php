@@ -14,7 +14,7 @@ class IzinGuruController extends Controller
 
     /**
      * Admin/Kepala Sekolah: tinjau semua pengajuan izin dari seluruh guru.
-     * Guru Biasa/Guru Sarpras: lihat riwayat pengajuan izin milik sendiri.
+     * Guru Kelas/Guru Sarpras: lihat riwayat pengajuan izin milik sendiri.
      */
     public function index(Request $request)
     {

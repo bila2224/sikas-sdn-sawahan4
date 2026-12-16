@@ -443,7 +443,7 @@
       </div>
 
     @else
-      {{-- TAMPILAN GURU BIASA: RIWAYAT PENGAJUAN IZIN SAYA --}}
+      {{-- TAMPILAN Guru Kelas: RIWAYAT PENGAJUAN IZIN SAYA --}}
       <div class="flex items-center justify-between pb-4 border-b border-slate-100 mb-5">
         <div>
           <h2 class="text-base font-extrabold text-slate-800 flex items-center gap-2">

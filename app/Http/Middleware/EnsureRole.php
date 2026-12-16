@@ -10,7 +10,7 @@ class EnsureRole
 {
     /**
      * Membatasi akses hanya untuk role tertentu.
-     * Pemakaian: ->middleware('role:Admin') atau ->middleware('role:Admin,Guru Biasa')
+     * Pemakaian: ->middleware('role:Admin') atau ->middleware('role:Admin,Guru Kelas')
      */
     public function handle(Request $request, Closure $next, string ...$roles): Response
     {

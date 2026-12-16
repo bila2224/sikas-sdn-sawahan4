@@ -48,7 +48,7 @@
         <label style="font-size:12px;font-weight:600;display:block;margin-bottom:6px">Role / Hak Akses *</label>
         <select name="role_id" required style="width:100%;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:13px">
           @foreach($roles as $r)
-            <option value="{{ $r->id }}" {{ old('role_id', $roles->firstWhere('nama_role', 'Guru Biasa')->id ?? '') == $r->id ? 'selected' : '' }}>
+            <option value="{{ $r->id }}" {{ old('role_id', $roles->firstWhere('nama_role', 'Guru Kelas')->id ?? '') == $r->id ? 'selected' : '' }}>
               {{ $r->nama_role }}
             </option>
           @endforeach

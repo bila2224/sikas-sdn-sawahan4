@@ -14,7 +14,7 @@ class DokumenGuruController extends Controller
 
     /**
      * Admin/Kepala Sekolah: lihat & verifikasi dokumen SEMUA guru.
-     * Guru Biasa/Guru Sarpras: lihat & kelola dokumen milik SENDIRI saja.
+     * Guru Kelas/Guru Sarpras: lihat & kelola dokumen milik SENDIRI saja.
      */
     public function index(Request $request)
     {

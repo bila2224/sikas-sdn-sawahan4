@@ -28,7 +28,7 @@ class DatabaseSeeder extends Seeder
                 'jabatan'   => 'Admin / TU',
             ],
             [
-                'role'      => 'Guru Biasa',
+                'role'      => 'Guru Kelas',
                 'nama'      => 'Sari Rahayu, S.Pd',
                 'username'  => 'guru.sari',
                 'nip'       => '199203152019032001',
@@ -133,7 +133,7 @@ class DatabaseSeeder extends Seeder
             '6F' => 'Tutik Alawiyah, S.Pd',
         ];
 
-        $roleGuru = Role::where('nama_role', 'Guru Biasa')->first();
+        $roleGuru = Role::where('nama_role', 'Guru Kelas')->first();
 
         $nipCounter = 2001;
         foreach ($namaWaliKelas as $kodeKelas => $namaGuru) {
