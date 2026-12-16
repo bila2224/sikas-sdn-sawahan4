@@ -100,7 +100,7 @@
     </style>
     @stack('styles')
 </head>
-<body class="bg-background text-on-surface antialiased selection:bg-shield-sky-vibrant selection:text-white flex flex-col min-h-screen">
+<body class="bg-background text-on-surface antialiased selection:bg-shield-sky-vibrant selection:text-white flex flex-col min-h-screen overflow-x-hidden">
 
     <!-- BEGIN: MainNavbar -->
     <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-border-ice-subtle">
@@ -108,7 +108,7 @@
         <div class="flex items-center justify-between h-20">
           
           <!-- School Identity & Brand Logo -->
-          <a class="flex items-center gap-3.5 group" href="{{ route('home') }}">
+          <a class="flex items-center gap-3.5 group" href="{{ route('home') }} min-w-0">
             <img alt="Logo SDN Sawahan IV/343 Surabaya" class="h-12 w-12 sm:h-14 sm:w-14 object-contain drop-shadow-sm group-hover:scale-105 transition-transform duration-300" 
                  src="{{ asset('images/logo-sekolah.png') }}"
                  onerror="this.src='{{ asset('images/logo-sekolah.jpg') }}'"/>
@@ -116,7 +116,7 @@
               <span class="text-base sm:text-lg font-extrabold text-on-surface tracking-tight leading-snug group-hover:text-primary transition-colors">
                 SDN SAWAHAN IV/343
               </span>
-              <span class="text-[11px] sm:text-xs text-on-surface-variant font-medium">
+              <span class="text-[11px] sm:text-xs text-on-surface-variant font-medium truncate">
                 Kota Surabaya • Berbudi, Berbudaya Lingkungan, Berprestasi
               </span>
             </div>
