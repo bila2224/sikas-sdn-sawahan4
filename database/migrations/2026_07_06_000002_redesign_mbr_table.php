@@ -30,13 +30,25 @@ return new class extends Migration
         });
 
         // jenis_bantuan sebelumnya teks bebas, sekarang dibatasi MBR/GAMIS
-        DB::statement("ALTER TABLE mbr ALTER COLUMN jenis_bantuan SET NOT NULL");
-        DB::statement("ALTER TABLE mbr ADD CONSTRAINT mbr_jenis_bantuan_check CHECK (jenis_bantuan IN ('MBR','GAMIS'))");
+        if (DB::getDriverName() === 'pgsql') {
+            DB::statement("ALTER TABLE mbr ALTER COLUMN jenis_bantuan SET NOT NULL");
+            DB::statement("ALTER TABLE mbr ADD CONSTRAINT mbr_jenis_bantuan_check CHECK (jenis_bantuan IN ('MBR','GAMIS'))");
+        } else {
+            Schema::table('mbr', function (Blueprint $table) {
+                $table->enum('jenis_bantuan', ['MBR', 'GAMIS'])->nullable(false)->change();
+            });
+        }
     }
 
     public function down(): void
     {
-        DB::statement("ALTER TABLE mbr DROP CONSTRAINT IF EXISTS mbr_jenis_bantuan_check");
+        if (DB::getDriverName() === 'pgsql') {
+            DB::statement("ALTER TABLE mbr DROP CONSTRAINT IF EXISTS mbr_jenis_bantuan_check");
+        } else {
+            Schema::table('mbr', function (Blueprint $table) {
+                $table->string('jenis_bantuan', 100)->nullable()->change();
+            });
+        }
 
         Schema::table('mbr', function (Blueprint $table) {
             $table->dropColumn([

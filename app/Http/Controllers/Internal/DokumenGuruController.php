@@ -115,6 +115,8 @@ class DokumenGuruController extends Controller
      */
     public function verifikasi(DokumenGuru $dokumenGuru)
     {
+        abort_unless(auth()->user()->role->nama_role === 'Admin', 403);
+
         $dokumenGuru->update([
             'status_verifikasi'  => 'terverifikasi',
             'catatan_verifikasi' => null,
@@ -130,6 +132,8 @@ class DokumenGuruController extends Controller
      */
     public function tolak(Request $request, DokumenGuru $dokumenGuru)
     {
+        abort_unless(auth()->user()->role->nama_role === 'Admin', 403);
+
         $data = $request->validate([
             'catatan_verifikasi' => 'required|string|max:255',
         ]);

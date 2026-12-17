@@ -132,6 +132,9 @@ Route::middleware('auth')->prefix('portal')->name('portal.')->group(function () 
     Route::middleware('role:Admin,Guru Kelas,Kepala Sekolah,Security')->prefix('presensi-guru')->name('presensi-guru.')->group(function () {
         Route::get('/', [PresensiGuruController::class, 'index'])->name('index');
         Route::post('/absen', [PresensiGuruController::class, 'absen'])->name('absen');
+    });
+
+    Route::middleware('role:Admin,Kepala Sekolah')->prefix('presensi-guru')->name('presensi-guru.')->group(function () {
         Route::post('/manual', [PresensiGuruController::class, 'manualStore'])->name('manual');
         Route::get('/rekap', [PresensiGuruController::class, 'rekap'])->name('rekap');
     });
@@ -166,9 +169,12 @@ Route::middleware('auth')->prefix('portal')->name('portal.')->group(function () 
         Route::get('/unggah', [DokumenGuruController::class, 'create'])->name('create');
         Route::post('/', [DokumenGuruController::class, 'store'])->name('store');
         Route::get('/{dokumenGuru}/download', [DokumenGuruController::class, 'download'])->name('download');
+        Route::delete('/{dokumenGuru}', [DokumenGuruController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::middleware('role:Admin')->prefix('dokumen-guru')->name('dokumen-guru.')->group(function () {
         Route::patch('/{dokumenGuru}/verifikasi', [DokumenGuruController::class, 'verifikasi'])->name('verifikasi');
         Route::patch('/{dokumenGuru}/tolak', [DokumenGuruController::class, 'tolak'])->name('tolak');
-        Route::delete('/{dokumenGuru}', [DokumenGuruController::class, 'destroy'])->name('destroy');
     });
 
     /*

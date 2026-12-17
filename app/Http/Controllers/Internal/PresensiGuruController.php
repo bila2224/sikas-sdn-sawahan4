@@ -103,6 +103,8 @@ class PresensiGuruController extends Controller
      */
     public function manualStore(Request $request)
     {
+        abort_unless(in_array(auth()->user()->role->nama_role, ['Admin', 'Kepala Sekolah']), 403);
+
         $data = $request->validate([
             'guru_id'    => 'required|exists:guru,id',
             'tanggal'    => 'required|date',
@@ -128,6 +130,8 @@ class PresensiGuruController extends Controller
      */
     public function rekap(Request $request)
     {
+        abort_unless(in_array(auth()->user()->role->nama_role, ['Admin', 'Kepala Sekolah']), 403);
+
         $tahunSekarang = now()->year;
         $bulan = max(1, min(12, $request->integer('bulan') ?: now()->month));
         $tahun = max(2000, min($tahunSekarang, $request->integer('tahun') ?: $tahunSekarang));

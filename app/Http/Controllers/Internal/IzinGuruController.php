@@ -78,7 +78,9 @@ class IzinGuruController extends Controller
             'status_approval' => 'menunggu',
         ]);
 
-        $tujuan = $request->boolean('dari_kehadiran') ? 'portal.guru.kehadiran' : 'portal.guru.laporan-izin';
+        $tujuan = $request->boolean('dari_kehadiran')
+            ? 'portal.guru.kehadiran'
+            : (in_array(auth()->user()->role->nama_role, ['Admin', 'Kepala Sekolah']) ? 'portal.izin-guru.index' : 'portal.guru.kehadiran');
 
         return redirect()->route($tujuan)->with('success', 'Pengajuan izin berhasil dikirim, menunggu persetujuan Admin/Kepala Sekolah.');
     }
