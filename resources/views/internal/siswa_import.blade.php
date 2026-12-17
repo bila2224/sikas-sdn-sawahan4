@@ -91,7 +91,7 @@
           <div style="font-size:36px;margin-bottom:8px">📄</div>
           <div style="font-weight:700;font-size:13px;color:var(--text-main);margin-bottom:4px">Pilih file template yang sudah diisi</div>
           <div style="font-size:11px;color:var(--text-muted);margin-bottom:14px">Format .csv (pemisah titik koma ';' atau koma ',') · Maksimal 5 MB</div>
-          <input type="file" name="file" id="inputFile" required accept=".csv,.txt" 
+          <input type="file" name="file" id="inputFile" required accept=".xlsx,.csv,.txt" 
                  style="font-size:12px;display:inline-block;border:1px solid var(--border);border-radius:6px;padding:6px 12px;background:#fff">
         </div>
         @error('file') <small style="color:var(--danger)">{{ $message }}</small> @enderror

@@ -408,7 +408,7 @@ class SiswaController extends Controller
     /**
      * Export daftar siswa (sesuai filter yang lagi aktif) ke CSV.
      */
-    public function export(Request $request)
+        public function export(Request $request)
     {
         $query = Siswa::with('kelas', 'waliMurid');
         $this->applyFiltersAndSorting($query, $request);
@@ -421,20 +421,21 @@ class SiswaController extends Controller
             fputcsv($out, ['NIS', 'NISN', 'NIK', 'Nama Lengkap', 'Kelas', 'Jenis Kelamin', 'No. WA Wali', 'Status', 'Bantuan GAMIS'], ';');
 
             foreach ($daftarSiswa as $s) {
+                $wali = $s->waliMurid->first();
                 fputcsv($out, [
-                    $s->nis,
-                    $s->nisn,
-                    $s->nik ?? '-',
+                    $s->nis ? "\t" . $s->nis : '-',
+                    $s->nisn ? "\t" . $s->nisn : '-',
+                    $s->nik ? "\t" . $s->nik : '-',
                     $s->nama_lengkap,
                     $s->kelas ? $s->kelas->tingkat . $s->kelas->rombel : '-',
                     $s->jenis_kelamin,
-                    optional($s->waliMurid->first())->no_wa ?? '-',
+                    ($wali && $wali->no_wa) ? "\t" . $wali->no_wa : '-',
                     $this->labelStatus($s->status),
                     $s->is_penerima_gamis ? 'Penerima GAMIS' : 'Bukan',
                 ], ';');
             }
             fclose($out);
-        }, 'data-siswa.csv', ['Content-Type' => 'text/csv; charset=UTF-8']);
+        }, 'data-siswa-' . now()->format('Ymd') . '.csv', ['Content-Type' => 'text/csv; charset=UTF-8']);
     }
 
     public static function labelStatus(string $status): string
@@ -620,7 +621,7 @@ class SiswaController extends Controller
         }, 'template-import-siswa-sdn-sawahan4.csv', ['Content-Type' => 'text/csv; charset=UTF-8']);
     }
 
-    public function importStore(Request $request)
+        public function importStore(Request $request)
     {
         $request->validate([
             'kelas_id' => 'required|exists:kelas,id',
@@ -629,101 +630,131 @@ class SiswaController extends Controller
 
         $kelasDefault = Kelas::with('waliKelas')->findOrFail($request->kelas_id);
         $tahunAjaranAktif = \App\Models\TahunAjaran::where('status', 'aktif')->first();
-
-        // Ambil semua kelas aktif untuk auto-mapping rombel jika diisi di baris CSV
         $daftarKelasAktif = Kelas::when($tahunAjaranAktif, fn($q) => $q->where('tahun_ajaran_id', $tahunAjaranAktif->id))->get();
 
-        $path = $request->file('file')->getRealPath();
-        $content = file_get_contents($path);
-
-        // Hapus BOM UTF-8
-        $content = preg_replace('/^\xEF\xBB\xBF/', '', $content);
-
-        // Deteksi delimiter: cek baris pertama apakah lebih banyak ';' atau ','
-        $firstLine = strtok($content, "\r\n");
-        $delimiter = (substr_count($firstLine, ';') >= substr_count($firstLine, ',')) ? ';' : ',';
-
-        $handle = fopen('php://memory', 'r+');
-        fwrite($handle, $content);
-        rewind($handle);
-
-        $headerRow = fgetcsv($handle, 0, $delimiter);
-        if (! $headerRow) {
-            return back()->with('error', 'File CSV kosong atau format tidak dapat dibaca.');
+        try {
+            $rows = $this->bacaBarisImport($request->file('file'));
+        } catch (\Throwable $e) {
+            return back()->with('error', $e->getMessage());
         }
 
-        // Normalisasi header agar fleksibel terhadap variasi nama kolom
-        $cleanHeaders = array_map(function ($h) {
-            $h = strtolower(trim((string)$h));
-            $h = str_replace(['*', '.', '(', ')', '/', '\\', ':', '-'], '', $h);
-            $h = preg_replace('/\s+/', '_', $h);
-            return trim($h, '_');
-        }, $headerRow);
+        if (count($rows) < 2) {
+            return back()->with('error', 'File kosong atau hanya berisi baris header tanpa data siswa.');
+        }
+
+        // 1. Cari otomatis baris header di 10 baris pertama (aman jika Excel punya judul di atas)
+        $cleanRowFn = function (array $row): array {
+            return array_map(function ($h) {
+                $h = strtolower(trim((string) $h));
+                $h = str_replace(['*', '.', '(', ')', '/', '\\', ':', '-'], ' ', $h);
+                $h = preg_replace('/\s+/', '_', trim($h));
+                return trim($h, '_');
+            }, $row);
+        };
+
+        $headerIndex = 0;
+        $cleanHeaders = $cleanRowFn($rows[0]);
+        $penandaHeader = ['nama_lengkap', 'nama_siswa', 'nama_peserta_didik', 'nama_murid', 'nama', 'nis', 'nipd', 'nisn'];
+
+        foreach (array_slice($rows, 0, 10, true) as $idx => $r) {
+            $kandidat = $cleanRowFn($r);
+            if (count(array_intersect($kandidat, $penandaHeader)) > 0) {
+                $headerIndex = $idx;
+                $cleanHeaders = $kandidat;
+                break;
+            }
+        }
+        $rows = array_slice($rows, $headerIndex + 1);
 
         $berhasil = 0;
         $diperbarui = 0;
         $gagal = [];
-        $baris = 1;
+        $baris = $headerIndex + 1;
 
-        \Illuminate\Support\Facades\DB::beginTransaction();
-        try {
-            while (($row = fgetcsv($handle, 0, $delimiter)) !== false) {
-                $baris++;
-                if (count(array_filter($row)) === 0) continue;
+        foreach ($rows as $row) {
+            $baris++;
+            $nonEmpty = array_filter($row, fn($v) => trim((string) $v) !== '');
+            if (empty($nonEmpty)) {
+                continue;
+            }
 
-                $data = [];
-                foreach ($cleanHeaders as $idx => $key) {
-                    $data[$key] = isset($row[$idx]) ? trim((string)$row[$idx]) : '';
+            $data = [];
+            foreach ($cleanHeaders as $idx => $key) {
+                if ($key === '') continue;
+                $val = isset($row[$idx]) ? trim((string) $row[$idx]) : '';
+                $val = ltrim($val, "'\t");
+                $data[$key] = trim($val);
+            }
+
+            // Exact match dulu, lalu fallback "contains" dengan pengecualian agar tidak tertukar
+            $getVal = function (array $exactKeys, $default = null, array $contains = [], array $exclude = []) use ($data) {
+                foreach ($exactKeys as $k) {
+                    if (isset($data[$k]) && $data[$k] !== '' && $data[$k] !== '-') {
+                        return $data[$k];
+                    }
                 }
-
-                $getVal = function ($keys, $default = null) use ($data) {
-                    if (!is_array($keys)) $keys = [$keys];
-                    foreach ($keys as $k) {
-                        if (isset($data[$k]) && $data[$k] !== '') {
-                            return trim($data[$k]);
-                        }
-                    }
+                foreach ($contains as $needle) {
                     foreach ($data as $k => $v) {
-                        if ($v === '') continue;
-                        foreach ($keys as $target) {
-                            if ($k === $target || str_starts_with($k, $target) || str_ends_with($k, $target)) {
-                                return trim($v);
-                            }
+                        if ($v === '' || $v === '-') continue;
+                        if (! str_contains($k, $needle)) continue;
+                        $skip = false;
+                        foreach ($exclude as $ex) {
+                            if (str_contains($k, $ex)) { $skip = true; break; }
                         }
+                        if (! $skip) return $v;
                     }
-                    return $default;
-                };
+                }
+                return $default;
+            };
 
-                $nama = $getVal(['nama_lengkap', 'nama_siswa', 'nama']);
+            try {
+                $nama = $getVal(['nama_lengkap', 'nama_siswa', 'nama_peserta_didik', 'peserta_didik', 'nama_murid', 'nama'], null, ['nama'], ['wali', 'ayah', 'ibu', 'ortu', 'sekolah']);
                 if (empty($nama)) {
                     $gagal[] = "Baris {$baris}: Nama lengkap siswa kosong.";
                     continue;
                 }
 
-                $nis = $getVal(['nis', 'nomor_induk']);
-                if (empty($nis)) {
-                    $nis = date('Y') . sprintf('%04d', $baris);
+                $nis  = $getVal(['nis', 'nipd', 'nomor_induk', 'no_induk', 'nis_siswa']);
+                $nisn = $getVal(['nisn', 'nisn_siswa']);
+                $nik  = $getVal(['nik_siswa', 'nik'], null, ['nik'], ['wali', 'ayah', 'ibu', 'ortu']);
+
+                $nis  = $nis  ? mb_substr(preg_replace('/\s+/', '', $nis), 0, 20)  : null;
+                $nisn = $nisn ? mb_substr(preg_replace('/\s+/', '', $nisn), 0, 20) : null;
+                $nik  = $nik  ? mb_substr(preg_replace('/\s+/', '', $nik), 0, 20)  : null;
+
+                $siswaByNis  = $nis  ? Siswa::where('nis', $nis)->first()   : null;
+                $siswaByNisn = $nisn ? Siswa::where('nisn', $nisn)->first() : null;
+
+                if ($siswaByNis && $siswaByNisn && $siswaByNis->id !== $siswaByNisn->id) {
+                    $gagal[] = "Baris {$baris} ({$nama}): Konflik NIS {$nis} & NISN {$nisn} milik siswa berbeda.";
+                    continue;
                 }
 
-                $nisn = $getVal(['nisn'], '0' . date('y') . sprintf('%06d', $baris));
-                $nik = $getVal(['nik_siswa', 'nik']);
+                $siswaExisting = $siswaByNis ?: $siswaByNisn;
+                $isUpdate = (bool) $siswaExisting;
 
-                // Tanggal Lahir (Mendukung format Y-m-d, d/m/Y, m/d/Y, d-m-Y, Excel serial)
+                if (! $nis) {
+                    $nis = $siswaExisting ? $siswaExisting->nis : $this->buatKodeUnikSiswa('nis');
+                }
+                if (! $nisn) {
+                    $nisn = $siswaExisting ? $siswaExisting->nisn : $this->buatKodeUnikSiswa('nisn');
+                }
+
+                // Tanggal Lahir
                 $tglLahir = null;
-                $tglRaw = $getVal(['tanggal_lahir', 'tgl_lahir']);
-                if (!empty($tglRaw)) {
-                    if (is_numeric($tglRaw) && (int)$tglRaw > 20000 && (int)$tglRaw < 60000) {
-                        $unix = ((int)$tglRaw - 25569) * 86400;
-                        $tglLahir = date('Y-m-d', $unix);
+                $tglRaw = $getVal(['tanggal_lahir', 'tgl_lahir', 'tgl_lhr'], null, ['lahir'], ['tempat', 'tmp', 'tmpt']);
+                if (! empty($tglRaw)) {
+                    if (is_numeric($tglRaw) && (float) $tglRaw > 20000 && (float) $tglRaw < 60000) {
+                        $tglLahir = gmdate('Y-m-d', (int) round(((float) $tglRaw - 25569) * 86400));
                     } else {
-                        foreach (['Y-m-d', 'd/m/Y', 'm/d/Y', 'd-m-Y', 'Y/m/d'] as $fmt) {
+                        foreach (['Y-m-d', 'd/m/Y', 'd-m-Y', 'Y/m/d', 'm/d/Y'] as $fmt) {
                             $d = \DateTime::createFromFormat($fmt, $tglRaw);
                             if ($d && $d->format($fmt) === $tglRaw) {
                                 $tglLahir = $d->format('Y-m-d');
                                 break;
                             }
                         }
-                        if (!$tglLahir) {
+                        if (! $tglLahir) {
                             try {
                                 $tglLahir = \Illuminate\Support\Carbon::parse(str_replace('/', '-', $tglRaw))->toDateString();
                             } catch (\Throwable $e) {
@@ -733,71 +764,48 @@ class SiswaController extends Controller
                     }
                 }
 
-                $tempatLahir = $getVal(['tempat_lahir'], 'Surabaya');
+                $tempatLahir = mb_substr((string) $getVal(['tempat_lahir', 'tmp_lahir', 'tmpt_lahir'], 'Surabaya', ['tempat']), 0, 100);
 
-                // Jenis Kelamin
-                $jkRaw = strtoupper((string) $getVal(['jenis_kelamin', 'jk'], 'L'));
+                $jkRaw = strtoupper((string) $getVal(['jenis_kelamin', 'jk', 'j_k', 'l_p', 'lp', 'kelamin', 'gender'], 'L', ['kelamin']));
                 $jk = (str_starts_with($jkRaw, 'P') || str_contains($jkRaw, 'PEREMPUAN') || str_contains($jkRaw, 'WANITA')) ? 'P' : 'L';
 
-                // Agama
-                $agamaRaw = ucfirst(strtolower((string) $getVal(['agama'], 'Islam')));
-                $agama = in_array($agamaRaw, ['Islam','Kristen','Katolik','Hindu','Buddha','Konghucu']) ? $agamaRaw : 'Islam';
+                $agamaRaw = ucfirst(strtolower((string) $getVal(['agama'], 'Islam', ['agama'])));
+                $agama = in_array($agamaRaw, ['Islam', 'Kristen', 'Katolik', 'Hindu', 'Buddha', 'Konghucu']) ? $agamaRaw : 'Islam';
 
-                // Alamat Lengkap
-                $alamat = $getVal(['alamat_lengkap', 'alamat']);
+                $alamat = $getVal(['alamat_lengkap', 'alamat_siswa', 'alamat_rumah', 'alamat', 'domisili'], null, ['alamat']);
 
-                // Penempatan Kelas (Otomatis cocokkan jika ada kolom kelas, misal "1A" atau "3B")
+                // Penempatan kelas
                 $targetKelasId = $kelasDefault->id;
-                $kelasRaw = strtoupper(preg_replace('/[^a-zA-Z0-9]/', '', (string)$getVal(['kelas', 'rombel', 'penempatan_kelas'])));
-                if (!empty($kelasRaw)) {
-                    $matchedKelas = $daftarKelasAktif->first(function ($k) use ($kelasRaw) {
-                        return strtoupper($k->tingkat . $k->rombel) === $kelasRaw;
-                    });
-                    if ($matchedKelas) {
-                        $targetKelasId = $matchedKelas->id;
+                $kelasRaw = strtoupper(preg_replace('/[^a-zA-Z0-9]/', '', (string) $getVal(['kelas', 'rombel', 'rombel_saat_ini', 'penempatan_kelas', 'kelas_rombel'], '', ['rombel'])));
+                if ($kelasRaw !== '') {
+                    $matched = $daftarKelasAktif->first(fn($k) => strtoupper($k->tingkat . $k->rombel) === $kelasRaw);
+                    if ($matched) {
+                        $targetKelasId = $matched->id;
                     }
                 }
 
-                // Status Siswa
-                $statusRaw = strtolower((string)$getVal(['status_siswa', 'status'], 'aktif'));
+                // Status
+                $statusRaw = strtolower((string) $getVal(['status_siswa', 'status'], 'aktif'));
                 if (str_contains($statusRaw, 'mutasi') && str_contains($statusRaw, 'keluar')) {
-                    $status = 'mutasi_keluar';
-                    $isMutasi = true;
+                    $status = 'mutasi_keluar'; $isMutasi = true;
                 } elseif (str_contains($statusRaw, 'mutasi')) {
-                    $status = 'mutasi_masuk';
-                    $isMutasi = true;
+                    $status = 'mutasi_masuk'; $isMutasi = true;
                 } elseif (str_contains($statusRaw, 'lulus') || str_contains($statusRaw, 'alumni')) {
-                    $status = 'lulus';
-                    $isMutasi = false;
+                    $status = 'lulus'; $isMutasi = false;
                 } elseif (str_contains($statusRaw, 'tidak') || str_contains($statusRaw, 'nonaktif') || str_contains($statusRaw, 'non')) {
-                    $status = 'nonaktif';
-                    $isMutasi = false;
+                    $status = 'nonaktif'; $isMutasi = false;
                 } else {
-                    $status = 'aktif';
-                    $isMutasi = false;
+                    $status = 'aktif'; $isMutasi = false;
                 }
 
-                $siswaByNis = Siswa::where('nis', $nis)->first();
-                $siswaByNisn = !empty($nisn) ? Siswa::where('nisn', $nisn)->first() : null;
-
-                if ($siswaByNis && $siswaByNisn && $siswaByNis->id !== $siswaByNisn->id) {
-                    $gagal[] = "Baris {$baris}: Terjadi konflik NIS {$nis} milik '{$siswaByNis->nama_lengkap}', tetapi NISN {$nisn} milik '{$siswaByNisn->nama_lengkap}'.";
-                    continue;
-                }
-
-                $siswaExisting = $siswaByNis ?: $siswaByNisn;
-                $isUpdate = (bool) $siswaExisting;
-
-                if (!$siswaExisting && !empty($nisn) && Siswa::where('nisn', $nisn)->exists()) {
-                    $gagal[] = "Baris {$baris}: NISN {$nisn} sudah terdaftar pada siswa lain.";
-                    continue;
-                }
-
-                $gamisRaw = strtolower((string)$getVal(['bantuan_gamis', 'gamis', 'penerima_gamis', 'status_gamis'], ''));
-                $isGamis = in_array($gamisRaw, ['ya', '1', 'true', 'gamis', 'y', 'penerima']);
+                $gamisRaw = strtolower((string) $getVal(['bantuan_gamis', 'gamis', 'penerima_gamis', 'status_gamis', 'mbr', 'kip', 'pip'], '', ['gamis']));
+                $isGamis = in_array($gamisRaw, ['ya', '1', 'true', 'gamis', 'y', 'penerima', 'penerima gamis']);
 
                 $payloadSiswa = [
-                    'nama_lengkap'  => $nama,
+                    'nis'           => $nis,
+                    'nisn'          => $nisn,
+                    'nik'           => $nik ?: ($siswaExisting->nik ?? null),
+                    'nama_lengkap'  => mb_substr($nama, 0, 150),
                     'jenis_kelamin' => $jk,
                     'tempat_lahir'  => $tempatLahir,
                     'tanggal_lahir' => $tglLahir,
@@ -809,80 +817,57 @@ class SiswaController extends Controller
                     'is_gamis'      => ($gamisRaw !== '') ? $isGamis : ($siswaExisting->is_gamis ?? false),
                 ];
 
-                if (!empty($nik)) {
-                    $payloadSiswa['nik'] = $nik;
-                } elseif ($siswaExisting && $siswaExisting->nik) {
-                    $payloadSiswa['nik'] = $siswaExisting->nik;
-                }
-
                 if ($siswaExisting) {
-                    $payloadSiswa['nis'] = $nis;
-                    $payloadSiswa['nisn'] = $nisn;
                     $siswaExisting->update($payloadSiswa);
                     $siswa = $siswaExisting;
                 } else {
-                    $payloadSiswa['nis'] = $nis;
-                    $payloadSiswa['nisn'] = $nisn;
                     $siswa = Siswa::create($payloadSiswa);
                 }
 
                 // Data Wali Murid
-                $namaWali = $getVal(['nama_wali_murid', 'nama_wali', 'wali']);
-                $nikWali = $getVal(['nik_wali_murid', 'nik_wali']);
-                $hubunganRaw = strtolower((string)$getVal(['hubungan_wali', 'hubungan'], 'Ayah'));
-                if (str_contains($hubunganRaw, 'ayah') || str_contains($hubunganRaw, 'bapak')) {
-                    $hubungan = 'Ayah';
-                } elseif (str_contains($hubunganRaw, 'ibu') || str_contains($hubunganRaw, 'mama')) {
-                    $hubungan = 'Ibu';
-                } else {
-                    $hubungan = 'Wali Lain';
-                }
+                $namaWali  = $getVal(['nama_wali_murid', 'nama_wali', 'nama_ayah', 'nama_ibu', 'nama_ortu', 'orang_tua']);
+                $nikWali   = $getVal(['nik_wali_murid', 'nik_wali', 'nik_ayah', 'nik_ibu', 'nik_ortu']);
+                $noTelp    = $getVal(['no_telp_wali', 'no_telepon', 'no_telp', 'telepon', 'telp', 'no_hp', 'hp', 'hp_wali']);
+                $noWa      = $getVal(['no_wa_wali', 'no_whatsapp_wali_murid', 'no_whatsapp_wali', 'no_whatsapp', 'no_wa', 'wa', 'no_hp', 'hp']);
+                $pekerjaan = $getVal(['pekerjaan_wali', 'pekerjaan_ayah', 'pekerjaan_ibu', 'pekerjaan']);
+                $email     = $getVal(['email_wali', 'email']);
 
-                $noTelp = $getVal(['no_telepon', 'no_telp_wali', 'no_telp', 'telepon']);
-                $pekerjaan = $getVal(['pekerjaan_wali', 'pekerjaan']);
-                $email = $getVal(['email_wali', 'email']);
-                $noWa = $getVal(['no_whatsapp_wali_murid', 'no_whatsapp_wali', 'no_wa_wali', 'no_whatsapp', 'no_wa', 'wa']);
+                $hubunganRaw = strtolower((string) $getVal(['hubungan_wali', 'hubungan'], 'ayah'));
+                $hubungan = (str_contains($hubunganRaw, 'ibu') || str_contains($hubunganRaw, 'mama'))
+                    ? 'Ibu'
+                    : ((str_contains($hubunganRaw, 'ayah') || str_contains($hubunganRaw, 'bapak')) ? 'Ayah' : 'Wali Lain');
 
-                if (!empty($namaWali) || !empty($noWa) || !empty($nikWali) || !empty($noTelp)) {
+                if ($namaWali || $noWa || $nikWali || $noTelp) {
                     \App\Models\WaliMurid::updateOrCreate(
                         ['siswa_id' => $siswa->id],
                         [
-                            'nama_wali' => $namaWali ?: 'Wali dari ' . $nama,
-                            'nik'       => $nikWali,
+                            'nama_wali' => mb_substr($namaWali ?: ('Wali dari ' . $nama), 0, 150),
+                            'nik'       => $nikWali ? mb_substr(preg_replace('/\s+/', '', $nikWali), 0, 20) : null,
                             'hubungan'  => $hubungan,
-                            'no_telp'   => $noTelp,
-                            'no_wa'     => $noWa ?: $noTelp,
-                            'pekerjaan' => $pekerjaan,
-                            'email'     => $email,
+                            'no_telp'   => $noTelp ? mb_substr($noTelp, 0, 20) : null,
+                            'no_wa'     => ($noWa ?: $noTelp) ? mb_substr($noWa ?: $noTelp, 0, 20) : null,
+                            'pekerjaan' => $pekerjaan ? mb_substr($pekerjaan, 0, 100) : null,
+                            'email'     => $email ? mb_substr($email, 0, 100) : null,
                         ]
                     );
                 }
 
-                if ($isUpdate) {
-                    $diperbarui++;
-                } else {
-                    $berhasil++;
-                }
+                $isUpdate ? $diperbarui++ : $berhasil++;
+            } catch (\Throwable $e) {
+                $gagal[] = "Baris {$baris}: " . $e->getMessage();
             }
-
-            \Illuminate\Support\Facades\DB::commit();
-        } catch (\Exception $e) {
-            \Illuminate\Support\Facades\DB::rollBack();
-            return back()->with('error', 'Gagal memproses file import: ' . $e->getMessage());
         }
 
-        fclose($handle);
-
-        $pesan = "Proses import selesai untuk Kelas {$kelasDefault->tingkat}{$kelasDefault->rombel}! Berhasil menambahkan {$berhasil} siswa baru";
-        if ($diperbarui > 0) {
-            $pesan .= " dan memperbarui {$diperbarui} data siswa.";
-        } else {
-            $pesan .= ".";
+        if ($berhasil === 0 && $diperbarui === 0) {
+            return back()
+                ->with('error', 'Tidak ada data siswa yang berhasil diimport. Pastikan nama kolom sesuai template.')
+                ->with('import_gagal', $gagal);
         }
 
-        if (count($gagal) > 0) {
-            $pesan .= " (" . count($gagal) . " baris dilewati).";
-        }
+        $pesan = "Import selesai! Berhasil menambah {$berhasil} siswa baru";
+        if ($diperbarui > 0) $pesan .= " dan memperbarui {$diperbarui} siswa";
+        $pesan .= '.';
+        if (count($gagal) > 0) $pesan .= ' (' . count($gagal) . ' baris dilewati).';
 
         return redirect()->route('portal.siswa.index', ['kelas_id' => $kelasDefault->id])
             ->with('success', $pesan)

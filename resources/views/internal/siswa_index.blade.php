@@ -25,6 +25,19 @@
 @if(session('success'))
   <div class="card" style="background:#e8f8f0;border:1px solid #a3d9b8;color:#1a7a4a;padding:14px 18px;font-size:13px">{{ session('success') }}</div>
 @endif
+@if(session('error'))
+  <div class="card" style="background:#fde8e8;border:1px solid #f0b8b8;color:#8a1a1a;padding:14px 18px;font-size:13px;margin-bottom:12px">{{ session('error') }}</div>
+@endif
+@if(session('import_gagal') && count(session('import_gagal')) > 0)
+  <div class="card" style="background:#fff9e6;border:1px solid #f0d078;color:#8a6d00;padding:14px 18px;font-size:12px;margin-bottom:12px">
+    <strong>⚠️ Baris yang dilewati saat import:</strong>
+    <ul style="margin:6px 0 0 18px;padding:0">
+      @foreach(session('import_gagal') as $msg)
+        <li>{{ $msg }}</li>
+      @endforeach
+    </ul>
+  </div>
+@endif
 
 @include('internal._siswa_tabs')
 
